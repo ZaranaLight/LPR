@@ -1,0 +1,39 @@
+import 'package:lpr_driver/lpr_driver.dart';
+
+GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
+class AppView extends StatelessWidget {
+  const AppView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    Constants.deviceHeight = MediaQuery.of(context).size.height;
+    Constants.deviceWidth = MediaQuery.of(context).size.width;
+    Constants.safeAreaPadding = MediaQuery.of(context).padding;
+    return BlocProvider<AppCubit>(
+      create: (context) => AppCubit(),
+      child: BlocBuilder<AppCubit, AppState>(
+        builder: (context, state) {
+          return OKToast(
+            child: MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              locale: state.locale,
+              initialRoute: RouteManager.initialRoute,
+              onGenerateRoute: RouteManager.onGenerateRoute,
+              theme: ThemeData(
+                colorScheme: const ColorScheme.light().copyWith(
+                  primary: ColorRes.primary,
+                  secondary: ColorRes.black,
+                ),
+                fontFamily: AssetRes.plusJakartaSans,
+              ),
+              navigatorKey: navigatorKey,
+              debugShowCheckedModeBanner: kDebugMode,
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

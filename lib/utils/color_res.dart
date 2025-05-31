@@ -1,0 +1,23 @@
+import 'dart:ui';
+
+class ColorRes {
+  static const Color black = Color(0xFF000000);
+  static const Color black2 = Color(0xFF040707);
+  static const Color black3 = Color(0xFF242A37);
+  static const Color black4 = Color(0xFF34373F);
+  static const Color white = Color(0xFFFFFFFF);
+  static const Color white2 = Color(0xFFF0F0F0);
+  static const Color primary = Color(0xFFC4A356);
+  static const Color primary2 = Color(0xFFCAA664);
+  static const Color lightGray = Color(0xFFCFD6E4);
+  static const Color gray = Color(0xFF8E8997);
+  static const Color gray2 = Color(0xFFADAEBC);
+  static const Color yellow = Color(0xFFFFD400);
+  static const Color yellow2 = Color(0xFFFFE566);
+  static const Color greyShade1 = Color(0xFF787878);
+  static const Color greyShade2 = Color(0xFF989898);
+  static const Color greyShade3 = Color(0xFFE4E4E4);
+  static const Color greyShade4 = Color(0xFFF4F4F4);
+  static const Color red = Color(0xFFFF544F);
+  static const Color green = Color(0xFF059669);
+}

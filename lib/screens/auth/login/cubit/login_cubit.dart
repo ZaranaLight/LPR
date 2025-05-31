@@ -1,0 +1,40 @@
+import 'package:lpr_driver/lpr_driver.dart';
+import 'package:lpr_driver/screens/auth/otp/otp_screen.dart';
+
+part 'login_state.dart';
+
+class LoginCubit extends Cubit<LoginState> {
+  LoginCubit() : super(LoginState());
+
+  void refresh(LoginState state) {
+    if (!isClosed) {
+      emit(state.copyWith());
+    }
+  }
+
+  void onPwdVisibilityChanged() {
+    refresh(state.copyWith(hidePwd: !state.hidePwd));
+  }
+
+  void onTapLoginTap(BuildContext context) async {
+    if (validation(context)) {
+      context.navigator.pushNamed(OtpScreen.routeName);
+    }
+  }
+
+  bool validation(BuildContext context) {
+    String userIdError = "";
+    String passwordError = "";
+
+    if (state.userIdController.text.trim().isEmpty) {
+      userIdError = context.l10n?.userIDISRequired ?? '';
+    }
+    if (state.passwordController.text.trim().isEmpty) {
+      passwordError = context.l10n?.passwordISRequired ?? '';
+    }
+
+    refresh(state.copyWith(userIdError: userIdError, pwdError: passwordError));
+
+    return userIdError.isEmpty && passwordError.isEmpty;
+  }
+}
