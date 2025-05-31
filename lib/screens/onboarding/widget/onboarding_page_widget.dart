@@ -1,5 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/onboarding/model/onboarding_model.dart';
 
 class OnboardingPageWidget extends StatelessWidget {
   final OnboardingModel model;

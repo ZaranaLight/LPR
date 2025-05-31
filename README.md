@@ -2,15 +2,20 @@
 
 A new Flutter project.
 
-## Getting Started
+--------------------------------------------------------------------------------
+# Flutter SDK
+3.32.0
 
-This project is a starting point for a Flutter application.
+--------------------------------------------------------------------------------
+# Internationalization
+```Type this command in terminal to generate "app_localizations.dart" in "Project/lib/l10n".```
+"flutter gen-l10n"
 
-A few resources to get you started if this is your first Flutter project:
+flutter config --explicit-package-dependencies
+--------------------------------------------------------------------------------
+# Native-Splash
+```Type this command in terminal to generate Native-Splash page```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+"dart run flutter_native_splash:create --path=flutter_native_splash.yaml"
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+--------------------------------------------------------------------------------

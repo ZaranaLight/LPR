@@ -39,11 +39,11 @@ class OtpScreen extends StatelessWidget {
 
                 children: [
                   /// Space
-                  70.ph.spaceVertical,
+                  14.pw.spaceVertical,
 
                   /// Title
                   Text(
-                    context.l10n?.welcomeBack ?? "",
+                    context.l10n?.verification ?? "",
                     style: styleW700S24.copyWith(
                       color: ColorRes.black4,
                       height: 0,
@@ -55,7 +55,7 @@ class OtpScreen extends StatelessWidget {
 
                   /// Title
                   Text(
-                    context.l10n?.pleaseSignInYourAccountToStart ?? "",
+                    context.l10n?.enterTheVerificationCode ?? "",
                     style: styleW400S16.copyWith(
                       color: ColorRes.gray,
                       height: 0,
