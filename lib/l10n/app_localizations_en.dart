@@ -70,4 +70,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verify => 'Verify';
+
+  @override
+  String get pmTrip => 'PM Trip';
+
+  @override
+  String get nextStop => 'Next Stop';
+
+  @override
+  String get miles => 'miles';
+
+  @override
+  String get pickup => 'Pickup';
+
+  @override
+  String get startWaitingTime => 'Start Waiting Time';
+
+  @override
+  String get noShow => 'No Show';
+
+  @override
+  String get driverAssistant => 'Driver Assistant:';
+
+  @override
+  String get wheelChairRequired => 'Wheelchair required:';
+
+  @override
+  String get boosterSeatRequired => 'Booster seat required:';
+
+  @override
+  String get hardPartitionRequired => 'Hard Partition required:';
+
+  @override
+  String get safetyVestRequired => 'Safety Vest required:';
+
+  @override
+  String get additionalStudent => 'Additional student:';
+
+  @override
+  String get specialInstructions => 'Special instructions';
 }

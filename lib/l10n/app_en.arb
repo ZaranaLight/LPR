@@ -19,5 +19,18 @@
   "resendCode": "resend code",
   "userIDISRequired": "User id is required",
   "passwordISRequired": "password is required",
-  "verify": "Verify"
+  "verify": "Verify",
+  "pmTrip": "PM Trip",
+  "nextStop": "Next Stop",
+  "miles": "miles",
+  "pickup": "Pickup",
+  "startWaitingTime": "Start Waiting Time",
+  "noShow": "No Show",
+  "driverAssistant": "Driver Assistant:",
+  "wheelChairRequired": "Wheelchair required:",
+  "boosterSeatRequired": "Booster seat required:",
+  "hardPartitionRequired": "Hard Partition required:",
+  "safetyVestRequired": "Safety Vest required:",
+  "additionalStudent": "Additional student:",
+  "specialInstructions": "Special instructions"
 }

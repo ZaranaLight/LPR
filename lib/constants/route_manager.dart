@@ -36,6 +36,13 @@ class RouteManager {
           settings: settings,
         );
 
+    /// History Screen
+      case HistoryScreen.routeName:
+        return MaterialPageRoute(
+          builder: HistoryScreen.builder,
+          settings: settings,
+        );
+
       default:
         return MaterialPageRoute(
           builder: (context) => const UnKnownScreen(),

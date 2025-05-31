@@ -22,6 +22,7 @@ class AppView extends StatelessWidget {
               initialRoute: RouteManager.initialRoute,
               onGenerateRoute: RouteManager.onGenerateRoute,
               theme: ThemeData(
+                scaffoldBackgroundColor: ColorRes.scaffoldBGColor,
                 colorScheme: const ColorScheme.light().copyWith(
                   primary: ColorRes.primary,
                   secondary: ColorRes.black,

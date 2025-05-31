@@ -11,6 +11,9 @@ class AssetRes {
   static const eyeSlashIcon = "${_icons}eye-slash.svg";
   static const eyeOpenIcon = "${_icons}eye_open_icon.svg";
   static const arrowLeftIcon = "${_icons}arrow_left_icon.svg";
+  static const backIcon = "${_icons}back_icon.svg";
+  static const closeIcon = "${_icons}close_icon.svg";
+  static const homeIcon = "${_icons}home_icon.svg";
 
   ///__________________________________ images __________________________________///
   static const appLogo = "${_images}app_logo.png";

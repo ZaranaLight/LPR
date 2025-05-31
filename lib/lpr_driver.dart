@@ -32,3 +32,12 @@ export 'package:lpr_driver/screens/onboarding/widget/onboarding_page_widget.dart
 export 'package:lpr_driver/screens/onboarding/model/onboarding_model.dart';
 export 'package:lpr_driver/screens/auth/login/cubit/login_cubit.dart';
 export 'package:lpr_driver/common/widget/loaders.dart';
+
+
+// =============================================================================
+
+export 'package:lpr_driver/screens/history/cubit/history_state.dart';
+export 'package:lpr_driver/screens/history/cubit/history_cubit.dart';
+export 'package:lpr_driver/screens/auth/login/login_screen.dart';
+export 'package:lpr_driver/screens/history/history_screen.dart';
+export 'package:lpr_driver/screens/onboarding/onboarding_screen.dart';
