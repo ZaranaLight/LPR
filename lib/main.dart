@@ -1,4 +1,3 @@
-import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:lpr_driver/lpr_driver.dart';
 
 Future<void> main() async {
