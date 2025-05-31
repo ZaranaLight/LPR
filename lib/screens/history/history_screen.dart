@@ -1,0 +1,124 @@
+import 'package:lpr_driver/lpr_driver.dart';
+
+class HistoryScreen extends StatelessWidget {
+  const HistoryScreen({super.key});
+
+  static const routeName = "history";
+
+  static Widget builder(BuildContext context) {
+    return BlocProvider<HistoryCubit>(
+      create: (c) => HistoryCubit(),
+      child: HistoryScreen(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<HistoryCubit, HistoryState>(
+      builder: (context, state) {
+        return Scaffold(
+          body: SafeArea(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 24.pw),
+              child: Column(
+                children: [
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: ColorRes.white,
+                        borderRadius: BorderRadius.horizontal(
+                          right: Radius.circular(30),
+                        ),
+                      ),
+                      child: Material(
+                        color: Colors.transparent,
+                        child: Ink(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.horizontal(
+                              right: Radius.circular(30),
+                            ),
+                          ),
+                          child: InkWell(
+                            borderRadius: BorderRadius.horizontal(
+                              right: Radius.circular(30),
+                            ),
+                            onTap: () {
+                              // context.navigator.pop();
+                            },
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                top: 8.ph,
+                                right: 11.pw,
+                                left: 8.pw,
+                                bottom: 8.ph,
+                              ),
+                              child: SvgAsset(imagePath: AssetRes.backIcon),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  /// space
+                  4.ph.spaceVertical,
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text("Dominion Day School", style: styleW700S24),
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12.pw,
+                          vertical: 6.ph,
+                        ),
+                        decoration: BoxDecoration(
+                          color: ColorRes.primary,
+                          borderRadius: BorderRadius.circular(50),
+                        ),
+                        child: Text(
+                          context.l10n?.pmTrip ?? "",
+                          style: styleW500S14.copyWith(color: ColorRes.white),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  /// space
+                  22.ph.spaceVertical,
+
+                  /// Next Stop Container
+                  Container(
+                    padding: EdgeInsets.all(16.pw),
+                    decoration: BoxDecoration(
+                      color: ColorRes.white,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: ColorRes.borderColor),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          context.l10n?.nextStop ?? "",
+                          style: styleW600S16.copyWith(color: ColorRes.primary),
+                        ),
+                        8.ph.spaceVertical,
+                        Text(
+                          "Dominion Day School",
+                          style: styleW500S14.copyWith(
+                            color: ColorRes.greyShade2,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

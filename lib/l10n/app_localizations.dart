@@ -218,6 +218,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verify'**
   String get verify;
+
+  /// No description provided for @pmTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'PM Trip'**
+  String get pmTrip;
+
+  /// No description provided for @nextStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Stop'**
+  String get nextStop;
+
+  /// No description provided for @miles.
+  ///
+  /// In en, this message translates to:
+  /// **'miles'**
+  String get miles;
+
+  /// No description provided for @pickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get pickup;
+
+  /// No description provided for @startWaitingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Waiting Time'**
+  String get startWaitingTime;
+
+  /// No description provided for @noShow.
+  ///
+  /// In en, this message translates to:
+  /// **'No Show'**
+  String get noShow;
+
+  /// No description provided for @driverAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver Assistant:'**
+  String get driverAssistant;
+
+  /// No description provided for @wheelChairRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheelchair required:'**
+  String get wheelChairRequired;
+
+  /// No description provided for @boosterSeatRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Booster seat required:'**
+  String get boosterSeatRequired;
+
+  /// No description provided for @hardPartitionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard Partition required:'**
+  String get hardPartitionRequired;
+
+  /// No description provided for @safetyVestRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety Vest required:'**
+  String get safetyVestRequired;
+
+  /// No description provided for @additionalStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional student:'**
+  String get additionalStudent;
+
+  /// No description provided for @specialInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Special instructions'**
+  String get specialInstructions;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

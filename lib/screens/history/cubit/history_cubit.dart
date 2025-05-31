@@ -1,0 +1,5 @@
+import 'package:lpr_driver/lpr_driver.dart';
+
+class HistoryCubit extends Cubit<HistoryState> {
+  HistoryCubit() : super(HistoryState());
+}
