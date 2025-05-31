@@ -201,6 +201,48 @@ abstract class AppLocalizations {
   /// **'resend code'**
   String get resendCode;
 
+  /// No description provided for @otpIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Otp is required'**
+  String get otpIsRequired;
+
+  /// No description provided for @recoverKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Recover Key'**
+  String get recoverKey;
+
+  /// No description provided for @enterYourEmailAddressToSetPasswordAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address to set password again'**
+  String get enterYourEmailAddressToSetPasswordAgain;
+
+  /// No description provided for @continueCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueCap;
+
+  /// No description provided for @newPasswordIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'New password is required'**
+  String get newPasswordIsRequired;
+
+  /// No description provided for @confirmPasswordIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password is required'**
+  String get confirmPasswordIsRequired;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDoNotMatch;
+
   /// No description provided for @userIDISRequired.
   ///
   /// In en, this message translates to:
@@ -219,11 +261,71 @@ abstract class AppLocalizations {
   /// **'Verify'**
   String get verify;
 
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPassword;
+
+  /// No description provided for @enterNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a new password'**
+  String get enterNewPassword;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPassword;
+
+  /// No description provided for @enterConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Confirm password'**
+  String get enterConfirmPassword;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @passwordLengthError.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be longer than or equal to 8 characters'**
+  String get passwordLengthError;
+
   /// No description provided for @pmTrip.
   ///
   /// In en, this message translates to:
   /// **'PM Trip'**
   String get pmTrip;
+
+  /// No description provided for @trips.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips'**
+  String get trips;
+
+  /// No description provided for @schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get schedule;
+
+  /// No description provided for @history.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get history;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
 
   /// No description provided for @nextStop.
   ///

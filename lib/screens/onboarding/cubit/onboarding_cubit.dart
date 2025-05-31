@@ -1,5 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/auth/login/login_screen.dart';
 
 part 'onboarding_state.dart';
 

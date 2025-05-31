@@ -10,6 +10,7 @@ class ColorRes {
   static const Color primary = Color(0xFFC4A356);
   static const Color primary2 = Color(0xFFCAA664);
   static const Color lightGray = Color(0xFFCFD6E4);
+  static const Color lightGray2 = Color(0xFFD1D5DB);
   static const Color gray = Color(0xFF8E8997);
   static const Color gray2 = Color(0xFFADAEBC);
   static const Color yellow = Color(0xFFFFD400);

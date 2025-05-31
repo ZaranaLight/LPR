@@ -14,6 +14,10 @@ class AssetRes {
   static const backIcon = "${_icons}back_icon.svg";
   static const closeIcon = "${_icons}close_icon.svg";
   static const homeIcon = "${_icons}home_icon.svg";
+  static const tripActiveIcon = "${_icons}trip_icon.svg";
+  static const calenderTickIcon = "${_icons}calender_tick_icon.svg";
+  static const historyIcon = "${_icons}history_icon.svg";
+  static const settingsIcon = "${_icons}settings_icon.svg";
 
   ///__________________________________ images __________________________________///
   static const appLogo = "${_images}app_logo.png";
