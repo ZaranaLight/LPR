@@ -37,7 +37,7 @@ class DashboardScreen extends StatelessWidget {
                 } else if (state.tabIndex == 1) {
                   return ScheduleScreen.builder(context);
                 } else if (state.tabIndex == 2) {
-                  return HistoryScreen.builder(context);
+                  return TripHistoryScreen.builder(context);
                 }
                 return SettingsScreen.builder(context);
               },

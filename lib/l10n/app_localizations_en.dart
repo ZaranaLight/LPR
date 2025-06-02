@@ -205,4 +205,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mmddyy => 'mm/dd/yy';
+
+  @override
+  String get am => 'AM';
 }

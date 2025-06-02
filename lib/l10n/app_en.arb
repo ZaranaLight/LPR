@@ -64,5 +64,6 @@
   "tripDetails": "Trip Details",
   "distance": "Distance",
   "tripType": "Trip Type",
-  "mmddyy": "mm/dd/yy"
+  "mmddyy": "mm/dd/yy",
+  "am": "AM"
 }

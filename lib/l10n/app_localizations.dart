@@ -488,6 +488,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'mm/dd/yy'**
   String get mmddyy;
+
+  /// No description provided for @am.
+  ///
+  /// In en, this message translates to:
+  /// **'AM'**
+  String get am;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

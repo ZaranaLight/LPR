@@ -25,6 +25,8 @@ class AssetRes {
   static const historyActiveIcon = "${_icons}history_active_icon.svg";
   static const settingsInActiveIcon = "${_icons}settings_inactive_icon.svg";
   static const settingsActiveIcon = "${_icons}setting_active_icon.svg";
+  static const peoplesIcon = "${_icons}peoples.svg";
+  static const viewIcon = "${_icons}view_icon.svg";
 
   ///__________________________________ images __________________________________///
   static const appLogo = "${_images}app_logo.png";

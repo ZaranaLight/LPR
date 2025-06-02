@@ -26,12 +26,12 @@ class AppView extends StatelessWidget {
                 colorScheme: const ColorScheme.light().copyWith(
                   primary: ColorRes.primary,
                   secondary: ColorRes.black,
-                  surface: ColorRes.white
+                  surface: ColorRes.white,
                 ),
                 fontFamily: AssetRes.plusJakartaSans,
               ),
               navigatorKey: navigatorKey,
-              debugShowCheckedModeBanner: kDebugMode,
+              debugShowCheckedModeBanner: false,
             ),
           );
         },
