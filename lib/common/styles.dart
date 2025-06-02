@@ -142,6 +142,13 @@ TextStyle styleW600S14 = const TextStyle(
   fontWeight: FontWeight.w600,
 );
 
+TextStyle styleW600S15 = const TextStyle(
+  color: ColorRes.black,
+  fontSize: 15,
+  fontFamily: AssetRes.plusJakartaSans,
+  fontWeight: FontWeight.w600,
+);
+
 TextStyle styleW600S16 = const TextStyle(
   color: ColorRes.black,
   fontSize: 16,
