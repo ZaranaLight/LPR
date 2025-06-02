@@ -1,14 +1,12 @@
-part of 'schedule_cubit.dart';
+import 'package:lpr_driver/lpr_driver.dart';
 
 class ScheduleState extends Equatable {
-  const ScheduleState({this.loader = false});
+  const ScheduleState();
 
-  final bool loader;
-
-  ScheduleState copyWith({bool? loader}) {
-    return ScheduleState(loader: loader ?? this.loader);
+  ScheduleState copyWith({bool? isTimeStart}) {
+    return ScheduleState();
   }
 
   @override
-  List<Object> get props => [loader];
+  List<Object?> get props => [];
 }

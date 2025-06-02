@@ -1,5 +1,6 @@
 import 'package:lpr_driver/common/widget/buttons.dart';
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:lpr_driver/screens/dashboard/history/widget/special_instruction_popup.dart';
 
 class WaitingTimeListview extends StatelessWidget {
   const WaitingTimeListview({super.key});

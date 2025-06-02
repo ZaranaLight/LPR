@@ -1,4 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:lpr_driver/screens/dashboard/history/widget/waiting_time_listview.dart';
 
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});

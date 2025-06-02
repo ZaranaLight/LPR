@@ -2,6 +2,7 @@ import 'package:lpr_driver/lpr_driver.dart';
 import 'package:lpr_driver/screens/auth/new_password/new_password_screen.dart';
 import 'package:lpr_driver/screens/auth/recover_key/recover_key_screen.dart';
 import 'package:lpr_driver/screens/dashboard/dashboard/dashboard_screen.dart';
+import 'package:lpr_driver/screens/dashboard/schedule/schedule_screen.dart';
 import 'package:lpr_driver/screens/dashboard/settings/settings_screen.dart';
 import 'package:lpr_driver/screens/dashboard/trips/trips_screen.dart';
 
