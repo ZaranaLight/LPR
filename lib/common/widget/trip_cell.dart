@@ -1,22 +1,36 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
 class TripCell extends StatelessWidget {
-  const TripCell({super.key});
+  final TripStatus? status;
+  final VoidCallback? onTap;
+
+  const TripCell({super.key, this.status = TripStatus.active, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 8.ph),
+      margin: EdgeInsets.symmetric(vertical: 8.pw),
       decoration: BoxDecoration(
         color: ColorRes.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: ColorRes.borderColor),
+        borderRadius: BorderRadius.circular(12.pw),
+        border: Border.all(color: ColorRes.borderColor, width: 0.5),
+        boxShadow: [
+          BoxShadow(
+            color: ColorRes.black.withValues(alpha: 0.05),
+            // Color with opacity
+            offset: Offset(0, 1),
+            // x = 0, y = 4
+            blurRadius: 2,
+            // blur = 10
+            spreadRadius: 0, // spread = 0
+          ),
+        ],
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: () {},
+          borderRadius: BorderRadius.circular(12.pw),
+          onTap: onTap,
           child: Padding(
             padding: EdgeInsets.all(20.pw),
             child: Column(
@@ -26,7 +40,10 @@ class TripCell extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text("Dominion Day School", style: styleW700S20),
+                    Text(
+                      "Dominion Day School",
+                      style: styleW700S20.copyWith(color: ColorRes.black2),
+                    ),
 
                     Container(
                       padding: EdgeInsets.symmetric(
@@ -34,12 +51,20 @@ class TripCell extends StatelessWidget {
                         vertical: 5.ph,
                       ),
                       decoration: BoxDecoration(
-                        color: ColorRes.lightGray3,
+                        color: getTripStatusOpacityColor(
+                          status ?? TripStatus.upcoming,
+                        ),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        context.l10n?.upcoming ?? "",
-                        style: styleW400S12.copyWith(color: ColorRes.darkGrey),
+                        capitalizeEnum(
+                          status?.name ?? TripStatus.upcoming.name,
+                        ),
+                        style: styleW400S12.copyWith(
+                          color: getTripStatusColor(
+                            status ?? TripStatus.upcoming,
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -59,16 +84,23 @@ class TripCell extends StatelessWidget {
 
                     Text(
                       "6:13 AM",
-                      style: styleW500S14.copyWith(color: ColorRes.greyShade2),
+                      style: styleW500S14.copyWith(color: ColorRes.gray),
                     ),
 
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 12.pw),
-                      child: Text(
-                        "\u2022 ",
-                        style: styleW400S12.copyWith(color: ColorRes.gray2),
+                    ///Space
+                    12.pw.spaceHorizontal,
+
+                    Container(
+                      width: 4.pw,
+                      height: 4.pw,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8.pw),
+                        color: ColorRes.gray,
                       ),
                     ),
+
+                    ///Space
+                    12.pw.spaceHorizontal,
 
                     Container(
                       padding: EdgeInsets.symmetric(
@@ -77,7 +109,7 @@ class TripCell extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: ColorRes.lightBlue,
-                        borderRadius: BorderRadius.circular(25),
+                        borderRadius: BorderRadius.circular(50.pw),
                       ),
                       child: Text(
                         context.l10n?.am ?? "",
@@ -88,7 +120,7 @@ class TripCell extends StatelessWidget {
                 ),
 
                 /// space
-                12.ph.spaceVertical,
+                15.ph.spaceVertical,
 
                 /// Peoples Icon & Text
                 Row(
@@ -101,7 +133,7 @@ class TripCell extends StatelessWidget {
 
                     Text(
                       "7 ${context.l10n?.students}",
-                      style: styleW500S14.copyWith(color: ColorRes.greyShade2),
+                      style: styleW400S16.copyWith(color: ColorRes.greyShade2),
                     ),
                   ],
                 ),
@@ -115,14 +147,17 @@ class TripCell extends StatelessWidget {
                     /// View Text
                     Text(
                       context.l10n?.view ?? "",
-                      style: styleW500S14.copyWith(color: ColorRes.primary),
+                      style: styleW500S12.copyWith(color: ColorRes.primary2),
                     ),
 
                     /// space
-                    12.pw.spaceHorizontal,
+                    8.pw.spaceHorizontal,
 
                     /// Clock Icon
-                    SvgAsset(imagePath: AssetRes.viewIcon),
+                    SvgAsset(
+                      imagePath: AssetRes.viewIcon,
+                      color: ColorRes.primary2,
+                    ),
                   ],
                 ),
               ],

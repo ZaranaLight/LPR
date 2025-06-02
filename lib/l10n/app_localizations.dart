@@ -489,18 +489,6 @@ abstract class AppLocalizations {
   /// **'Trip Type'**
   String get tripType;
 
-  /// No description provided for @mmddyy.
-  ///
-  /// In en, this message translates to:
-  /// **'mm/dd/yy'**
-  String get mmddyy;
-
-  /// No description provided for @am.
-  ///
-  /// In en, this message translates to:
-  /// **'AM'**
-  String get am;
-
   /// No description provided for @today.
   ///
   /// In en, this message translates to:
@@ -512,6 +500,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My trips'**
   String get myTrips;
+
+  /// No description provided for @mmddyy.
+  ///
+  /// In en, this message translates to:
+  /// **'mm/dd/yy'**
+  String get mmddyy;
+
+  /// No description provided for @am.
+  ///
+  /// In en, this message translates to:
+  /// **'AM'**
+  String get am;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

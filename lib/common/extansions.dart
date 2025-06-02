@@ -16,13 +16,43 @@ extension DateTimeFormat on DateTime {
 extension ValidationExt on String {
   bool isEmailValid() {
     return RegExp(
-        r"^[a-zA-Z0-9.a-zA-Z0-9!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
-        .hasMatch(this);
+      r"^[a-zA-Z0-9.a-zA-Z0-9!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
+    ).hasMatch(this);
   }
 
   bool isPhoneValid() {
     return RegExp(r"(^(?:[+0]9)?[0-9]{10,12}$)").hasMatch(this);
   }
+}
+
+Color getTripStatusColor(TripStatus status) {
+  switch (status) {
+    case TripStatus.active:
+      return ColorRes.green;
+    case TripStatus.upcoming:
+      return ColorRes.primary2;
+    case TripStatus.completed:
+      return ColorRes.darkGrey;
+    case TripStatus.cancelled:
+      return ColorRes.red2;
+  }
+}
+
+Color getTripStatusOpacityColor(TripStatus status) {
+  switch (status) {
+    case TripStatus.active:
+      return ColorRes.lightGreen;
+    case TripStatus.upcoming:
+      return ColorRes.lightPrimaryColor;
+    case TripStatus.completed:
+      return ColorRes.lightGray3;
+    case TripStatus.cancelled:
+      return ColorRes.lightRed;
+  }
+}
+String capitalizeEnum(dynamic enumValue) {
+  final name = enumValue.toString().split('.').last;
+  return name[0].toUpperCase() + name.substring(1);
 }
 
 extension StringFormatingExt on String {
@@ -160,7 +190,7 @@ extension DoubleExtension on double {
   /// prettify
   String get prettify =>
       // toStringAsFixed guarantees the specified number of fractional
-  // digits, so the regular expression is simpler than it would need to
-  // be for more general cases.
-  toStringAsFixed(2).replaceFirst(RegExp(r'\.?0*$'), '');
+      // digits, so the regular expression is simpler than it would need to
+      // be for more general cases.
+      toStringAsFixed(2).replaceFirst(RegExp(r'\.?0*$'), '');
 }

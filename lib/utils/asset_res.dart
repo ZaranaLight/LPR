@@ -27,10 +27,13 @@ class AssetRes {
   static const clockIcon = "${_icons}clock.svg";
   static const notificationIcon = "${_icons}notification.svg";
   static const calenderIcon = "${_icons}calender.svg";
+  static const dashedLineIcon = "${_icons}dashed_line.svg";
+  static const finalDestinationIcon = "${_icons}final_destination_icon.svg";
 
   ///__________________________________ images __________________________________///
   static const appLogo = "${_images}app_logo.png";
   static const artworkImg = "${_images}artwork_img.png";
+  static const mapImg = "${_images}map_img.png";
   static const onboardingImg = "${_images}onboarding_img.png";
 
   ///__________________________________ temp __________________________________///

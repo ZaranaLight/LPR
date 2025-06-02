@@ -22,9 +22,25 @@ class TripsScreen extends StatelessWidget {
             body: Column(
               children: [
                 Container(
-                  decoration: BoxDecoration(color: ColorRes.white),
-                  padding: EdgeInsets.symmetric(
-                    horizontal: Constants.horizontalPadding,
+                  padding: EdgeInsets.only(
+                    right: 24.pw,
+                    left: 24.pw,
+                    top: 10.ph,
+                  ),
+                  decoration: BoxDecoration(
+                    color: ColorRes.white,
+                    border: Border.all(color: ColorRes.borderColor),
+                    boxShadow: [
+                      BoxShadow(
+                        color: ColorRes.black.withValues(alpha: 0.05),
+                        // Color with opacity
+                        offset: Offset(0, 1),
+                        // x = 0, y = 4
+                        blurRadius: 2,
+                        // blur = 10
+                        spreadRadius: 0, // spread = 0
+                      ),
+                    ],
                   ),
                   child: Column(
                     children: [
@@ -127,15 +143,14 @@ class TripsScreen extends StatelessWidget {
         (MediaQuery.of(context).size.width -
             5.7 * Constants.horizontalPadding) /
         tabCount;
-
     return SizedBox(
       height: 32.pw,
       child: Stack(
         children: [
           /// Sliding background animation
           AnimatedPositioned(
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeInOut,
+            duration: const Duration(milliseconds: 250),
+            curve: Curves.easeIn,
             left: tabWidth * provider.state.selectedIndex,
             top: 0,
             bottom: 0,
@@ -158,7 +173,6 @@ class TripsScreen extends StatelessWidget {
                 context.l10n?.amTrips ?? "",
                 context.l10n?.pmTrips ?? "",
               ][index];
-
               return Builder(
                 builder: (tabContext) {
                   return InkWell(
@@ -178,26 +192,62 @@ class TripsScreen extends StatelessWidget {
       ),
     );
   }
-
   Widget _buildTabContent(BuildContext context) {
     return Expanded(
       child: BlocBuilder<TripsCubit, TripsState>(
         builder: (context, state) {
+          final direction =
+          state.selectedIndex >= state.previousIndex ? 1.0 : -1.0;
+
           return AnimatedSwitcher(
-            duration: const Duration(milliseconds: 300),
+            duration: const Duration(milliseconds: 250),
             transitionBuilder: (child, animation) {
-              return FadeTransition(opacity: animation, child: child);
+              final offsetAnimation = Tween<Offset>(
+                begin: Offset(direction, 0),
+                end: Offset.zero,
+              ).animate(animation);
+
+              return SlideTransition(
+                position: offsetAnimation,
+                child: FadeTransition(
+                  opacity: animation,
+                  child: child,
+                ),
+              );
             },
             child: [
-              TripListWidget(),
-              Center(child: Text('Second tab')),
-              Center(child: Text('Third tab')),
+              TripListWidget(key: const ValueKey(0)),
+              TripListWidget(key: const ValueKey(1)),
+              TripListWidget(key: const ValueKey(2)),
             ][state.selectedIndex],
           );
         },
       ),
     );
   }
+
+  // Widget _buildTabContent(BuildContext context) {
+  //   return Expanded(
+  //     child: BlocBuilder<TripsCubit, TripsState>(
+  //       builder: (context, state) {
+  //         return AnimatedSwitcher(
+  //           duration: const Duration(milliseconds: 300),
+  //           switchInCurve: Curves.easeInOut,
+  //           reverseDuration: const Duration(milliseconds: 300),
+  //
+  //           transitionBuilder: (child, animation) {
+  //             return FadeTransition(opacity: animation, child: child);
+  //           },
+  //           child: [
+  //             TripListWidget(),
+  //             TripListWidget(),
+  //             TripListWidget(),
+  //           ][state.selectedIndex],
+  //         );
+  //       },
+  //     ),
+  //   );
+  // }
 
   Widget _tabWidget(String? text, bool isSelected, BuildContext context) {
     return BlocBuilder<TripsCubit, TripsState>(

@@ -61,6 +61,13 @@ class RouteManager {
           settings: settings,
         );
 
+      /// Trip Detail Screen
+      case TripDetailScreen.routeName:
+        return MaterialPageRoute(
+          builder: TripDetailScreen.builder,
+          settings: settings,
+        );
+
       ///Settings Screen
       case SettingsScreen.routeName:
         return MaterialPageRoute(

@@ -1,5 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:table_calendar/table_calendar.dart';
 
 final GlobalKey calendarKey = GlobalKey();
 
