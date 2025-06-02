@@ -109,4 +109,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get specialInstructions => 'Special instructions';
+
+  @override
+  String get studentMustBeGivenToCaregiverUponArrivalToSchoolOrHome => 'Student must be given to caregiver upon arrival to school or home.';
+
+  @override
+  String get handToHandTransferOnly => 'Hand to hand transfer only.';
+
+  @override
+  String get makeSureChildLocksAreEngagedWhileTransportingStudentAtAllTimes => 'Make sure child locks are engaged while transporting student at all times.';
+
+  @override
+  String get adultMustTakeStudentFromVehicleInThePM => 'Adult must take student from vehicle in the pm.';
+
+  @override
+  String get scheduledTrips => 'Scheduled Trips';
+
+  @override
+  String get amTrips => 'AM Trips';
+
+  @override
+  String get students => 'Students';
+
+  @override
+  String get view => 'View';
+
+  @override
+  String get upcoming => 'Upcoming';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get tripsHistory => 'Trips History';
+
+  @override
+  String get tripDetails => 'Trip Details';
+
+  @override
+  String get distance => 'Distance';
+
+  @override
+  String get tripType => 'Trip Type';
+
+  @override
+  String get mmddyy => 'mm/dd/yy';
 }

@@ -1,7 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/auth/login/login_screen.dart';
-import 'package:lpr_driver/screens/auth/otp/otp_screen.dart';
-import 'package:lpr_driver/screens/onboarding/onboarding_screen.dart';
 
 class RouteManager {
   static String get initialRoute => SplashScreen.routeName;
@@ -29,17 +26,24 @@ class RouteManager {
           settings: settings,
         );
 
-    /// Otp Screen
+      /// Otp Screen
       case OtpScreen.routeName:
         return MaterialPageRoute(
           builder: OtpScreen.builder,
           settings: settings,
         );
 
-    /// History Screen
+      /// History Screen
       case HistoryScreen.routeName:
         return MaterialPageRoute(
           builder: HistoryScreen.builder,
+          settings: settings,
+        );
+
+      /// Schedule Screen
+      case ScheduleScreen.routeName:
+        return MaterialPageRoute(
+          builder: ScheduleScreen.builder,
           settings: settings,
         );
 

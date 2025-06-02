@@ -1,5 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/onboarding/onboarding_screen.dart';
 
 bool _splashInit = false;
 
@@ -27,7 +26,8 @@ class SplashScreen extends StatelessWidget {
     if (_splashInit) return;
     _splashInit = true;
     Timer(1000.milliseconds, () {
-      context.navigator.pushReplacementNamed(OnboardingScreen.routeName);
+      // context.navigator.pushReplacementNamed(OnboardingScreen.routeName);
+      context.navigator.pushReplacementNamed(ScheduleScreen.routeName);
     });
   }
 }

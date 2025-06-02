@@ -12,8 +12,12 @@ class AssetRes {
   static const eyeOpenIcon = "${_icons}eye_open_icon.svg";
   static const arrowLeftIcon = "${_icons}arrow_left_icon.svg";
   static const backIcon = "${_icons}back_icon.svg";
-  static const closeIcon = "${_icons}close_icon.svg";
-  static const homeIcon = "${_icons}home_icon.svg";
+  static const closeIcon = "${_icons}close.svg";
+  static const homeIcon = "${_icons}home.svg";
+  static const roadIcon = "${_icons}road.svg";
+  static const clockIcon = "${_icons}clock.svg";
+  static const notificationIcon = "${_icons}notification.svg";
+  static const calenderIcon = "${_icons}calender.svg";
 
   ///__________________________________ images __________________________________///
   static const appLogo = "${_images}app_logo.png";
