@@ -1,4 +1,3 @@
-import 'package:lpr_driver/common/widget/buttons.dart';
 import 'package:lpr_driver/lpr_driver.dart';
 
 class OnboardingScreen extends StatelessWidget {

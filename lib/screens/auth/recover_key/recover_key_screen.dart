@@ -1,9 +1,4 @@
-import 'package:lpr_driver/common/widget/app_text_feild.dart';
-import 'package:lpr_driver/common/widget/appbars.dart';
-import 'package:lpr_driver/common/widget/buttons.dart';
-import 'package:lpr_driver/common/widget/custom_scroll.dart';
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/auth/recover_key/cubit/recover_key_cubit.dart';
 
 class RecoverKeyScreen extends StatelessWidget {
   const RecoverKeyScreen({super.key});

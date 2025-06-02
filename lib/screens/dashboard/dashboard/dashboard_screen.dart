@@ -1,8 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/dashboard/dashboard/cubit/dashboard_cubit.dart';
-import 'package:lpr_driver/screens/dashboard/schedule/schedule_screen.dart';
-import 'package:lpr_driver/screens/dashboard/settings/settings_screen.dart';
-import 'package:lpr_driver/screens/dashboard/trips/trips_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});

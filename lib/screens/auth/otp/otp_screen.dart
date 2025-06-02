@@ -1,10 +1,5 @@
-import 'package:lpr_driver/common/widget/appbars.dart';
-import 'package:lpr_driver/common/widget/buttons.dart';
-import 'package:lpr_driver/common/widget/common_widgets.dart';
-import 'package:lpr_driver/common/widget/custom_scroll.dart';
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/auth/otp/cubit/otp_cubit.dart';
-import 'package:pinput/pinput.dart';
+
 
 class OtpScreen extends StatelessWidget {
   const OtpScreen({super.key});
