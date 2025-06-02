@@ -1,6 +1,3 @@
-import 'package:lpr_driver/common/widget/app_text_feild.dart';
-import 'package:lpr_driver/common/widget/buttons.dart';
-import 'package:lpr_driver/common/widget/custom_scroll.dart';
 import 'package:lpr_driver/lpr_driver.dart';
 
 class LoginScreen extends StatelessWidget {

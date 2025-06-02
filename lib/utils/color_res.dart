@@ -26,4 +26,5 @@ class ColorRes {
   static const Color lightGreen = Color(0xFFD1FAE5);
   static const Color darkRed = Color(0xFFB91C1C);
   static const Color darkGreen = Color(0xFF34A853);
+  static const Color darkGrey = Color(0xFF4B5563);
 }
