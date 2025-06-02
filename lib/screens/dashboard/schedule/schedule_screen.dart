@@ -1,4 +1,4 @@
-import 'package:lpr_driver/lpr_driver.dart';
+import 'package:lpr_driver/lpr_driver.dart' hide ScheduleCubit;
 import 'package:lpr_driver/screens/dashboard/schedule/cubit/schedule_cubit.dart';
 
 class ScheduleScreen extends StatelessWidget {

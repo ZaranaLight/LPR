@@ -1,12 +1,14 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
 class HistoryState extends Equatable {
-  const HistoryState();
+  final bool isTimeStart;
 
-  HistoryState copyWith() {
-    return HistoryState();
+  const HistoryState({this.isTimeStart = false});
+
+  HistoryState copyWith({bool? isTimeStart}) {
+    return HistoryState(isTimeStart: isTimeStart ?? this.isTimeStart);
   }
 
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [isTimeStart];
 }

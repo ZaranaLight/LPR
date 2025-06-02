@@ -1,6 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
 import 'package:lpr_driver/screens/auth/new_password/new_password_screen.dart';
-import 'package:lpr_driver/screens/auth/otp/otp_screen.dart';
 import 'package:lpr_driver/screens/auth/recover_key/recover_key_screen.dart';
 import 'package:lpr_driver/screens/dashboard/dashboard/dashboard_screen.dart';
 import 'package:lpr_driver/screens/dashboard/settings/settings_screen.dart';
@@ -32,7 +31,7 @@ class RouteManager {
           settings: settings,
         );
 
-      /// Otp Screen
+    /// Otp Screen
       case OtpScreen.routeName:
         return MaterialPageRoute(
           builder: OtpScreen.builder,
@@ -78,6 +77,13 @@ class RouteManager {
       case HistoryScreen.routeName:
         return MaterialPageRoute(
           builder: HistoryScreen.builder,
+          settings: settings,
+        );
+
+      /// Schedule Screen
+      case ScheduleScreen.routeName:
+        return MaterialPageRoute(
+          builder: ScheduleScreen.builder,
           settings: settings,
         );
 

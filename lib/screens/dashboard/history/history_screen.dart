@@ -18,10 +18,11 @@ class HistoryScreen extends StatelessWidget {
       builder: (context, state) {
         return Scaffold(
           body: SafeArea(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 24.pw),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.ph),
               child: Column(
                 children: [
+                  /// Back Button
                   Align(
                     alignment: Alignment.centerRight,
                     child: Container(
@@ -30,6 +31,16 @@ class HistoryScreen extends StatelessWidget {
                         borderRadius: BorderRadius.horizontal(
                           right: Radius.circular(30),
                         ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(
+                              alpha: 0.1,
+                            ), // subtle shadow
+                            offset: Offset(0, 4), // horizontal, vertical
+                            blurRadius: 10,
+                            spreadRadius: 1,
+                          ),
+                        ],
                       ),
                       child: Material(
                         color: Colors.transparent,
@@ -64,6 +75,7 @@ class HistoryScreen extends StatelessWidget {
                   /// space
                   4.ph.spaceVertical,
 
+                  /// Appbar
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -103,16 +115,64 @@ class HistoryScreen extends StatelessWidget {
                           context.l10n?.nextStop ?? "",
                           style: styleW600S16.copyWith(color: ColorRes.primary),
                         ),
+
+                        /// space
                         8.ph.spaceVertical,
-                        Text(
-                          "Dominion Day School",
-                          style: styleW500S14.copyWith(
-                            color: ColorRes.greyShade2,
-                          ),
+
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text("Theresa Webb", style: styleW600S16),
+
+                            Text(
+                              "ETA: 5 mins",
+                              style: styleW400S16.copyWith(
+                                color: ColorRes.gray,
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        Row(
+                          children: [
+                            /// Address Text
+                            Expanded(
+                              child: Text(
+                                "123 Oak Street, Springfiel",
+                                style: styleW500S14.copyWith(
+                                  color: ColorRes.gray,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+
+                            /// space
+                            8.pw.spaceHorizontal,
+
+                            /// Road Icon
+                            SvgAsset(imagePath: AssetRes.roadIcon),
+
+                            /// space
+                            8.pw.spaceHorizontal,
+
+                            Text(
+                              "2 miles",
+                              style: styleW500S14.copyWith(
+                                color: ColorRes.greyShade2,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
                   ),
+
+                  /// Listview Builder
+                  WaitingTimeListview(),
+
+                  /// space
+                  16.ph.spaceVertical,
                 ],
               ),
             ),

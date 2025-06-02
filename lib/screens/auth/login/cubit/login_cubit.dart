@@ -1,5 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/auth/otp/otp_screen.dart';
 
 part 'login_state.dart';
 

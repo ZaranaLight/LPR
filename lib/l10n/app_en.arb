@@ -49,5 +49,20 @@
   "hardPartitionRequired": "Hard Partition required:",
   "safetyVestRequired": "Safety Vest required:",
   "additionalStudent": "Additional student:",
-  "specialInstructions": "Special instructions"
+  "specialInstructions": "Special instructions",
+  "studentMustBeGivenToCaregiverUponArrivalToSchoolOrHome": "Student must be given to caregiver upon arrival to school or home.",
+  "handToHandTransferOnly": "Hand to hand transfer only.",
+  "makeSureChildLocksAreEngagedWhileTransportingStudentAtAllTimes": "Make sure child locks are engaged while transporting student at all times.",
+  "adultMustTakeStudentFromVehicleInThePM": "Adult must take student from vehicle in the pm.",
+  "scheduledTrips": "Scheduled Trips",
+  "amTrips": "AM Trips",
+  "students": "Students",
+  "view": "View",
+  "upcoming": "Upcoming",
+  "completed": "Completed",
+  "tripsHistory": "Trips History",
+  "tripDetails": "Trip Details",
+  "distance": "Distance",
+  "tripType": "Trip Type",
+  "mmddyy": "mm/dd/yy"
 }

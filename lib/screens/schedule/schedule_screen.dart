@@ -1,0 +1,120 @@
+import 'package:lpr_driver/lpr_driver.dart';
+
+class ScheduleScreen extends StatelessWidget {
+  const ScheduleScreen({super.key});
+
+  static const routeName = "schedule";
+
+  static Widget builder(BuildContext context) {
+    return BlocProvider<ScheduleCubit>(
+      create: (c) => ScheduleCubit(),
+      child: ScheduleScreen(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<ScheduleCubit, ScheduleState>(
+      builder: (context, state) {
+        return Scaffold(
+          body: Column(
+            children: [
+              Container(
+                padding: EdgeInsets.only(right: 24.pw, left: 24.pw, top: 60.ph),
+                decoration: BoxDecoration(
+                  color: ColorRes.white,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(
+                        alpha: 0.1,
+                      ), // subtle shadow
+                      offset: Offset(0, 4), // horizontal, vertical
+                      blurRadius: 10,
+                      spreadRadius: 1,
+                    ),
+                  ],
+                ),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          context.l10n?.scheduledTrips ?? "",
+                          style: styleW700S24,
+                        ),
+
+                        SvgAsset(imagePath: AssetRes.notificationIcon),
+                      ],
+                    ),
+
+                    // space
+                    24.ph.spaceVertical,
+
+                    Row(
+                      children: [
+                        appBarButton(
+                          title: context.l10n?.mmddyy ?? "",
+                          onTap: () {},
+                          isIconShow: true,
+                        ),
+
+                        /// space
+                        12.pw.spaceHorizontal,
+
+                        appBarButton(
+                          title: context.l10n?.amTrips ?? "",
+                          onTap: () {},
+                          isIconShow: false,
+                        ),
+
+                        /// space
+                        12.pw.spaceHorizontal,
+
+                        appBarButton(
+                          title: context.l10n?.pmTrip ?? "",
+                          onTap: () {},
+                          isIconShow: false,
+                        ),
+                      ],
+                    ),
+
+                    // space
+                    16.ph.spaceVertical,
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget appBarButton({
+    required String title,
+    required Function()? onTap,
+    required bool isIconShow,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.pw, vertical: 6.ph),
+        decoration: BoxDecoration(
+          border: Border.all(color: ColorRes.borderColor),
+          borderRadius: BorderRadius.circular(30),
+        ),
+        child: Row(
+          children: [
+            Text(title, style: styleW400S14),
+
+            /// space
+            if (isIconShow) 12.pw.spaceHorizontal,
+
+            if (isIconShow) SvgAsset(imagePath: AssetRes.calenderIcon),
+          ],
+        ),
+      ),
+    );
+  }
+}

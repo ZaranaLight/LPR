@@ -398,6 +398,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Special instructions'**
   String get specialInstructions;
+
+  /// No description provided for @studentMustBeGivenToCaregiverUponArrivalToSchoolOrHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Student must be given to caregiver upon arrival to school or home.'**
+  String get studentMustBeGivenToCaregiverUponArrivalToSchoolOrHome;
+
+  /// No description provided for @handToHandTransferOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand to hand transfer only.'**
+  String get handToHandTransferOnly;
+
+  /// No description provided for @makeSureChildLocksAreEngagedWhileTransportingStudentAtAllTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure child locks are engaged while transporting student at all times.'**
+  String get makeSureChildLocksAreEngagedWhileTransportingStudentAtAllTimes;
+
+  /// No description provided for @adultMustTakeStudentFromVehicleInThePM.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult must take student from vehicle in the pm.'**
+  String get adultMustTakeStudentFromVehicleInThePM;
+
+  /// No description provided for @scheduledTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled Trips'**
+  String get scheduledTrips;
+
+  /// No description provided for @amTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'AM Trips'**
+  String get amTrips;
+
+  /// No description provided for @students.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get students;
+
+  /// No description provided for @view.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get view;
+
+  /// No description provided for @upcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get upcoming;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @tripsHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips History'**
+  String get tripsHistory;
+
+  /// No description provided for @tripDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip Details'**
+  String get tripDetails;
+
+  /// No description provided for @distance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get distance;
+
+  /// No description provided for @tripType.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip Type'**
+  String get tripType;
+
+  /// No description provided for @mmddyy.
+  ///
+  /// In en, this message translates to:
+  /// **'mm/dd/yy'**
+  String get mmddyy;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
