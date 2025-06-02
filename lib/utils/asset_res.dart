@@ -14,10 +14,15 @@ class AssetRes {
   static const backIcon = "${_icons}back_icon.svg";
   static const closeIcon = "${_icons}close_icon.svg";
   static const homeIcon = "${_icons}home_icon.svg";
-  static const tripActiveIcon = "${_icons}trip_icon.svg";
-  static const calenderTickIcon = "${_icons}calender_tick_icon.svg";
-  static const historyIcon = "${_icons}history_icon.svg";
-  static const settingsIcon = "${_icons}settings_icon.svg";
+  static const tripActiveIcon = "${_icons}trip_active_icon.svg";
+  static const tripInActiveIcon = "${_icons}trip_inactive_icon.svg";
+  static const calenderInActiveTickIcon = "${_icons}calendar_tick_icon.svg";
+  static const calenderActiveTickIcon = "${_icons}calender_active_icon.svg";
+  static const historyInActiveIcon = "${_icons}history_inactive_icon.svg";
+  static const historyActiveIcon = "${_icons}history_active_icon.svg";
+  static const settingsInActiveIcon = "${_icons}settings_inactive_icon.svg";
+  static const settingsActiveIcon = "${_icons}setting_active_icon.svg";
+
 
   ///__________________________________ images __________________________________///
   static const appLogo = "${_images}app_logo.png";
