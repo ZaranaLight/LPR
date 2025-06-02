@@ -1,5 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/dashboard/trips/cubit/trips_cubit.dart';
 
 class TripsScreen extends StatelessWidget {
   const TripsScreen({super.key});

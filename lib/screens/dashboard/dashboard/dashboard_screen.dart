@@ -3,7 +3,7 @@ import 'package:lpr_driver/lpr_driver.dart';
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
 
-  static const routeName = "employee/dashboard";
+  static const routeName = "dashboard";
 
   static Widget builder(BuildContext context) {
     return BlocProvider<DashboardCubit>(
@@ -55,18 +55,12 @@ class _BottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(
-        left: Constants.horizontalPadding,
-        right: Constants.horizontalPadding,
-        top: 5.ph,
-      ),
+      padding: EdgeInsets.only(top: 5.ph),
       color: ColorRes.white,
       child: SafeArea(
         child: Container(
-          margin: EdgeInsets.only(bottom: 5.ph),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(500),
-            color: ColorRes.black,
+            color: ColorRes.black.withValues(alpha: 0.8),
             boxShadow: [
               BoxShadow(
                 color: ColorRes.gray.withValues(alpha: 0.1),
@@ -132,7 +126,7 @@ class _SingleItem extends StatelessWidget {
             color: Colors.transparent,
             child: InkWell(
               onTap: () => context.read<DashboardCubit>().onTabChanged(index),
-              borderRadius: BorderRadius.circular(500),
+              borderRadius: BorderRadius.circular(5),
               child: AnimatedSwitcher(
                 duration: 200.milliseconds,
                 transitionBuilder: (child, animation) {
@@ -146,7 +140,7 @@ class _SingleItem extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     /// Space
-                    14.ph.spaceVertical,
+                    12.ph.spaceVertical,
 
                     /// Icon
                     SvgAsset(
@@ -160,15 +154,13 @@ class _SingleItem extends StatelessWidget {
                     /// Title
                     Text(
                       name,
-                      style: styleW400S12.copyWith(
-                        color: isSelected
-                            ? ColorRes.primary
-                            : ColorRes.greyShade2,
-                      ),
+                      style: isSelected
+                          ? styleW600S12.copyWith(color: ColorRes.primary)
+                          : styleW400S12.copyWith(color: ColorRes.greyShade5),
                     ),
 
                     /// Space
-                    14.ph.spaceVertical,
+                    12.ph.spaceVertical,
                   ],
                 ),
               ),

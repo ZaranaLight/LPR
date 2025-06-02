@@ -1,6 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/dashboard/schedule/cubit/schedule_cubit.dart';
-import 'package:lpr_driver/screens/dashboard/schedule/cubit/schedule_state.dart';
 
 class ScheduleScreen extends StatelessWidget {
   const ScheduleScreen({super.key});

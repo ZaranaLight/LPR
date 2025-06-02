@@ -1,5 +1,3 @@
-import 'package:lpr_driver/common/widget/appbars.dart';
-import 'package:lpr_driver/common/widget/common_widgets.dart';
 import 'package:lpr_driver/lpr_driver.dart';
 
 

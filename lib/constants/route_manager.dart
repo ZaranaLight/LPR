@@ -1,10 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/auth/new_password/new_password_screen.dart';
-import 'package:lpr_driver/screens/auth/recover_key/recover_key_screen.dart';
-import 'package:lpr_driver/screens/dashboard/dashboard/dashboard_screen.dart';
-import 'package:lpr_driver/screens/dashboard/schedule/schedule_screen.dart';
-import 'package:lpr_driver/screens/dashboard/settings/settings_screen.dart';
-import 'package:lpr_driver/screens/dashboard/trips/trips_screen.dart';
 
 class RouteManager {
   static String get initialRoute => SplashScreen.routeName;
@@ -32,7 +26,7 @@ class RouteManager {
           settings: settings,
         );
 
-    /// Otp Screen
+      /// Otp Screen
       case OtpScreen.routeName:
         return MaterialPageRoute(
           builder: OtpScreen.builder,

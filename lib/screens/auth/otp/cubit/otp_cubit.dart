@@ -1,4 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
+
 part 'otp_state.dart';
 
 class OtpCubit extends Cubit<OtpState> {

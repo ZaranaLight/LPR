@@ -1,4 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
+
 part 'recover_key_state.dart';
 
 class RecoverKeyCubit extends Cubit<RecoverKeyState> {

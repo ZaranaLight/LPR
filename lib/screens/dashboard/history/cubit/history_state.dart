@@ -1,4 +1,4 @@
-import 'package:lpr_driver/lpr_driver.dart';
+part of 'history_cubit.dart';
 
 class HistoryState extends Equatable {
   final bool isTimeStart;

@@ -1,4 +1,4 @@
-import 'package:lpr_driver/lpr_driver.dart';
+part of 'schedule_cubit.dart';
 
 class ScheduleState extends Equatable {
   const ScheduleState();
