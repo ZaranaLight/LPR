@@ -495,6 +495,12 @@ abstract class AppLocalizations {
   /// **'mm/dd/yy'**
   String get mmddyy;
 
+  /// No description provided for @am.
+  ///
+  /// In en, this message translates to:
+  /// **'AM'**
+  String get am;
+
   /// No description provided for @today.
   ///
   /// In en, this message translates to:

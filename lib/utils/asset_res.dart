@@ -1,6 +1,7 @@
 class AssetRes {
   static const _icons = "assets/icons/";
   static const _images = "assets/images/";
+
   // static const _temp = "assets/temp/";
 
   ///__________________________________ icons __________________________________///
@@ -20,6 +21,8 @@ class AssetRes {
   static const historyActiveIcon = "${_icons}history_active_icon.svg";
   static const settingsInActiveIcon = "${_icons}settings_inactive_icon.svg";
   static const settingsActiveIcon = "${_icons}setting_active_icon.svg";
+  static const peoplesIcon = "${_icons}peoples.svg";
+  static const viewIcon = "${_icons}view_icon.svg";
   static const roadIcon = "${_icons}road.svg";
   static const clockIcon = "${_icons}clock.svg";
   static const notificationIcon = "${_icons}notification.svg";

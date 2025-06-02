@@ -98,78 +98,7 @@ class ScheduleScreen extends StatelessWidget {
                     bottom: Constants.safeAreaPadding.bottom,
                   ),
                   itemBuilder: (ctx, ind) {
-                    return Container(
-                      margin: EdgeInsets.symmetric(vertical: 8.ph),
-                      padding: EdgeInsets.all(20.pw),
-                      decoration: BoxDecoration(
-                        color: ColorRes.white,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: ColorRes.borderColor),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text("Dominion Day School", style: styleW700S20),
-
-                              Container(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 8.pw,
-                                  vertical: 5.ph,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: ColorRes.borderColor,
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                child: Text(
-                                  context.l10n?.upcoming ?? "",
-                                  style: styleW400S12.copyWith(
-                                    color: ColorRes.darkGrey,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-
-                          /// space
-                          8.ph.spaceVertical,
-
-                          Row(
-                            children: [
-                              /// Address Text
-                              Expanded(
-                                child: Text(
-                                  "123 Oak Street, Springfiel",
-                                  style: styleW500S14.copyWith(
-                                    color: ColorRes.gray,
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-
-                              /// space
-                              8.pw.spaceHorizontal,
-
-                              /// Road Icon
-                              SvgAsset(imagePath: AssetRes.roadIcon),
-
-                              /// space
-                              8.pw.spaceHorizontal,
-
-                              Text(
-                                "2 miles",
-                                style: styleW500S14.copyWith(
-                                  color: ColorRes.greyShade2,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    );
+                    return TripCell();
                   },
                 ),
               ),
@@ -185,23 +114,28 @@ class ScheduleScreen extends StatelessWidget {
     required Function()? onTap,
     required bool isIconShow,
   }) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16.pw, vertical: 6.ph),
+    return Material(
+      color: Colors.transparent,
+      child: Ink(
         decoration: BoxDecoration(
           border: Border.all(color: ColorRes.borderColor),
           borderRadius: BorderRadius.circular(30),
         ),
-        child: Row(
-          children: [
-            Text(title, style: styleW400S14),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(30),
+          onTap: onTap,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.pw, vertical: 6.ph),
+            child: Row(
+              children: [
+                Text(title, style: styleW400S14),
 
-            /// space
-            if (isIconShow) 12.pw.spaceHorizontal,
+                if (isIconShow) 12.pw.spaceHorizontal,
 
-            if (isIconShow) SvgAsset(imagePath: AssetRes.calenderIcon),
-          ],
+                if (isIconShow) SvgAsset(imagePath: AssetRes.calenderIcon),
+              ],
+            ),
+          ),
         ),
       ),
     );

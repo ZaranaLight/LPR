@@ -214,4 +214,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myTrips => 'My trips';
+
+  @override
+  String get am => 'AM';
 }

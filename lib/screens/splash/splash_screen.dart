@@ -28,6 +28,7 @@ class SplashScreen extends StatelessWidget {
     Timer(1000.milliseconds, () {
       context.navigator.pushReplacementNamed(DashboardScreen.routeName);
       // context.navigator.pushReplacementNamed(OnboardingScreen.routeName);
+
       // context.navigator.pushReplacementNamed(ScheduleScreen.routeName);
     });
   }

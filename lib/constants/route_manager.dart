@@ -82,6 +82,13 @@ class RouteManager {
           settings: settings,
         );
 
+      /// Schedule Screen
+      case TripHistoryScreen.routeName:
+        return MaterialPageRoute(
+          builder: TripHistoryScreen.builder,
+          settings: settings,
+        );
+
       default:
         return MaterialPageRoute(
           builder: (context) => const UnKnownScreen(),
