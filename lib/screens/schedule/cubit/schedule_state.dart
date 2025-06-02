@@ -3,7 +3,7 @@ import 'package:lpr_driver/lpr_driver.dart';
 class ScheduleState extends Equatable {
   const ScheduleState();
 
-  ScheduleState copyWith({bool? isTimeStart}) {
+  ScheduleState copyWith() {
     return ScheduleState();
   }
 
