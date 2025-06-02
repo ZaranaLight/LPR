@@ -56,7 +56,11 @@ class ScheduleScreen extends StatelessWidget {
                       children: [
                         appBarButton(
                           title: context.l10n?.mmddyy ?? "",
-                          onTap: () {},
+                          onTap: () {
+                            context
+                                .read<ScheduleCubit>()
+                                .showCustomDateRangePicker(context);
+                          },
                           isIconShow: true,
                         ),
 

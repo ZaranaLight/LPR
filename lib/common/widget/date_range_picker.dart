@@ -1,5 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:table_calendar/table_calendar.dart';
 
 final GlobalKey calendarKey = GlobalKey();
 
@@ -56,6 +55,7 @@ class CustomDateRangeCalendarState extends State<CustomDateRangeCalendar> {
             color: ColorRes.creamyBeige,
             shape: BoxShape.circle, // circle with no borderRadius
           ),
+          selectedTextStyle: styleW600S20.copyWith(color: ColorRes.beige),
           outsideDaysVisible: false,
           rangeHighlightColor: Colors.brown.shade100,
           rangeStartDecoration: BoxDecoration(
@@ -87,13 +87,35 @@ class CustomDateRangeCalendarState extends State<CustomDateRangeCalendar> {
               },
               child: Container(
                 decoration: BoxDecoration(
-                  color: Colors.brown.shade200,
+                  color: ColorRes.creamyBeige,
                   borderRadius: BorderRadius.horizontal(
                     right: Radius.circular(10),
                   ),
                   shape: BoxShape.rectangle,
                 ),
-                child: Center(child: Text('${day.day}')),
+                child: Center(
+                  child: Text(
+                    '${day.day}',
+                    style: styleW600S20.copyWith(color: ColorRes.beige),
+                  ),
+                ),
+              ),
+            );
+          },
+          rangeStartBuilder: (context, day, focusedDay) {
+            return Container(
+              decoration: BoxDecoration(
+                color: ColorRes.creamyBeige,
+                borderRadius: BorderRadius.horizontal(
+                  left: Radius.circular(10),
+                ),
+                shape: BoxShape.rectangle,
+              ),
+              child: Center(
+                child: Text(
+                  '${day.day}',
+                  style: styleW600S15.copyWith(color: ColorRes.beige),
+                ),
               ),
             );
           },
