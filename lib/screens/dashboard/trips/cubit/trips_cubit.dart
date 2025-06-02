@@ -10,4 +10,8 @@ class TripsCubit extends Cubit<TripsState> {
       emit(state.copyWith());
     }
   }
+
+  void changeTab(int index) {
+    refresh(state.copyWith(selectedIndex: index));
+  }
 }

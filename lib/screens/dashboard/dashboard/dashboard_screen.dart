@@ -56,7 +56,7 @@ class _BottomBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.only(top: 5.ph),
-      color: ColorRes.white,
+      color: ColorRes.black,
       child: SafeArea(
         child: Container(
           decoration: BoxDecoration(

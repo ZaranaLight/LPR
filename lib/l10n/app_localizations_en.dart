@@ -180,6 +180,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get amTrips => 'AM Trips';
 
   @override
+  String get pmTrips => 'PM Trips';
+
+  @override
   String get students => 'Students';
 
   @override
@@ -205,4 +208,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mmddyy => 'mm/dd/yy';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get myTrips => 'My trips';
 }

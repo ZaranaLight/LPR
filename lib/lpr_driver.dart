@@ -62,3 +62,4 @@ export 'package:lpr_driver/screens/dashboard/history/widget/waiting_time_listvie
 export 'package:lpr_driver/screens/dashboard/schedule/cubit/schedule_cubit.dart';
 export 'package:lpr_driver/screens/dashboard/settings/cubit/settings_cubit.dart';
 export 'package:lpr_driver/screens/dashboard/trips/cubit/trips_cubit.dart';
+export 'package:lpr_driver/screens/dashboard/trips/widget/trip_list_widget.dart';
