@@ -21,7 +21,7 @@ class OtpScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<OtpCubit, OtpState>(
-        builder: (context, state) {
+      builder: (context, state) {
         return Scaffold(
           body: Column(
             children: [
@@ -33,8 +33,12 @@ class OtpScreen extends StatelessWidget {
                 child: StackedLoader(
                   loading: state.loader,
                   child: CustomSingleChildScroll(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: Constants.horizontalPadding,
+                    padding: EdgeInsets.only(
+                      left: Constants.horizontalPadding,
+                      right: Constants.horizontalPadding,
+                      bottom:
+                          Constants.safeAreaPadding.bottom +
+                          Constants.horizontalPadding,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,7 +122,7 @@ class OtpScreen extends StatelessWidget {
                                   children: [
                                     TextSpan(
                                       text:
-                                      context.l10n?.ifYouDidNotReceiveCode,
+                                          context.l10n?.ifYouDidNotReceiveCode,
                                       style: styleW400S16.copyWith(
                                         color: ColorRes.gray,
                                       ),
@@ -154,7 +158,7 @@ class OtpScreen extends StatelessWidget {
             ],
           ),
         );
-      }
+      },
     );
   }
 

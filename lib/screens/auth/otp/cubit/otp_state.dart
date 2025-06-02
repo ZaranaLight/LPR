@@ -13,7 +13,12 @@ class OtpState extends Equatable {
     this.loader = false,
   });
 
-  OtpState copyWith({String? otpStr, bool? isOTPValidate, bool? loader,otpError}) {
+  OtpState copyWith({
+    String? otpStr,
+    bool? isOTPValidate,
+    bool? loader,
+    otpError,
+  }) {
     return OtpState(
       otpStr: otpStr ?? this.otpStr,
       otpError: otpError ?? this.otpError,
@@ -23,5 +28,5 @@ class OtpState extends Equatable {
   }
 
   @override
-  List<Object> get props => [otpStr,otpError, isOTPValidate, loader];
+  List<Object> get props => [otpStr, otpError, isOTPValidate, loader];
 }

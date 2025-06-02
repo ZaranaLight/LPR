@@ -32,8 +32,12 @@ class NewPasswordScreen extends StatelessWidget {
                 child: StackedLoader(
                   loading: state.loader,
                   child: CustomSingleChildScroll(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: Constants.horizontalPadding,
+                    padding: EdgeInsets.only(
+                      left: Constants.horizontalPadding,
+                      right: Constants.horizontalPadding,
+                      bottom:
+                          Constants.safeAreaPadding.bottom +
+                          Constants.horizontalPadding,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
