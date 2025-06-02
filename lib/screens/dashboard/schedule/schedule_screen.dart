@@ -21,6 +21,7 @@ class ScheduleScreen extends StatelessWidget {
         return Scaffold(
           body: Column(
             children: [
+              /// App Bar Container
               Container(
                 padding: EdgeInsets.only(right: 24.pw, left: 24.pw, top: 60.ph),
                 decoration: BoxDecoration(
@@ -84,6 +85,90 @@ class ScheduleScreen extends StatelessWidget {
                     // space
                     16.ph.spaceVertical,
                   ],
+                ),
+              ),
+
+              /// Space
+              8.ph.spaceVertical,
+
+              Expanded(
+                child: CustomListView(
+                  itemCount: 2,
+                  padding: EdgeInsets.symmetric(horizontal: 24.pw),
+                  itemBuilder: (ctx, ind) {
+                    return Container(
+                      margin: EdgeInsets.symmetric(vertical: 8.ph),
+                      padding: EdgeInsets.all(20.pw),
+                      decoration: BoxDecoration(
+                        color: ColorRes.white,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: ColorRes.borderColor),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text("Dominion Day School", style: styleW700S20),
+
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 8.pw,
+                                  vertical: 5.ph,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: ColorRes.borderColor,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Text(
+                                  context.l10n?.upcoming ?? "",
+                                  style: styleW400S12.copyWith(
+                                    color: ColorRes.darkGrey,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+
+                          /// space
+                          8.ph.spaceVertical,
+
+                          Row(
+                            children: [
+                              /// Address Text
+                              Expanded(
+                                child: Text(
+                                  "123 Oak Street, Springfiel",
+                                  style: styleW500S14.copyWith(
+                                    color: ColorRes.gray,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+
+                              /// space
+                              8.pw.spaceHorizontal,
+
+                              /// Road Icon
+                              SvgAsset(imagePath: AssetRes.roadIcon),
+
+                              /// space
+                              8.pw.spaceHorizontal,
+
+                              Text(
+                                "2 miles",
+                                style: styleW500S14.copyWith(
+                                  color: ColorRes.greyShade2,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
               ),
             ],

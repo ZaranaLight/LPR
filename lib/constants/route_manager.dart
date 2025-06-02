@@ -74,6 +74,41 @@ class RouteManager {
           settings: settings,
         );
 
+      /// Recover Key Screen
+      case RecoverKeyScreen.routeName:
+        return MaterialPageRoute(
+          builder: RecoverKeyScreen.builder,
+          settings: settings,
+        );
+
+      /// New Password Screen
+      case NewPasswordScreen.routeName:
+        return MaterialPageRoute(
+          builder: NewPasswordScreen.builder,
+          settings: settings,
+        );
+
+      /// Dashboard
+      case DashboardScreen.routeName:
+        return MaterialPageRoute(
+          builder: DashboardScreen.builder,
+          settings: settings,
+        );
+
+      /// Trips Screen
+      case TripsScreen.routeName:
+        return MaterialPageRoute(
+          builder: TripsScreen.builder,
+          settings: settings,
+        );
+
+      ///Settings Screen
+      case SettingsScreen.routeName:
+        return MaterialPageRoute(
+          builder: SettingsScreen.builder,
+          settings: settings,
+        );
+
       /// History Screen
       case HistoryScreen.routeName:
         return MaterialPageRoute(

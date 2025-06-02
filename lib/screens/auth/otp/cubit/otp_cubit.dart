@@ -1,6 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/auth/recover_key/recover_key_screen.dart';
-
 part 'otp_state.dart';
 
 class OtpCubit extends Cubit<OtpState> {

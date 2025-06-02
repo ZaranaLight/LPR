@@ -1,6 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/auth/new_password/new_password_screen.dart';
-
 part 'recover_key_state.dart';
 
 class RecoverKeyCubit extends Cubit<RecoverKeyState> {
