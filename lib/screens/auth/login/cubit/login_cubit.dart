@@ -30,6 +30,8 @@ class LoginCubit extends Cubit<LoginState> {
     }
     if (state.passwordController.text.trim().isEmpty) {
       passwordError = context.l10n?.passwordISRequired ?? '';
+    }else if (state.passwordController.text.length < 8) {
+      passwordError = context.l10n?.passwordLengthError ?? '';
     }
 
     refresh(state.copyWith(userIdError: userIdError, pwdError: passwordError));

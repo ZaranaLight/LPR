@@ -3,6 +3,7 @@
 class AssetRes {
   static const _icons = "assets/icons/";
   static const _images = "assets/images/";
+
   // static const _temp = "assets/temp/";
 
   ///__________________________________ icons __________________________________///
@@ -18,6 +19,16 @@ class AssetRes {
   static const clockIcon = "${_icons}clock.svg";
   static const notificationIcon = "${_icons}notification.svg";
   static const calenderIcon = "${_icons}calender.svg";
+  static const closeIcon = "${_icons}close_icon.svg";
+  static const homeIcon = "${_icons}home_icon.svg";
+  static const tripActiveIcon = "${_icons}trip_active_icon.svg";
+  static const tripInActiveIcon = "${_icons}trip_inactive_icon.svg";
+  static const calenderInActiveTickIcon = "${_icons}calendar_tick_icon.svg";
+  static const calenderActiveTickIcon = "${_icons}calender_active_icon.svg";
+  static const historyInActiveIcon = "${_icons}history_inactive_icon.svg";
+  static const historyActiveIcon = "${_icons}history_active_icon.svg";
+  static const settingsInActiveIcon = "${_icons}settings_inactive_icon.svg";
+  static const settingsActiveIcon = "${_icons}setting_active_icon.svg";
 
   ///__________________________________ images __________________________________///
   static const appLogo = "${_images}app_logo.png";

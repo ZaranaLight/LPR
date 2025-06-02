@@ -63,6 +63,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resendCode => 'resend code';
 
   @override
+  String get otpIsRequired => 'Otp is required';
+
+  @override
+  String get recoverKey => 'Recover Key';
+
+  @override
+  String get enterYourEmailAddressToSetPasswordAgain => 'Enter your email address to set password again';
+
+  @override
+  String get continueCap => 'Continue';
+
+  @override
+  String get newPasswordIsRequired => 'New password is required';
+
+  @override
+  String get confirmPasswordIsRequired => 'Confirm password is required';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
   String get userIDISRequired => 'User id is required';
 
   @override
@@ -72,7 +93,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verify => 'Verify';
 
   @override
+  String get newPassword => 'New password';
+
+  @override
+  String get enterNewPassword => 'Enter a new password';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get enterConfirmPassword => 'Enter Confirm password';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get passwordLengthError => 'Password must be longer than or equal to 8 characters';
+
+  @override
   String get pmTrip => 'PM Trip';
+
+  @override
+  String get trips => 'Trips';
+
+  @override
+  String get schedule => 'Schedule';
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get settings => 'Settings';
 
   @override
   String get nextStop => 'Next Stop';

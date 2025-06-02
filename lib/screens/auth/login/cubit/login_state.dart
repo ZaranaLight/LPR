@@ -18,7 +18,6 @@ class LoginState extends Equatable {
   final bool loader;
   final bool hidePwd;
 
-
   LoginState copyWith({
     bool? loader,
     String? userIdText,

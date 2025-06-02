@@ -23,7 +23,7 @@ class SubmitButton extends StatelessWidget {
     return AnimatedContainer(
       duration: 200.milliseconds,
       width: 100.w,
-      height: height ?? 55,
+      height: height ?? 48,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.pw),
         color: enable
