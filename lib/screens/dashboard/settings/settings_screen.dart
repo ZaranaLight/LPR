@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:lpr_driver/lpr_driver.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -58,7 +60,7 @@ class SettingsScreen extends StatelessWidget {
                       color: ColorRes.borderColor,
                       borderRadius: BorderRadius.circular(50.pw),
                     ),
-                    padding: EdgeInsets.all(6.pw),
+                    padding: EdgeInsets.all(12.pw),
                     child: AssetsImg(
                       imagePath: AssetRes.maskUserImg,
                       width: 32.pw,
@@ -81,7 +83,7 @@ class SettingsScreen extends StatelessWidget {
                         ),
 
                         ///Space between icon and text
-                        16.pw.spaceVertical,
+                        8.pw.spaceVertical,
 
                         /// Driver Role
                         Text(
@@ -101,8 +103,134 @@ class SettingsScreen extends StatelessWidget {
             /// Vertical space
             16.pw.spaceVertical,
 
-            
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: Constants.horizontalPadding,
+                vertical: 9.pw,
+              ),
+              child: Text(
+                context.l10n?.accountSetting ?? "",
+                style: styleW400S14.copyWith(color: ColorRes.gray),
+              ),
+            ),
+            _TabWidget(
+              onTap: () {
+                context.navigator.pushNamed(ChangePasswordScreen.routeName);
+              },
+              title: context.l10n?.changePassword ?? "",
+              leadImg: AssetRes.lockImg,
+            ),
+
+            /// Vertical space
+            16.pw.spaceVertical,
+
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: Constants.horizontalPadding,
+                vertical: 9.pw,
+              ),
+              child: Text(
+                context.l10n?.legal ?? "",
+                style: styleW400S14.copyWith(color: ColorRes.gray),
+              ),
+            ),
+
+            _TabWidget(
+              onTap: () {
+                context.navigator.pushNamed(PrivacyPolicyScreen.routeName);
+              },
+              title: context.l10n?.privacyPolicy ?? "",
+              leadImg: AssetRes.privacyImg,
+            ),
+            _TabWidget(
+              onTap: () {
+                context.navigator.pushNamed(TermsOfUseScreen.routeName);
+              },
+              title: context.l10n?.termsOfUse ?? "",
+              leadImg: AssetRes.termsImg,
+            ),
+
+            ///Space
+            32.pw.spaceVertical,
+
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: Constants.horizontalPadding,
+              ),
+              child: ColorButton(
+                title: context.l10n?.logout,
+                bgColor: ColorRes.lightRed2,
+                textColor: ColorRes.red3,
+                prefixImg: AssetRes.logoutImg,
+
+                onTap: () {
+                  context.navigator.pushNamedAndRemoveUntil(
+                    LoginScreen.routeName,
+                    (value) => false,
+                  );
+                },
+              ),
+            ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TabWidget extends StatelessWidget {
+  final String? leadImg;
+  final String? title;
+  final VoidCallback onTap;
+
+  const _TabWidget({this.leadImg, this.title, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: ColorRes.white,
+        border: Border(
+          bottom: BorderSide(
+            color: ColorRes.borderColor,
+            // Change this to your desired color
+            width: 1.0, // Adjust the thickness
+          ),
+        ),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.pw, vertical: 12.pw),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: AssetsImg(imagePath: leadImg ?? "", width: 12.pw),
+                ),
+
+                /// Space between icon and text
+                8.pw.spaceHorizontal,
+                Expanded(
+                  child: Text(
+                    title ?? "",
+                    style: styleW400S16.copyWith(color: ColorRes.black2),
+                  ),
+                ),
+                Transform.rotate(
+                  angle: 180 * math.pi / 180,
+                  child: SvgAsset(
+                    imagePath: AssetRes.backIcon,
+                    color: ColorRes.gray,
+                    width: 7.pw,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

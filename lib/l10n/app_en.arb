@@ -70,5 +70,12 @@
   "mmddyy": "mm/dd/yy",
   "startTip": "Start Trip",
   "back": "Back",
+  "accountSetting": "Account Settings",
+  "changePassword": "Change Password",
+  "legal": "Legal",
+  "privacyPolicy": "Privacy Policy",
+  "termsOfUse": "Terms of Use",
+  "logout": "Log Out",
+  "change": "Change",
   "am": "AM"
 }

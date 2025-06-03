@@ -222,5 +222,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get back => 'Back';
 
   @override
+  String get accountSetting => 'Account Settings';
+
+  @override
+  String get changePassword => 'Change Password';
+
+  @override
+  String get legal => 'Legal';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get termsOfUse => 'Terms of Use';
+
+  @override
+  String get logout => 'Log Out';
+
+  @override
+  String get change => 'Change';
+
+  @override
   String get am => 'AM';
 }

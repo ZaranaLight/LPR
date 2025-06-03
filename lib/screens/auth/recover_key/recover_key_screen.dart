@@ -51,7 +51,7 @@ class RecoverKeyScreen extends StatelessWidget {
                         ),
 
                         /// Space
-                        8.ph.spaceVertical,
+                        8.pw.spaceVertical,
 
                         /// Enter Email Text
                         Text(
@@ -66,7 +66,7 @@ class RecoverKeyScreen extends StatelessWidget {
                         ),
 
                         /// Space
-                        24.ph.spaceVertical,
+                        22.pw.spaceVertical,
 
                         ///User ID
                         AppTextField(
@@ -77,7 +77,7 @@ class RecoverKeyScreen extends StatelessWidget {
                         ),
 
                         /// Space
-                        56.pw.spaceVertical,
+                        50.pw.spaceVertical,
 
                         /// Submit Button
                         SubmitButton(

@@ -24,6 +24,8 @@ class ColorRes {
   static const Color greyShade6 = Color(0xFF9CA3AF);
   static const Color red = Color(0xFFFF544F);
   static const Color red2 = Color(0xFFFF4C51);
+  static const Color red3 = Color(0xFFDC2626);
+  static const Color lightRed2 = Color(0xFFFEF2F2);
   static const Color green = Color(0xFF059669);
   static const Color scaffoldBGColor = Color(0xFFf9fafb);
   static const Color borderColor = Color(0xFFE5E7EB);

@@ -1,4 +1,7 @@
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:lpr_driver/screens/dashboard/chnagePassword/change_password_screen.dart';
+import 'package:lpr_driver/screens/dashboard/privacy_policy/privacy_policy_screen.dart';
+import 'package:lpr_driver/screens/dashboard/terms_of_use/terms_of_use_screen.dart';
 
 class RouteManager {
   static String get initialRoute => SplashScreen.routeName;
@@ -93,6 +96,27 @@ class RouteManager {
       case TripHistoryScreen.routeName:
         return MaterialPageRoute(
           builder: TripHistoryScreen.builder,
+          settings: settings,
+        );
+
+      /// Change Password Screen
+      case ChangePasswordScreen.routeName:
+        return MaterialPageRoute(
+          builder: ChangePasswordScreen.builder,
+          settings: settings,
+        );
+
+      /// Privacy Policy Screen
+      case PrivacyPolicyScreen.routeName:
+        return MaterialPageRoute(
+          builder: PrivacyPolicyScreen.builder,
+          settings: settings,
+        );
+
+      /// Terms Of Use Screen
+      case TermsOfUseScreen.routeName:
+        return MaterialPageRoute(
+          builder: TermsOfUseScreen.builder,
           settings: settings,
         );
 

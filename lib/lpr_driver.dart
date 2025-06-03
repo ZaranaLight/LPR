@@ -76,4 +76,9 @@ export 'package:lpr_driver/screens/dashboard/trip_detail/widget/custom_dashed_li
 export 'package:google_maps_flutter/google_maps_flutter.dart';
 export 'package:lpr_driver/screens/dashboard/trip_detail/widget/bottom_button_widget.dart';
 export 'package:lpr_driver/screens/dashboard/trip_detail/widget/trip_detail_bottom_sheet_widget.dart';
-
+export 'package:lpr_driver/screens/dashboard/chnagePassword/cubit/change_password_cubit.dart';
+export 'package:lpr_driver/screens/dashboard/privacy_policy/cubit/privacy_policy_cubit.dart';
+export 'package:lpr_driver/screens/dashboard/terms_of_use/cubit/terms_of_use_cubit.dart';
+export 'package:lpr_driver/screens/dashboard/chnagePassword/change_password_screen.dart';
+export 'package:lpr_driver/screens/dashboard/privacy_policy/privacy_policy_screen.dart';
+export 'package:lpr_driver/screens/dashboard/terms_of_use/terms_of_use_screen.dart';

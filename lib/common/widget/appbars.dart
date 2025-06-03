@@ -1,6 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
-
 class CommonAppbar extends StatelessWidget {
   const CommonAppbar({
     super.key,
@@ -23,25 +22,28 @@ class CommonAppbar extends StatelessWidget {
         padding: EdgeInsets.only(
           left: Constants.horizontalPadding - 8.pw,
           right: Constants.horizontalPadding,
-          top: 16.ph,
-          bottom: 10.ph,
+          top: 0.pw,
+          bottom: 8.ph,
         ),
         child: Row(
           children: [
             /// Back Button
             if (showBackBtn)
-              Padding(
-                padding: EdgeInsets.only(right: 2.pw),
-                child: InkWell(
-                  onTap: context.navigator.pop,
-                  borderRadius: BorderRadius.circular(5),
-                  child: SizedBox(
-                    height: 40.pw,
-                    width: 40.pw,
-                    child: Center(
-                      child: SvgAsset(
-                        imagePath: AssetRes.arrowLeftIcon,
-                        height: 24.pw,
+              Material(
+                color: Colors.transparent,
+                child: Padding(
+                  padding: EdgeInsets.only(right: 2.pw),
+                  child: InkWell(
+                    onTap: context.navigator.pop,
+                    borderRadius: BorderRadius.circular(5),
+                    child: SizedBox(
+                      height: 40.pw,
+                      width: 40.pw,
+                      child: Center(
+                        child: SvgAsset(
+                          imagePath: AssetRes.arrowLeftIcon,
+                          height: 28.pw,
+                        ),
                       ),
                     ),
                   ),
@@ -52,7 +54,15 @@ class CommonAppbar extends StatelessWidget {
 
             /// Title
             headerWidget ??
-                Expanded(child: Text(title ?? "", style: styleW500S20)),
+                Expanded(
+                  child: Text(
+                    title ?? "",
+                    style: styleW700S24.copyWith(
+                      color: ColorRes.black4,
+                      height: 0,
+                    ),
+                  ),
+                ),
 
             /// Space
             10.ph.spaceHorizontal,
