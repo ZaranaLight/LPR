@@ -315,7 +315,7 @@ abstract class AppLocalizations {
   /// **'Schedule'**
   String get schedule;
 
-  /// No description provided for @history.
+  /// No description provided for @trips_details_history.
   ///
   /// In en, this message translates to:
   /// **'History'**
@@ -524,6 +524,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AM'**
   String get am;
+
+  /// No description provided for @pickedUP.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up'**
+  String get pickedUP;
+
+  /// No description provided for @dropOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop Off'**
+  String get dropOff;
+
+  /// No description provided for @areYouSureYouWantToMarkThisStudentAsNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to mark this student as \'\'No show\'\' ?'**
+  String get areYouSureYouWantToMarkThisStudentAsNoShow;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

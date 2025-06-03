@@ -11,7 +11,7 @@ class AssetRes {
   static const eyeOpenIcon = "${_icons}eye_open_icon.svg";
   static const arrowLeftIcon = "${_icons}arrow_left_icon.svg";
   static const backIcon = "${_icons}back_icon.svg";
-  static const closeIcon = "${_icons}close_icon.svg";
+  static const closeIcon = "${_icons}close.svg";
   static const homeIcon = "${_icons}home_icon.svg";
   static const tripActiveIcon = "${_icons}trip_active_icon.svg";
   static const tripInActiveIcon = "${_icons}trip_inactive_icon.svg";
@@ -29,6 +29,10 @@ class AssetRes {
   static const calenderIcon = "${_icons}calender.svg";
   static const dashedLineIcon = "${_icons}dashed_line.svg";
   static const finalDestinationIcon = "${_icons}final_destination_icon.svg";
+  static const circleExclamationIcon = "${_icons}circle_exclamation.png";
+  static const locationIcon = "${_icons}location.svg";
+  static const redSquareExclamation = "${_icons}red_square_exclamation.svg";
+  static const beigeSquareExclamation = "${_icons}beige_square_exclamation.svg";
 
   ///__________________________________ images __________________________________///
   static const appLogo = "${_images}app_logo.png";

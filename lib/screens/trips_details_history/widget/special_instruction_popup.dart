@@ -25,12 +25,9 @@ class SpecialInstructionPopup extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               /// Title
-              Padding(
-                padding: EdgeInsets.only(top: 7.ph),
-                child: Text(
-                  context.l10n?.specialInstructions ?? "",
-                  style: styleW700S16,
-                ),
+              Text(
+                context.l10n?.specialInstructions ?? "",
+                style: styleW700S16,
               ),
 
               /// Space
@@ -58,7 +55,7 @@ class SpecialInstructionPopup extends StatelessWidget {
               ),
 
               /// Space
-              14.ph.spaceVertical,
+              17.ph.spaceVertical,
 
               /// Bottom Row
               _buildRow(
@@ -107,7 +104,7 @@ class SpecialInstructionPopup extends StatelessWidget {
 
   Widget _buildBulletPoint(String text) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 2.ph),
+      padding: EdgeInsets.symmetric(vertical: 3.ph),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -125,7 +122,7 @@ class SpecialInstructionPopup extends StatelessWidget {
 
   Widget _buildRow({required String title, required String value}) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 2.ph),
+      padding: EdgeInsets.symmetric(vertical: 3.ph),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

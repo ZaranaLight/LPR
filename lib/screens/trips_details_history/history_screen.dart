@@ -3,7 +3,7 @@ import 'package:lpr_driver/lpr_driver.dart';
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
 
-  static const routeName = "history";
+  static const routeName = "trips_details_history";
 
   static Widget builder(BuildContext context) {
     return BlocProvider<HistoryCubit>(
@@ -55,7 +55,7 @@ class HistoryScreen extends StatelessWidget {
                               right: Radius.circular(30),
                             ),
                             onTap: () {
-                              // context.navigator.pop();
+                              context.navigator.pop();
                             },
                             child: Padding(
                               padding: EdgeInsets.only(
@@ -170,6 +170,33 @@ class HistoryScreen extends StatelessWidget {
 
                   /// Listview Builder
                   WaitingTimeListview(),
+
+                  /// space
+                  16.ph.spaceVertical,
+
+                  Ink(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: ColorRes.primary),
+                    ),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(8),
+                      onTap: () {
+                        context.read<HistoryCubit>().toggleTimeStart();
+                      },
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 14.ph),
+                        child: Center(
+                          child: Text(
+                            context.l10n?.startWaitingTime ?? "",
+                            style: styleW500S14.copyWith(
+                              color: ColorRes.primary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
 
                   /// space
                   16.ph.spaceVertical,

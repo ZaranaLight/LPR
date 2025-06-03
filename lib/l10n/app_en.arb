@@ -70,5 +70,10 @@
   "mmddyy": "mm/dd/yy",
   "startTip": "Start Trip",
   "back": "Back",
-  "am": "AM"
+  "am": "AM",
+  "pickedUP": "Picked up",
+  "dropOff": "Drop Off",
+  "areYouSureYouWantToMarkThisStudentAsNoShow": "Are you sure you want to mark this student as ''No show'' ?",
+  "yes": "Yes",
+  "no": "No"
 }

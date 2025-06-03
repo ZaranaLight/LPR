@@ -47,7 +47,9 @@ class ScheduleScreen extends StatelessWidget {
                         Expanded(
                           child: Text(
                             context.l10n?.scheduledTrips ?? "",
-                            style: styleW700S24.copyWith(color: ColorRes.black2),
+                            style: styleW700S24.copyWith(
+                              color: ColorRes.black2,
+                            ),
                           ),
                         ),
 
@@ -110,7 +112,12 @@ class ScheduleScreen extends StatelessWidget {
                     bottom: Constants.safeAreaPadding.bottom,
                   ),
                   itemBuilder: (ctx, ind) {
-                    return TripCell(onTap: (){},status: TripStatus.active,);
+                    return TripCell(
+                      onTap: () {
+                        context.navigator.pushNamed(HistoryScreen.routeName);
+                      },
+                      status: TripStatus.active,
+                    );
                   },
                 ),
               ),

@@ -223,4 +223,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get am => 'AM';
+
+  @override
+  String get pickedUP => 'Picked up';
+
+  @override
+  String get dropOff => 'Drop Off';
+
+  @override
+  String get areYouSureYouWantToMarkThisStudentAsNoShow => 'Are you sure you want to mark this student as \'\'No show\'\' ?';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
 }
