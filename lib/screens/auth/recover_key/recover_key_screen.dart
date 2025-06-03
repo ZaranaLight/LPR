@@ -68,6 +68,7 @@ class RecoverKeyScreen extends StatelessWidget {
                         /// Space
                         24.ph.spaceVertical,
 
+                        ///User ID
                         AppTextField(
                           controller: state.userIdController,
                           header: context.l10n?.userId,

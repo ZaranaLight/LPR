@@ -17,11 +17,8 @@ class TripCell extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: ColorRes.black.withValues(alpha: 0.05),
-            // Color with opacity
             offset: Offset(0, 1),
-            // x = 0, y = 4
             blurRadius: 2,
-            // blur = 10
             spreadRadius: 0, // spread = 0
           ),
         ],
@@ -40,11 +37,15 @@ class TripCell extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      "Dominion Day School",
-                      style: styleW700S20.copyWith(color: ColorRes.black2),
+                    /// School Name
+                    Expanded(
+                      child: Text(
+                        "Dominion Day School",
+                        style: styleW700S20.copyWith(color: ColorRes.black2),
+                      ),
                     ),
 
+                    ///Status Tag
                     Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 8.pw,
@@ -82,6 +83,7 @@ class TripCell extends StatelessWidget {
                     /// space
                     12.pw.spaceHorizontal,
 
+                    /// Time Text
                     Text(
                       "6:13 AM",
                       style: styleW500S14.copyWith(color: ColorRes.gray),
@@ -90,6 +92,7 @@ class TripCell extends StatelessWidget {
                     ///Space
                     12.pw.spaceHorizontal,
 
+                    /// Dot Icon
                     Container(
                       width: 4.pw,
                       height: 4.pw,
@@ -102,6 +105,7 @@ class TripCell extends StatelessWidget {
                     ///Space
                     12.pw.spaceHorizontal,
 
+                    /// AM Text
                     Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 8.pw,
@@ -123,7 +127,7 @@ class TripCell extends StatelessWidget {
                 15.ph.spaceVertical,
 
                 /// Peoples Icon & Text
-                Row(
+                Wrap(
                   children: [
                     /// Clock Icon
                     SvgAsset(imagePath: AssetRes.peoplesIcon),
@@ -131,6 +135,7 @@ class TripCell extends StatelessWidget {
                     /// space
                     12.pw.spaceHorizontal,
 
+                    /// Students Text
                     Text(
                       "7 ${context.l10n?.students}",
                       style: styleW400S16.copyWith(color: ColorRes.greyShade2),
@@ -142,7 +147,8 @@ class TripCell extends StatelessWidget {
                 12.ph.spaceVertical,
 
                 /// View Text with icon
-                Row(
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     /// View Text
                     Text(

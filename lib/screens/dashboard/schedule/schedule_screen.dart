@@ -39,14 +39,19 @@ class ScheduleScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
+                    /// App Bar Title
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          context.l10n?.scheduledTrips ?? "",
-                          style: styleW700S24.copyWith(color: ColorRes.black2),
+                        /// Title
+                        Expanded(
+                          child: Text(
+                            context.l10n?.scheduledTrips ?? "",
+                            style: styleW700S24.copyWith(color: ColorRes.black2),
+                          ),
                         ),
 
+                        /// Notification Icon
                         SvgAsset(imagePath: AssetRes.notificationIcon),
                       ],
                     ),
@@ -95,6 +100,7 @@ class ScheduleScreen extends StatelessWidget {
               /// Space
               8.ph.spaceVertical,
 
+              /// Trip List
               Expanded(
                 child: CustomListView(
                   itemCount: 20,

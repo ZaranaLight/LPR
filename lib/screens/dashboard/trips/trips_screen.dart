@@ -21,6 +21,7 @@ class TripsScreen extends StatelessWidget {
           child: Scaffold(
             body: Column(
               children: [
+                ///Custom AppBar
                 Container(
                   padding: EdgeInsets.only(
                     right: 24.pw,
@@ -57,55 +58,56 @@ class TripsScreen extends StatelessWidget {
                               color: ColorRes.black2,
                             ),
                           ),
-                          InkWell(
-                            onTap: () {},
-                            borderRadius: BorderRadius.circular(5.pw),
-                            child: Padding(
-                              padding: const EdgeInsets.all(4.0),
-                              child: Stack(
-                                children: [
-                                  Stack(
-                                    children: [
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                          top: 8.0,
-                                        ),
-                                        child: SvgAsset(
-                                          imagePath: AssetRes.notificationIcon,
-                                          width: 24.pw,
-                                          height: 24.pw,
-                                        ),
+
+                          Material(
+                            color: Colors.transparent,
+                            child: InkWell(
+                              onTap: () {},
+                              borderRadius: BorderRadius.circular(5.pw),
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 8.pw,
+                                  vertical: 4.pw,
+                                ),
+                                child: Stack(
+                                  children: [
+                                    Padding(
+                                      padding: EdgeInsets.only(top: 8.pw),
+                                      child: SvgAsset(
+                                        imagePath: AssetRes.notificationIcon,
+                                        width: 24.pw,
+                                        height: 24.pw,
                                       ),
-                                      Positioned(
-                                        right: 0,
-                                        top: 0,
-                                        child: Container(
-                                          width: 14.pw,
-                                          height: 14.pw,
-                                          decoration: BoxDecoration(
-                                            color: ColorRes.red2,
-                                            borderRadius: BorderRadius.circular(
-                                              14.pw,
-                                            ),
-                                            border: Border.all(
+                                    ),
+                                    Positioned(
+                                      right: 0,
+                                      top: 0,
+                                      child: Container(
+                                        width: 14.pw,
+                                        height: 14.pw,
+                                        decoration: BoxDecoration(
+                                          color: ColorRes.red2,
+                                          borderRadius: BorderRadius.circular(
+                                            14.pw,
+                                          ),
+                                          border: Border.all(
+                                            color: ColorRes.white,
+                                            width: 1,
+                                          ),
+                                        ),
+                                        child: Center(
+                                          child: Text(
+                                            '6',
+                                            style: styleW500S12.copyWith(
+                                              fontSize: 10,
                                               color: ColorRes.white,
-                                              width: 1,
-                                            ),
-                                          ),
-                                          child: Center(
-                                            child: Text(
-                                              '6',
-                                              style: styleW500S12.copyWith(
-                                                fontSize: 10,
-                                                color: ColorRes.white,
-                                              ),
                                             ),
                                           ),
                                         ),
                                       ),
-                                    ],
-                                  ),
-                                ],
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
@@ -192,12 +194,14 @@ class TripsScreen extends StatelessWidget {
       ),
     );
   }
+
   Widget _buildTabContent(BuildContext context) {
     return Expanded(
       child: BlocBuilder<TripsCubit, TripsState>(
         builder: (context, state) {
-          final direction =
-          state.selectedIndex >= state.previousIndex ? 1.0 : -1.0;
+          final direction = state.selectedIndex >= state.previousIndex
+              ? 1.0
+              : -1.0;
 
           return AnimatedSwitcher(
             duration: const Duration(milliseconds: 250),
@@ -209,12 +213,10 @@ class TripsScreen extends StatelessWidget {
 
               return SlideTransition(
                 position: offsetAnimation,
-                child: FadeTransition(
-                  opacity: animation,
-                  child: child,
-                ),
+                child: FadeTransition(opacity: animation, child: child),
               );
             },
+
             child: [
               TripListWidget(key: const ValueKey(0)),
               TripListWidget(key: const ValueKey(1)),
@@ -225,29 +227,6 @@ class TripsScreen extends StatelessWidget {
       ),
     );
   }
-
-  // Widget _buildTabContent(BuildContext context) {
-  //   return Expanded(
-  //     child: BlocBuilder<TripsCubit, TripsState>(
-  //       builder: (context, state) {
-  //         return AnimatedSwitcher(
-  //           duration: const Duration(milliseconds: 300),
-  //           switchInCurve: Curves.easeInOut,
-  //           reverseDuration: const Duration(milliseconds: 300),
-  //
-  //           transitionBuilder: (child, animation) {
-  //             return FadeTransition(opacity: animation, child: child);
-  //           },
-  //           child: [
-  //             TripListWidget(),
-  //             TripListWidget(),
-  //             TripListWidget(),
-  //           ][state.selectedIndex],
-  //         );
-  //       },
-  //     ),
-  //   );
-  // }
 
   Widget _tabWidget(String? text, bool isSelected, BuildContext context) {
     return BlocBuilder<TripsCubit, TripsState>(

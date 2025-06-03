@@ -33,9 +33,11 @@ class OnboardingScreen extends StatelessWidget {
 
               ///Get Started Button
               Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 28.pw,
-                  vertical: 20.pw,
+                padding: EdgeInsets.only(
+                  left: 28.pw,
+                  right: 28.pw,
+                  top: 20.pw,
+                  bottom: Constants.safeAreaPadding.bottom + 20.pw,
                 ),
                 child: SubmitButton(
                   title: state.currentPage == state.onboardingPages.length - 1
@@ -46,9 +48,6 @@ class OnboardingScreen extends StatelessWidget {
                   },
                 ),
               ),
-
-              /// Space
-              20.pw.spaceVertical,
             ],
           );
         },

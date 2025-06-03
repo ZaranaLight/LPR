@@ -1,6 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
-
 class OtpScreen extends StatelessWidget {
   const OtpScreen({super.key});
 

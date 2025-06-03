@@ -11,8 +11,9 @@ class TripListWidget extends StatelessWidget {
         left: 24.pw,
         right: 24.pw,
         top: 8.pw,
-        bottom: Constants.safeAreaPadding.bottom,
+        bottom: Constants.safeAreaPadding.bottom + 20.pw,
       ),
+
       itemBuilder: (ctx, ind) {
         return TripCell(
           status: ind == 0

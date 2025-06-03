@@ -13,7 +13,7 @@ class OtpCubit extends Cubit<OtpState> {
 
   Future<void> onVerifyTap(BuildContext context) async {
     if (validation(context)) {
-      context.navigator.pushNamed(RecoverKeyScreen.routeName);
+      context.navigator.pushNamed(DashboardScreen.routeName);
     }
   }
 

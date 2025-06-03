@@ -25,7 +25,7 @@ class LoginScreen extends StatelessWidget {
                 right: Constants.horizontalPadding,
                 top: Constants.horizontalPadding,
                 bottom:
-                Constants.safeAreaPadding.bottom +
+                    Constants.safeAreaPadding.bottom +
                     Constants.horizontalPadding,
               ),
               child: Column(
@@ -117,36 +117,30 @@ class LoginScreen extends StatelessWidget {
                   /// Space
                   26.ph.spaceVertical,
 
-                  SizedBox(
-                    width: 100.w,
-                    child: Wrap(
-                      alignment: WrapAlignment.end,
-
-                      children: [
-                        Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: () {
-                              // context.navigator.pushNamed(
-                              //   ForgotPwdScreen.routeName,
-                              // );
-                            },
-                            borderRadius: BorderRadius.circular(5),
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(
-                                vertical: 5.ph,
-                                horizontal: 10.pw,
-                              ),
-                              child: Text(
-                                context.l10n?.forgotPassword ?? "",
-                                style: styleW500S12.copyWith(
-                                  color: ColorRes.primary2,
-                                ),
-                              ),
+                  Align(
+                    alignment: Alignment(1, 0),
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        onTap: () {
+                          context.navigator.pushNamed(
+                            RecoverKeyScreen.routeName,
+                          );
+                        },
+                        borderRadius: BorderRadius.circular(5),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 5.ph,
+                            horizontal: 10.pw,
+                          ),
+                          child: Text(
+                            context.l10n?.forgotPassword ?? "",
+                            style: styleW500S12.copyWith(
+                              color: ColorRes.primary2,
                             ),
                           ),
                         ),
-                      ],
+                      ),
                     ),
                   ),
 

@@ -24,14 +24,16 @@ class TripHistoryScreen extends StatelessWidget {
                 padding: EdgeInsets.only(right: 24.pw, left: 24.pw, top: 60.ph),
                 decoration: BoxDecoration(
                   color: ColorRes.white,
+                  border: Border.all(color: ColorRes.borderColor),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(
-                        alpha: 0.1,
-                      ), // subtle shadow
-                      offset: Offset(0, 4), // horizontal, vertical
-                      blurRadius: 10,
-                      spreadRadius: 1,
+                      color: ColorRes.black.withValues(alpha: 0.05),
+                      // Color with opacity
+                      offset: Offset(0, 1),
+                      // x = 0, y = 4
+                      blurRadius: 2,
+                      // blur = 10
+                      spreadRadius: 0, // spread = 0
                     ),
                   ],
                 ),
@@ -98,7 +100,7 @@ class TripHistoryScreen extends StatelessWidget {
                   itemCount: 2,
                   padding: EdgeInsets.symmetric(horizontal: 24.pw),
                   itemBuilder: (ctx, ind) {
-                    return TripCell(onTap: (){},status: TripStatus.upcoming,);
+                    return TripCell(onTap: () {}, status: TripStatus.upcoming);
                   },
                 ),
               ),
