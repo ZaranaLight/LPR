@@ -32,7 +32,7 @@ class CommonAppbar extends StatelessWidget {
               Material(
                 color: Colors.transparent,
                 child: Padding(
-                  padding: EdgeInsets.only(right: 2.pw),
+                  padding: EdgeInsets.only(right: 5.pw),
                   child: InkWell(
                     onTap: context.navigator.pop,
                     borderRadius: BorderRadius.circular(5),

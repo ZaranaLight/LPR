@@ -21,7 +21,7 @@ class OnboardingScreen extends StatelessWidget {
           return Column(
             children: [
               ///Page Indicator
-              Expanded(
+              Flexible(
                 child: PageView.builder(
                   controller: cubit.pageController,
                   itemCount: state.onboardingPages.length,
@@ -36,7 +36,7 @@ class OnboardingScreen extends StatelessWidget {
                 padding: EdgeInsets.only(
                   left: 28.pw,
                   right: 28.pw,
-                  top: 20.pw,
+                  top: 0.pw,
                   bottom: Constants.safeAreaPadding.bottom + 20.pw,
                 ),
                 child: SubmitButton(
@@ -44,10 +44,13 @@ class OnboardingScreen extends StatelessWidget {
                       ? context.l10n?.useMyLocation
                       : context.l10n?.getStarted ?? "",
                   onTap: () {
-                    cubit.goToNextPage(context);
+                    context.read<OnboardingCubit>().goToNextPage(context);
                   },
                 ),
               ),
+
+              /// Space
+              100.pw.spaceVertical,
             ],
           );
         },

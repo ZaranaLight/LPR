@@ -39,7 +39,7 @@ class ChangePasswordScreen extends StatelessWidget {
 
                       children: [
                         /// Space
-                        4.ph.spaceVertical,
+                        10.ph.spaceVertical,
 
                         AppTextField(
                           controller: state.newPasswordController,
@@ -77,7 +77,7 @@ class ChangePasswordScreen extends StatelessWidget {
                                     imagePath: state.hidePwd
                                         ? AssetRes.eyeSlashIcon
                                         : AssetRes.eyeOpenIcon,
-                                    height: 20,
+                                    height: 20.pw,
                                   ),
                                 ),
                               ),
@@ -86,7 +86,7 @@ class ChangePasswordScreen extends StatelessWidget {
                         ),
 
                         /// Space
-                        16.ph.spaceVertical,
+                        17.ph.spaceVertical,
 
                         /// Confirm Password Field
                         AppTextField(
@@ -125,7 +125,7 @@ class ChangePasswordScreen extends StatelessWidget {
                                     imagePath: state.hideConPwd
                                         ? AssetRes.eyeSlashIcon
                                         : AssetRes.eyeOpenIcon,
-                                    height: 20,
+                                    width: 20.pw,
                                   ),
                                 ),
                               ),
@@ -134,7 +134,7 @@ class ChangePasswordScreen extends StatelessWidget {
                         ),
 
                         /// Space
-                        56.pw.spaceVertical,
+                        32.pw.spaceVertical,
 
                         /// Submit Button
                         SubmitButton(

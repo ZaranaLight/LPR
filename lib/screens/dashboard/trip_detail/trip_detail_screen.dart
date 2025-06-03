@@ -73,7 +73,7 @@ class TripDetailScreen extends StatelessWidget {
                           Expanded(
                             child: Text(
                               context.l10n?.tripDetails ?? "",
-                              style: styleW500S24,
+                              style: styleW600S20,
                             ),
                           ),
                         ],
@@ -95,7 +95,7 @@ class TripDetailScreen extends StatelessWidget {
                             builder: (context, stops) {
                               return Container(
                                 width: double.infinity,
-                                padding: EdgeInsets.only(top: 26.pw),
+                                padding: EdgeInsets.only(top: 16.pw),
                                 decoration: BoxDecoration(
                                   color: ColorRes.white,
                                   boxShadow: [
@@ -131,7 +131,7 @@ class TripDetailScreen extends StatelessWidget {
                                     ),
 
                                     /// Space
-                                    24.pw.spaceVertical,
+                                    22.pw.spaceVertical,
 
                                     ///Spa
                                     Expanded(

@@ -59,7 +59,7 @@ class SubmitButton extends StatelessWidget {
                     title ?? '',
                     style:
                         style ??
-                        styleW500S16.copyWith(
+                        styleW600S16.copyWith(
                           color: enable ? ColorRes.white2 : ColorRes.white2,
                         ),
                   ),
@@ -97,7 +97,7 @@ class EmptyButton extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.pw),
         border: Border.all(
-          color: isShowBorder ? ColorRes.borderColor : Colors.transparent,
+          color: isShowBorder ? ColorRes.gray : Colors.transparent,
         ),
       ),
       child: AnimatedSwitcher(
@@ -125,10 +125,8 @@ class EmptyButton extends StatelessWidget {
                 child: Center(
                   child: Text(
                     title ?? '',
-                    style: styleW500S16.copyWith(
-                      color: enable
-                          ? null
-                          : ColorRes.black.withValues(alpha: 0.4),
+                    style: styleW600S16.copyWith(
+                      color: enable ? ColorRes.gray : ColorRes.black2,
                     ),
                   ),
                 ),
@@ -200,8 +198,11 @@ class ColorButton extends StatelessWidget {
                     children: [
                       if (prefixImg != "")
                         Padding(
-                          padding:   EdgeInsets.only(right: 8.0),
-                          child: AssetsImg(imagePath: prefixImg ?? "", width: 16.pw),
+                          padding: EdgeInsets.only(right: 8.0),
+                          child: AssetsImg(
+                            imagePath: prefixImg ?? "",
+                            width: 16.pw,
+                          ),
                         ),
                       Center(
                         child: Text(

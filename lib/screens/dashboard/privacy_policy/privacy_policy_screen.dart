@@ -46,8 +46,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                     ),
                     Padding(
                       padding: EdgeInsets.symmetric(
-                        horizontal: Constants.horizontalPadding + 5
-                          .pw,
+                        horizontal: Constants.horizontalPadding,
                       ),
                       child: Text(
                         'Last updated on ${DateTime.now().toDdMmYyyy}',

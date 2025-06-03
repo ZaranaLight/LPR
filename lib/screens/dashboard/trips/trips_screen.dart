@@ -46,7 +46,7 @@ class TripsScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       /// space
-                      50.ph.spaceVertical,
+                      40.pw.spaceVertical,
 
                       /// App Bar
                       Row(
@@ -145,6 +145,7 @@ class TripsScreen extends StatelessWidget {
         (MediaQuery.of(context).size.width -
             5.7 * Constants.horizontalPadding) /
         tabCount;
+
     return SizedBox(
       height: 32.pw,
       child: Stack(
@@ -158,7 +159,7 @@ class TripsScreen extends StatelessWidget {
             bottom: 0,
             width: tabWidth,
             child: Container(
-              margin: EdgeInsets.symmetric(horizontal: 15.pw),
+              margin: EdgeInsets.symmetric(horizontal: 8.pw),
               decoration: BoxDecoration(
                 color: ColorRes.primary2,
                 borderRadius: BorderRadius.circular(30),

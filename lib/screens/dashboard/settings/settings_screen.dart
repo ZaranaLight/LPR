@@ -57,13 +57,13 @@ class SettingsScreen extends StatelessWidget {
                 children: [
                   Container(
                     decoration: BoxDecoration(
-                      color: ColorRes.borderColor,
+                      color: ColorRes.greyShade7,
                       borderRadius: BorderRadius.circular(50.pw),
                     ),
-                    padding: EdgeInsets.all(12.pw),
+                    padding: EdgeInsets.all(20.pw),
                     child: AssetsImg(
                       imagePath: AssetRes.maskUserImg,
-                      width: 32.pw,
+                      width: 40.pw,
                     ),
                   ),
 
@@ -83,7 +83,7 @@ class SettingsScreen extends StatelessWidget {
                         ),
 
                         ///Space between icon and text
-                        8.pw.spaceVertical,
+                        10.pw.spaceVertical,
 
                         /// Driver Role
                         Text(
@@ -208,12 +208,15 @@ class _TabWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: AssetsImg(imagePath: leadImg ?? "", width: 12.pw),
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+
+                  child: AssetsImg(imagePath: leadImg ?? "", width: 16.pw),
                 ),
 
                 /// Space between icon and text
-                8.pw.spaceHorizontal,
+                16.pw.spaceHorizontal,
+
+                ///Title
                 Expanded(
                   child: Text(
                     title ?? "",
@@ -225,7 +228,7 @@ class _TabWidget extends StatelessWidget {
                   child: SvgAsset(
                     imagePath: AssetRes.backIcon,
                     color: ColorRes.gray,
-                    width: 7.pw,
+                    width: 8.pw,
                   ),
                 ),
               ],
