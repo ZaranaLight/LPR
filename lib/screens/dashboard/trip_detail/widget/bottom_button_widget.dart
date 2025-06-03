@@ -16,7 +16,9 @@ class BottomButtonWidget extends StatelessWidget {
         children: [
           Expanded(
             child: EmptyButton(
-              onTap: () {},
+              onTap: () {
+                context.navigator.pop();
+              },
               isShowBorder: true,
               title: context.l10n?.back ?? "",
             ),
@@ -28,7 +30,9 @@ class BottomButtonWidget extends StatelessWidget {
           /// Submit Button
           Expanded(
             child: SubmitButton(
-              onTap: () {},
+              onTap: () {
+                context.navigator.pushNamed(HistoryScreen.routeName);
+              },
               title: context.l10n?.startTip ?? "",
             ),
           ),

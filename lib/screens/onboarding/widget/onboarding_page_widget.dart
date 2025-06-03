@@ -14,10 +14,10 @@ class OnboardingPageWidget extends StatelessWidget {
         100.pw.spaceVertical,
 
         ///Space
-        AssetsImg(imagePath: model.image, width: 240.pw),
+        AssetsImg(imagePath: model.image, width: 220.pw),
 
         ///Space
-        90.pw.spaceVertical,
+        80.pw.spaceVertical,
 
         ///Title
         Text(

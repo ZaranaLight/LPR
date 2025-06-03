@@ -43,9 +43,10 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       );
       changePage(nextPage);
     } else {
-      context.navigator.pushNamed(
+      context.navigator.pushNamedAndRemoveUntil(
         LoginScreen.routeName,
-      ); // Navigate to the next screen
+            (value) => false,
+      );
     }
   }
 

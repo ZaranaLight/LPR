@@ -80,3 +80,4 @@ export 'package:lpr_driver/screens/dashboard/terms_of_use/cubit/terms_of_use_cub
 export 'package:lpr_driver/screens/dashboard/chnagePassword/change_password_screen.dart';
 export 'package:lpr_driver/screens/dashboard/privacy_policy/privacy_policy_screen.dart';
 export 'package:lpr_driver/screens/dashboard/terms_of_use/terms_of_use_screen.dart';
+export 'package:lpr_driver/screens/dashboard/schedule_detail/cubit/schedule_detail_cubit.dart';
