@@ -35,6 +35,7 @@ class AssetRes {
   static const artworkImg = "${_images}artwork_img.png";
   static const mapImg = "${_images}map_img.png";
   static const onboardingImg = "${_images}onboarding_img.png";
+  static const maskUserImg = "${_images}mask_user.png";
 
   ///__________________________________ temp __________________________________///
   // static const productImg1 = "${_temp}product_img_1.png";

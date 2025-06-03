@@ -507,6 +507,18 @@ abstract class AppLocalizations {
   /// **'mm/dd/yy'**
   String get mmddyy;
 
+  /// No description provided for @startTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Trip'**
+  String get startTip;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
   /// No description provided for @am.
   ///
   /// In en, this message translates to:

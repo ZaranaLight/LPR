@@ -72,3 +72,8 @@ export 'package:lpr_driver/common/widget/date_range_picker.dart';
 export 'package:lpr_driver/utils/enum.dart';
 export 'package:lpr_driver/screens/dashboard/trip_detail/cubit/trip_detail_cubit.dart';
 export 'package:lpr_driver/screens/dashboard/trip_detail/trip_detail_screen.dart';
+export 'package:lpr_driver/screens/dashboard/trip_detail/widget/custom_dashed_line_widget.dart';
+export 'package:google_maps_flutter/google_maps_flutter.dart';
+export 'package:lpr_driver/screens/dashboard/trip_detail/widget/bottom_button_widget.dart';
+export 'package:lpr_driver/screens/dashboard/trip_detail/widget/trip_detail_bottom_sheet_widget.dart';
+

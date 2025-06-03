@@ -29,11 +29,11 @@ class NewPasswordCubit extends Cubit<NewPasswordState> {
 
   Future<void> onSaveTap(BuildContext context) async {
     if (validation(context)) {
-      // Handle password change logic here
       context.navigator.pushReplacementNamed(LoginScreen.routeName);
-      // Optionally, you can show a success message or navigate to another screen
     }
   }
+
+
 
   bool validation(BuildContext context) {
     String newPwdError = "";

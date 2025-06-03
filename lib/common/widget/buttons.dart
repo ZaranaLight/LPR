@@ -59,7 +59,7 @@ class SubmitButton extends StatelessWidget {
                     title ?? '',
                     style:
                         style ??
-                        styleW700S16.copyWith(
+                        styleW500S16.copyWith(
                           color: enable ? ColorRes.white2 : ColorRes.white2,
                         ),
                   ),
@@ -80,19 +80,26 @@ class EmptyButton extends StatelessWidget {
     this.onTap,
     this.enable = true,
     this.loading = false,
+    this.isShowBorder = false,
   });
 
   final String? title;
   final VoidCallback? onTap;
   final bool enable;
   final bool loading;
+  final bool isShowBorder;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 100.w,
       height: 55,
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(8.pw)),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8.pw),
+        border: Border.all(
+          color: isShowBorder ? ColorRes.borderColor : Colors.transparent,
+        ),
+      ),
       child: AnimatedSwitcher(
         duration: 300.milliseconds,
         transitionBuilder: (Widget child, Animation<double> animation) {
@@ -118,7 +125,7 @@ class EmptyButton extends StatelessWidget {
                 child: Center(
                   child: Text(
                     title ?? '',
-                    style: styleW700S16.copyWith(
+                    style: styleW500S16.copyWith(
                       color: enable
                           ? null
                           : ColorRes.black.withValues(alpha: 0.4),

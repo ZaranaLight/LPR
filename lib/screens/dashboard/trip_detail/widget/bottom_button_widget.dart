@@ -1,0 +1,40 @@
+import 'package:lpr_driver/lpr_driver.dart';
+
+class BottomButtonWidget extends StatelessWidget {
+  const BottomButtonWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(
+        left: Constants.horizontalPadding,
+        right: Constants.horizontalPadding,
+        bottom: Constants.safeAreaPadding.bottom + 20.pw,
+        top: 10.pw,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: EmptyButton(
+              onTap: () {},
+              isShowBorder: true,
+              enable: true,
+              title: context.l10n?.back ?? "",
+            ),
+          ),
+
+          ///Space
+          20.pw.spaceHorizontal,
+
+          /// Submit Button
+          Expanded(
+            child: SubmitButton(
+              onTap: () {},
+              title: context.l10n?.startTip ?? "",
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

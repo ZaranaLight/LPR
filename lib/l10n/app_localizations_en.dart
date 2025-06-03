@@ -216,5 +216,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mmddyy => 'mm/dd/yy';
 
   @override
+  String get startTip => 'Start Trip';
+
+  @override
+  String get back => 'Back';
+
+  @override
   String get am => 'AM';
 }

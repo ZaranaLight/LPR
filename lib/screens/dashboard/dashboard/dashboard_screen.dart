@@ -69,8 +69,7 @@ class _BottomBar extends StatelessWidget {
               ),
             ],
           ),
-          child: Wrap(
-            alignment: WrapAlignment.spaceEvenly,
+          child: Row(
             children: [
               _SingleItem(
                 index: 0,
@@ -119,54 +118,56 @@ class _SingleItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<DashboardCubit, DashboardState>(
-      builder: (context, state) {
-        final bool isSelected = state.tabIndex == index;
-        return Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: () => context.read<DashboardCubit>().onTabChanged(index),
-            borderRadius: BorderRadius.circular(5),
-            child: AnimatedSwitcher(
-              duration: 200.milliseconds,
-              transitionBuilder: (child, animation) {
-                return ScaleTransition(
-                  scale: Tween<double>(begin: 0.8, end: 1).animate(animation),
-                  child: child,
-                );
-              },
-              child: Column(
-                key: ValueKey<bool>(isSelected),
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  /// Space
-                  12.ph.spaceVertical,
+    return Expanded(
+      child: BlocBuilder<DashboardCubit, DashboardState>(
+        builder: (context, state) {
+          final bool isSelected = state.tabIndex == index;
+          return Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: () => context.read<DashboardCubit>().onTabChanged(index),
+              borderRadius: BorderRadius.circular(5),
+              child: AnimatedSwitcher(
+                duration: 200.milliseconds,
+                transitionBuilder: (child, animation) {
+                  return ScaleTransition(
+                    scale: Tween<double>(begin: 0.8, end: 1).animate(animation),
+                    child: child,
+                  );
+                },
+                child: Column(
+                  key: ValueKey<bool>(isSelected),
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    /// Space
+                    12.ph.spaceVertical,
 
-                  /// Icon
-                  SvgAsset(
-                    imagePath: isSelected ? activeIcon : inactiveIcon,
-                    height: 20,
-                  ),
+                    /// Icon
+                    SvgAsset(
+                      imagePath: isSelected ? activeIcon : inactiveIcon,
+                      height: 20,
+                    ),
 
-                  /// Space
-                  8.ph.spaceVertical,
+                    /// Space
+                    8.ph.spaceVertical,
 
-                  /// Title
-                  Text(
-                    name,
-                    style: isSelected
-                        ? styleW600S12.copyWith(color: ColorRes.primary)
-                        : styleW400S12.copyWith(color: ColorRes.greyShade5),
-                  ),
+                    /// Title
+                    Text(
+                      name,
+                      style: isSelected
+                          ? styleW600S12.copyWith(color: ColorRes.primary)
+                          : styleW400S12.copyWith(color: ColorRes.greyShade5),
+                    ),
 
-                  /// Space
-                  12.ph.spaceVertical,
-                ],
+                    /// Space
+                    12.ph.spaceVertical,
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

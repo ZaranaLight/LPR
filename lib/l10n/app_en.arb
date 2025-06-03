@@ -68,5 +68,7 @@
   "today": "Today",
   "myTrips": "My trips",
   "mmddyy": "mm/dd/yy",
+  "startTip": "Start Trip",
+  "back": "Back",
   "am": "AM"
 }
