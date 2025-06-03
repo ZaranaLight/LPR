@@ -11,15 +11,18 @@ class OnboardingPageWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         ///Space
-        AssetsImg(imagePath: model.image, width: 251.pw,height: 288.pw,),
+        100.pw.spaceVertical,
 
         ///Space
-        100.pw.spaceVertical,
+        AssetsImg(imagePath: model.image, width: 240.pw),
+
+        ///Space
+        90.pw.spaceVertical,
 
         ///Title
         Text(
           model.title,
-          style: styleW600S24.copyWith(fontSize: 35, color: ColorRes.black2),
+          style: styleW600S24.copyWith(fontSize: 32, color: ColorRes.black2),
         ),
 
         ///Space
@@ -27,7 +30,9 @@ class OnboardingPageWidget extends StatelessWidget {
 
         ///Description
         Padding(
-          padding:   EdgeInsets.symmetric(horizontal: 39.pw),
+          padding: EdgeInsets.symmetric(
+            horizontal: Constants.horizontalPadding,
+          ),
           child: Text(
             model.description,
             textAlign: TextAlign.center,

@@ -18,7 +18,6 @@ class BottomButtonWidget extends StatelessWidget {
             child: EmptyButton(
               onTap: () {},
               isShowBorder: true,
-              enable: true,
               title: context.l10n?.back ?? "",
             ),
           ),

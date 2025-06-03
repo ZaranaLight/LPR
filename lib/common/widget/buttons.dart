@@ -59,7 +59,7 @@ class SubmitButton extends StatelessWidget {
                     title ?? '',
                     style:
                         style ??
-                        styleW500S16.copyWith(
+                        styleW600S16.copyWith(
                           color: enable ? ColorRes.white2 : ColorRes.white2,
                         ),
                   ),
@@ -97,7 +97,7 @@ class EmptyButton extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.pw),
         border: Border.all(
-          color: isShowBorder ? ColorRes.borderColor : Colors.transparent,
+          color: isShowBorder ? ColorRes.gray : Colors.transparent,
         ),
       ),
       child: AnimatedSwitcher(
@@ -125,11 +125,92 @@ class EmptyButton extends StatelessWidget {
                 child: Center(
                   child: Text(
                     title ?? '',
-                    style: styleW500S16.copyWith(
-                      color: enable
-                          ? null
-                          : ColorRes.black.withValues(alpha: 0.4),
+                    style: styleW600S16.copyWith(
+                      color: enable ? ColorRes.gray : ColorRes.black2,
                     ),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class ColorButton extends StatelessWidget {
+  const ColorButton({
+    super.key,
+    this.title,
+    this.prefixImg,
+    this.onTap,
+    this.enable = true,
+    this.loading = false,
+    this.bgColor,
+    this.textColor,
+  });
+
+  final String? title;
+  final String? prefixImg;
+  final VoidCallback? onTap;
+  final bool enable;
+  final bool loading;
+  final Color? textColor;
+  final Color? bgColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 100.w,
+      height: 56.pw,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8.pw),
+        color: bgColor,
+      ),
+      child: AnimatedSwitcher(
+        duration: 300.milliseconds,
+        transitionBuilder: (Widget child, Animation<double> animation) {
+          return ScaleTransition(scale: animation, child: child);
+        },
+        child: Builder(
+          key: ValueKey<bool>(loading),
+          builder: (context) {
+            if (loading) {
+              return Center(
+                child: SizedBox(
+                  height: 25,
+                  width: 25,
+                  child: CircularProgressIndicator(color: ColorRes.black),
+                ),
+              );
+            }
+            return Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: enable ? onTap : null,
+
+                borderRadius: BorderRadius.circular(8.pw),
+                child: Center(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (prefixImg != "")
+                        Padding(
+                          padding: EdgeInsets.only(right: 8.0),
+                          child: AssetsImg(
+                            imagePath: prefixImg ?? "",
+                            width: 16.pw,
+                          ),
+                        ),
+                      Center(
+                        child: Text(
+                          title ?? '',
+                          style: styleW400S16.copyWith(color: textColor),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),

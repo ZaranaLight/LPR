@@ -40,6 +40,10 @@ class AssetRes {
   static const mapImg = "${_images}map_img.png";
   static const onboardingImg = "${_images}onboarding_img.png";
   static const maskUserImg = "${_images}mask_user.png";
+  static const lockImg = "${_images}lock_img.png";
+  static const privacyImg = "${_images}privacy_img.png";
+  static const termsImg = "${_images}terms_img.png";
+  static const logoutImg = "${_images}logout_img.png";
 
   ///__________________________________ temp __________________________________///
   // static const productImg1 = "${_temp}product_img_1.png";

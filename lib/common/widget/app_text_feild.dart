@@ -64,7 +64,7 @@ class AppTextField extends StatelessWidget {
         /// Header
         if (header != null)
           Padding(
-            padding: EdgeInsets.only(bottom: 12.ph),
+            padding: EdgeInsets.only(bottom: 10.ph),
             child: Text(
               header ?? "",
               style: styleW500S16.copyWith(

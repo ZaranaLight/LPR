@@ -29,11 +29,12 @@ class NewPasswordCubit extends Cubit<NewPasswordState> {
 
   Future<void> onSaveTap(BuildContext context) async {
     if (validation(context)) {
-      context.navigator.pushReplacementNamed(LoginScreen.routeName);
+      context.navigator.pushNamedAndRemoveUntil(
+        LoginScreen.routeName,
+        (value) => false,
+      );
     }
   }
-
-
 
   bool validation(BuildContext context) {
     String newPwdError = "";
@@ -41,9 +42,13 @@ class NewPasswordCubit extends Cubit<NewPasswordState> {
 
     if (state.newPasswordController.text.trim().isEmpty) {
       newPwdError = context.l10n?.newPasswordIsRequired ?? '';
+    } else if (state.newPasswordController.text.length < 8) {
+      newPwdError = context.l10n?.passwordLengthError ?? '';
     }
     if (state.confirmPasswordController.text.trim().isEmpty) {
       confirmPwdError = context.l10n?.confirmPasswordIsRequired ?? '';
+    } else if (state.confirmPasswordController.text.length < 8) {
+      confirmPwdError = context.l10n?.passwordLengthError ?? '';
     } else if (state.newPasswordController.text !=
         state.confirmPasswordController.text) {
       confirmPwdError = context.l10n?.passwordsDoNotMatch ?? '';

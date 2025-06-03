@@ -97,7 +97,7 @@ class OtpScreen extends StatelessWidget {
                         ErrorText(error: state.otpError, topPadding: 4.ph),
 
                         /// Space
-                        11.ph.spaceVertical,
+                        10.ph.spaceVertical,
 
                         Material(
                           color: Colors.transparent,
@@ -135,7 +135,7 @@ class OtpScreen extends StatelessWidget {
                         ),
 
                         /// Space
-                        56.ph.spaceVertical,
+                        50.ph.spaceVertical,
 
                         /// Submit Button
                         SubmitButton(

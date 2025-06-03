@@ -96,6 +96,27 @@ class RouteManager {
           settings: settings,
         );
 
+      /// Change Password Screen
+      case ChangePasswordScreen.routeName:
+        return MaterialPageRoute(
+          builder: ChangePasswordScreen.builder,
+          settings: settings,
+        );
+
+      /// Privacy Policy Screen
+      case PrivacyPolicyScreen.routeName:
+        return MaterialPageRoute(
+          builder: PrivacyPolicyScreen.builder,
+          settings: settings,
+        );
+
+      /// Terms Of Use Screen
+      case TermsOfUseScreen.routeName:
+        return MaterialPageRoute(
+          builder: TermsOfUseScreen.builder,
+          settings: settings,
+        );
+
       default:
         return MaterialPageRoute(
           builder: (context) => const UnKnownScreen(),

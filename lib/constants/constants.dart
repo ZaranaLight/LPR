@@ -6,5 +6,5 @@ class Constants {
   static double deviceHeight = 0;
   static double deviceWidth = 0;
   static EdgeInsets safeAreaPadding = EdgeInsets.zero;
-  static double horizontalPadding = 28.pw;
+  static double horizontalPadding = 25.pw;
 }

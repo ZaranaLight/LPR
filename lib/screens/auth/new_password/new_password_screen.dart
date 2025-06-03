@@ -44,10 +44,7 @@ class NewPasswordScreen extends StatelessWidget {
                         /// Recover Key Title
                         Text(
                           context.l10n?.newPassword ?? "",
-                          style: styleW700S24.copyWith(
-                            color: ColorRes.black4,
-                            height: 0,
-                          ),
+                          style: styleW700S24.copyWith(color: ColorRes.black4),
                         ),
 
                         /// Space
@@ -55,7 +52,7 @@ class NewPasswordScreen extends StatelessWidget {
 
                         AppTextField(
                           controller: state.newPasswordController,
-                          header: context.l10n?.newPassword,
+                          header: context.l10n?.enterNewPassword,
                           hintText: context.l10n?.enterNewPassword,
                           error: state.newPwdError,
                           textInputType: TextInputType.visiblePassword,
@@ -103,7 +100,7 @@ class NewPasswordScreen extends StatelessWidget {
                         /// Confirm Password Field
                         AppTextField(
                           controller: state.confirmPasswordController,
-                          header: context.l10n?.confirmPasswordIsRequired,
+                          header: context.l10n?.confirmPassword,
                           hintText: context.l10n?.enterConfirmPassword,
                           error: state.confirmPwdError,
                           textInputType: TextInputType.visiblePassword,
@@ -146,7 +143,7 @@ class NewPasswordScreen extends StatelessWidget {
                         ),
 
                         /// Space
-                        56.pw.spaceVertical,
+                        50.pw.spaceVertical,
 
                         /// Submit Button
                         SubmitButton(

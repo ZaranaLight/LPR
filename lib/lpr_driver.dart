@@ -32,9 +32,6 @@ export 'package:lpr_driver/screens/onboarding/widget/onboarding_page_widget.dart
 export 'package:lpr_driver/screens/onboarding/model/onboarding_model.dart';
 export 'package:lpr_driver/screens/auth/login/cubit/login_cubit.dart';
 export 'package:lpr_driver/common/widget/loaders.dart';
-
-// =============================================================================
-
 export 'package:lpr_driver/screens/auth/login/login_screen.dart';
 export 'package:lpr_driver/common/widget/buttons.dart';
 export 'package:lpr_driver/common/widget/custom_scroll.dart';
@@ -77,5 +74,9 @@ export 'package:google_maps_flutter/google_maps_flutter.dart';
 export 'package:lpr_driver/screens/dashboard/trip_detail/widget/bottom_button_widget.dart';
 export 'package:lpr_driver/screens/dashboard/trip_detail/widget/trip_detail_bottom_sheet_widget.dart';
 export 'package:lpr_driver/screens/trips_details_history/widget/no_show_popup.dart';
-
-
+export 'package:lpr_driver/screens/dashboard/chnagePassword/cubit/change_password_cubit.dart';
+export 'package:lpr_driver/screens/dashboard/privacy_policy/cubit/privacy_policy_cubit.dart';
+export 'package:lpr_driver/screens/dashboard/terms_of_use/cubit/terms_of_use_cubit.dart';
+export 'package:lpr_driver/screens/dashboard/chnagePassword/change_password_screen.dart';
+export 'package:lpr_driver/screens/dashboard/privacy_policy/privacy_policy_screen.dart';
+export 'package:lpr_driver/screens/dashboard/terms_of_use/terms_of_use_screen.dart';

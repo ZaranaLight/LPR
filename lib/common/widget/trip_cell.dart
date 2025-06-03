@@ -29,7 +29,7 @@ class TripCell extends StatelessWidget {
           borderRadius: BorderRadius.circular(12.pw),
           onTap: onTap,
           child: Padding(
-            padding: EdgeInsets.all(20.pw),
+            padding: EdgeInsets.all(16.pw),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -72,13 +72,13 @@ class TripCell extends StatelessWidget {
                 ),
 
                 /// space
-                20.ph.spaceVertical,
+                16.ph.spaceVertical,
 
                 /// Clock Icon & Time Text
                 Row(
                   children: [
                     /// Clock Icon
-                    SvgAsset(imagePath: AssetRes.clockIcon),
+                    SvgAsset(imagePath: AssetRes.clockIcon, width: 14.pw),
 
                     /// space
                     12.pw.spaceHorizontal,
@@ -86,7 +86,10 @@ class TripCell extends StatelessWidget {
                     /// Time Text
                     Text(
                       "6:13 AM",
-                      style: styleW500S14.copyWith(color: ColorRes.gray),
+                      style: styleW400S16.copyWith(
+                        color: ColorRes.gray,
+                        height: 0,
+                      ),
                     ),
 
                     ///Space
@@ -94,8 +97,8 @@ class TripCell extends StatelessWidget {
 
                     /// Dot Icon
                     Container(
-                      width: 4.pw,
-                      height: 4.pw,
+                      width: 5.pw,
+                      height: 5.pw,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8.pw),
                         color: ColorRes.gray,
@@ -109,7 +112,7 @@ class TripCell extends StatelessWidget {
                     Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 8.pw,
-                        vertical: 2.ph,
+                        vertical: 2.pw,
                       ),
                       decoration: BoxDecoration(
                         color: ColorRes.lightBlue,
@@ -117,7 +120,10 @@ class TripCell extends StatelessWidget {
                       ),
                       child: Text(
                         context.l10n?.am ?? "",
-                        style: styleW400S12.copyWith(color: ColorRes.darkBlue),
+                        style: styleW400S12.copyWith(
+                          color: ColorRes.darkBlue,
+                          height: 0,
+                        ),
                       ),
                     ),
                   ],
@@ -127,7 +133,7 @@ class TripCell extends StatelessWidget {
                 15.ph.spaceVertical,
 
                 /// Peoples Icon & Text
-                Wrap(
+                Row(
                   children: [
                     /// Clock Icon
                     SvgAsset(imagePath: AssetRes.peoplesIcon),
@@ -138,7 +144,10 @@ class TripCell extends StatelessWidget {
                     /// Students Text
                     Text(
                       "7 ${context.l10n?.students}",
-                      style: styleW400S16.copyWith(color: ColorRes.greyShade2),
+                      style: styleW400S16.copyWith(
+                        color: ColorRes.greyShade2,
+                        height: 0,
+                      ),
                     ),
                   ],
                 ),
@@ -147,8 +156,7 @@ class TripCell extends StatelessWidget {
                 12.ph.spaceVertical,
 
                 /// View Text with icon
-                Wrap(
-                  crossAxisAlignment: WrapCrossAlignment.center,
+                Row(
                   children: [
                     /// View Text
                     Text(

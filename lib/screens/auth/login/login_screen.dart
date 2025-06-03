@@ -115,7 +115,7 @@ class LoginScreen extends StatelessWidget {
                   ),
 
                   /// Space
-                  26.ph.spaceVertical,
+                  10.pw.spaceVertical,
 
                   Align(
                     alignment: Alignment(1, 0),

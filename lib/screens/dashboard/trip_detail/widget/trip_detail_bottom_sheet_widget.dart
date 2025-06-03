@@ -20,7 +20,7 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
 
         /// Content Cell
         Container(
-          padding: EdgeInsets.symmetric(horizontal: 25.pw),
+          padding: EdgeInsets.only(left: 25.pw),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -113,6 +113,7 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
                             "2.5 miles • 8 mins to next stop",
                             style: styleW400S14.copyWith(
                               color: ColorRes.greyShade6,
+                              height: 0,
                             ),
                           ),
                         ),

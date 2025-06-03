@@ -76,4 +76,12 @@
   "areYouSureYouWantToMarkThisStudentAsNoShow": "Are you sure you want to mark this student as ''No show'' ?",
   "yes": "Yes",
   "no": "No"
+  "accountSetting": "Account Settings",
+  "changePassword": "Change Password",
+  "legal": "Legal",
+  "privacyPolicy": "Privacy Policy",
+  "termsOfUse": "Terms of Use",
+  "logout": "Log Out",
+  "change": "Change",
+  "am": "AM"
 }
