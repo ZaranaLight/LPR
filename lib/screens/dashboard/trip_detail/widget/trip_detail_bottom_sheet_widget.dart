@@ -57,7 +57,7 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
                     Material(
                       color: Colors.transparent,
                       child: InkWell(
-                        onTap: () {},
+                        onTap: onTapPickUp,
                         borderRadius: BorderRadius.circular(5.pw),
                         child: Column(
                           children: [
