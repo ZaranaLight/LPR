@@ -101,36 +101,40 @@ class WaitingTimeListview extends StatelessWidget {
                     /// Pickup Time Row
                     Row(
                       children: [
-                        /// Exclamation mark icon
-                        // InfoPopupWidget(
-                        //   contentTitle:
-                        //       'You should wait for more minutes before pickup.',
-                        //   contentMaxWidth: 90.w,
-                        //   // customContent: Container(),
-                        //   enableHighlight: false,
-                        //   enabledAutomaticConstraint: true,
-                        //   contentTheme: InfoPopupContentTheme(
-                        //     contentPadding: EdgeInsets.all(16),
-                        //     contentBorderRadius: BorderRadius.circular(8),
-                        //   ),
-                        //   arrowTheme: InfoPopupArrowTheme(
-                        //     arrowSize: const Size(0, 0), // Adjust arrow size
-                        //   ),
-                        //   child: SvgAsset(imagePath: AssetRes.clockIcon),
-                        // ),
                         InfoPopupWidget(
-                          customContent: () => Container(
-                            decoration: BoxDecoration(
-                              color: Colors.blueGrey,
-                              borderRadius: BorderRadius.circular(10),
+                          customContent: () => ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minWidth: 200,
+                              maxWidth: 100.w,
                             ),
-                            padding: const EdgeInsets.all(10),
-                            child: Row(
-                              children: [
-                                SvgAsset(
-                                  imagePath: AssetRes.redSquareExclamation,
-                                ),
-                              ],
+                            child: Container(
+                              padding: EdgeInsets.all(16.ph),
+                              margin: const EdgeInsets.symmetric(
+                                horizontal: 16.0,
+                              ),
+                              decoration: BoxDecoration(
+                                color: ColorRes.lightRed,
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(color: ColorRes.darkRed),
+                              ),
+                              child: Row(
+                                children: [
+                                  SvgAsset(
+                                    imagePath: AssetRes.redSquareExclamation,
+                                  ),
+
+                                  12.pw.spaceHorizontal,
+
+                                  Expanded(
+                                    child: Text(
+                                      "You should wait for more minutes before pickup.",
+                                      style: styleW400S16.copyWith(
+                                        color: ColorRes.black5,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                           arrowTheme: const InfoPopupArrowTheme(

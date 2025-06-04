@@ -5,6 +5,7 @@ class ColorRes {
   static const Color black2 = Color(0xFF040707);
   static const Color black3 = Color(0xFF242A37);
   static const Color black4 = Color(0xFF34373F);
+  static const Color black5 = Color(0xFF28292A);
   static const Color white = Color(0xFFFFFFFF);
   static const Color white2 = Color(0xFFF0F0F0);
   static const Color primary = Color(0xFFC4A356);
