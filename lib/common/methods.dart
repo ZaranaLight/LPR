@@ -1,4 +1,6 @@
+import 'package:lpr_driver/common/widget/app_bottom_sheet.dart';
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 void hideKeyboard({BuildContext? context}) {
   context ??= navigatorKey.currentContext;
@@ -8,4 +10,32 @@ void hideKeyboard({BuildContext? context}) {
   if (FocusScope.of(context).hasFocus) {
     FocusScope.of(context).requestFocus(FocusNode());
   }
+}
+
+
+Future<bool> checkLocationPermission(BuildContext context) async {
+  final permission = await Permission.location.request();
+
+  if (!context.mounted) return false;
+
+  if (permission.isGranted || permission.isLimited) {
+    return true;
+  } else if (permission.isDenied ||
+      permission.isPermanentlyDenied ||
+      permission.isRestricted) {
+    openAppBottomShit(
+      context: context,
+      title: context.l10n?.locationPermission ?? "Location Permission",
+      content: context.l10n?.locationPermissionContent ??
+          "Please enable location access in settings to use this feature.",
+      btnText: context.l10n?.openSettings ?? "Open Settings",
+      image: AssetRes.editIcon, // Replace with relevant asset if needed
+      onBtnTap: () {
+        openAppSettings();
+        context.navigator.pop();
+      },
+    );
+    return false;
+  }
+  return false;
 }

@@ -20,7 +20,7 @@ class AssetRes {
   static const historyInActiveIcon = "${_icons}history_inactive_icon.svg";
   static const historyActiveIcon = "${_icons}history_active_icon.svg";
   static const settingsInActiveIcon = "${_icons}settings_inactive_icon.svg";
-  static const settingsActiveIcon = "${_icons}setting_active_icon.svg";
+  static const settingsActiveIcon = "${_icons}active_setting_icon.svg";
   static const peoplesIcon = "${_icons}peoples.svg";
   static const viewIcon = "${_icons}view_icon.svg";
   static const roadIcon = "${_icons}road.svg";
@@ -33,6 +33,7 @@ class AssetRes {
   static const locationIcon = "${_icons}location.svg";
   static const redSquareExclamation = "${_icons}red_square_exclamation.svg";
   static const beigeSquareExclamation = "${_icons}beige_square_exclamation.svg";
+  static const editIcon = "${_icons}edit.svg";
 
   ///__________________________________ images __________________________________///
   static const appLogo = "${_images}app_logo.png";

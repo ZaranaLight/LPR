@@ -21,10 +21,11 @@ class TripsScreen extends StatelessWidget {
           child: Scaffold(
             body: Column(
               children: [
+
                 ///Custom AppBar
                 Container(
                   padding: EdgeInsets.only(
-                    right: 24.pw,
+                    right: 18.pw,
                     left: 24.pw,
                     top: 10.ph,
                   ),
@@ -45,6 +46,7 @@ class TripsScreen extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
+
                       /// space
                       40.pw.spaceVertical,
 
@@ -143,16 +145,19 @@ class TripsScreen extends StatelessWidget {
     final tabCount = 3;
     final tabWidth =
 
-        (MediaQuery.of(context).size.width -
-           5.8 * Constants.horizontalPadding) /
-        tabCount;
-
+        (MediaQuery
+            .of(context)
+            .size
+            .width -
+            5.7 * Constants.horizontalPadding) /
+            tabCount;
 
 
     return SizedBox(
       height: 32.pw,
       child: Stack(
         children: [
+
           /// Sliding background animation
           AnimatedPositioned(
             duration: const Duration(milliseconds: 250),
@@ -162,8 +167,7 @@ class TripsScreen extends StatelessWidget {
             bottom: 0,
             width: tabWidth,
             child: Container(
-              margin: EdgeInsets.symmetric(horizontal:15.pw),
-              
+              margin: EdgeInsets.symmetric(horizontal: 15.pw),
               decoration: BoxDecoration(
                 color: ColorRes.primary2,
                 borderRadius: BorderRadius.circular(30),
@@ -250,7 +254,7 @@ class TripsScreen extends StatelessWidget {
           child: Text(
             text ?? "",
             style: styleW400S14.copyWith(
-              color: isSelected ? ColorRes.white : ColorRes.black,
+              color: isSelected ? ColorRes.white : ColorRes.black,height:0
             ),
           ),
         );

@@ -64,8 +64,9 @@ class _BottomBar extends StatelessWidget {
             boxShadow: [
               BoxShadow(
                 color: ColorRes.gray.withValues(alpha: 0.1),
-                blurRadius: 8,
-                offset: const Offset(2, 0),
+                blurRadius: 30,
+                spreadRadius: 0,
+                offset: const Offset(0, 4),
               ),
             ],
           ),
@@ -139,6 +140,7 @@ class _SingleItem extends StatelessWidget {
                   key: ValueKey<bool>(isSelected),
                   mainAxisSize: MainAxisSize.min,
                   children: [
+
                     /// Space
                     12.ph.spaceVertical,
 

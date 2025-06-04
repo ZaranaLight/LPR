@@ -17,7 +17,7 @@
   "tripSummary": "Trip Summary",
   "enterTheVerificationCode": "Enter the verification code",
   "ifYouDidNotReceiveCode": "If you did not receive a code,",
-  "resendCode": "resend code",
+  "resendCode": "Resend code",
   "otpIsRequired": "Otp is required",
   "recoverKey": "Recover Key",
   "enterYourEmailAddressToSetPasswordAgain": "Enter your email address to set password again",
@@ -85,5 +85,8 @@
   "change": "Change",
   "grossTotal": "Gross Total",
   "success": "Success",
+  "locationPermission": "Location Permission",
+  "openSettings": "Open Settings",
+  "locationPermissionContent": "Location permission is required to access your current location. Please grant location permission to continue.",
   "am": "AM"
 }

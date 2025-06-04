@@ -204,7 +204,7 @@ abstract class AppLocalizations {
   /// No description provided for @resendCode.
   ///
   /// In en, this message translates to:
-  /// **'resend code'**
+  /// **'Resend code'**
   String get resendCode;
 
   /// No description provided for @otpIsRequired.
@@ -608,6 +608,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Success'**
   String get success;
+
+  /// No description provided for @locationPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Permission'**
+  String get locationPermission;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get openSettings;
+
+  /// No description provided for @locationPermissionContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission is required to access your current location. Please grant location permission to continue.'**
+  String get locationPermissionContent;
 
   /// No description provided for @am.
   ///

@@ -14,12 +14,17 @@ class OnboardingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FocusScope.of(context).unfocus();
+    });
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       body: BlocBuilder<OnboardingCubit, OnboardingState>(
         builder: (context, state) {
           final cubit = context.read<OnboardingCubit>();
           return Column(
             children: [
+
               ///Page Indicator
               Flexible(
                 child: PageView.builder(

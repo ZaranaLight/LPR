@@ -63,7 +63,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ifYouDidNotReceiveCode => 'If you did not receive a code,';
 
   @override
-  String get resendCode => 'resend code';
+  String get resendCode => 'Resend code';
 
   @override
   String get otpIsRequired => 'Otp is required';
@@ -265,6 +265,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get success => 'Success';
+
+  @override
+  String get locationPermission => 'Location Permission';
+
+  @override
+  String get openSettings => 'Open Settings';
+
+  @override
+  String get locationPermissionContent => 'Location permission is required to access your current location. Please grant location permission to continue.';
 
   @override
   String get am => 'AM';

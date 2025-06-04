@@ -43,10 +43,14 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       );
       changePage(nextPage);
     } else {
+
+
+      checkLocationPermission(context);
       context.navigator.pushNamedAndRemoveUntil(
         LoginScreen.routeName,
             (value) => false,
       );
+
     }
   }
 

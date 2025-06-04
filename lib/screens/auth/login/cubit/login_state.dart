@@ -5,7 +5,7 @@ class LoginState extends Equatable {
     this.loader = false,
     this.userIdError = "",
     this.pwdError = "",
-    this.hidePwd = false,
+    this.hidePwd = true,
     String? userIdText,
     passwordText,
   }) : userIdController = TextEditingController(text: userIdText),
