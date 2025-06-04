@@ -1,5 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/dashboard/schedule_detail/schedule_detail_screen.dart';
 
 class RouteManager {
   static String get initialRoute => SplashScreen.routeName;
@@ -76,10 +75,10 @@ class RouteManager {
           settings: settings,
         );
 
-      /// History Screen
-      case HistoryScreen.routeName:
+      /// Trip Tracking Screen
+      case TripTrackingScreen.routeName:
         return MaterialPageRoute(
-          builder: HistoryScreen.builder,
+          builder: TripTrackingScreen.builder,
           settings: settings,
         );
 
@@ -122,6 +121,13 @@ class RouteManager {
       case TermsOfUseScreen.routeName:
         return MaterialPageRoute(
           builder: TermsOfUseScreen.builder,
+          settings: settings,
+        );
+
+      /// Trips History Detail Screen
+      case TripsHistoryDetailScreen.routeName:
+        return MaterialPageRoute(
+          builder: TripsHistoryDetailScreen.builder,
           settings: settings,
         );
 

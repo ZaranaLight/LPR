@@ -151,9 +151,8 @@ class TripDetailScreen extends StatelessWidget {
                                             index: index,
                                             onTapPickUp: () {
                                               context.navigator.pushNamed(
-                                                HistoryScreen.routeName,
+                                                TripTrackingScreen.routeName,
                                               );
-
                                             },
                                           );
                                         },

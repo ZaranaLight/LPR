@@ -1,11 +1,11 @@
-part of 'history_cubit.dart';
+part of 'trip_tracking_cubit.dart';
 
-class HistoryState extends Equatable {
+class TripTrackingState extends Equatable{
   final bool isTimeStart;
 
-  List<Map<String, dynamic>> statusList = [];
+ final List<Map<String, dynamic>> statusList  ;
 
-  HistoryState({
+  TripTrackingState({
     this.isTimeStart = false,
     List<Map<String, dynamic>>? statusList,
   }) : statusList =
@@ -37,11 +37,11 @@ class HistoryState extends Equatable {
              },
            ];
 
-  HistoryState copyWith({
+  TripTrackingState copyWith({
     bool? isTimeStart,
     List<Map<String, dynamic>>? statusList,
   }) {
-    return HistoryState(
+    return TripTrackingState(
       isTimeStart: isTimeStart ?? this.isTimeStart,
       statusList: statusList ?? this.statusList,
     );

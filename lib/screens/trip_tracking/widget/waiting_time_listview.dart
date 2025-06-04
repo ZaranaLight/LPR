@@ -8,7 +8,7 @@ class WaitingTimeListview extends StatelessWidget {
   Widget build(BuildContext context) {
     return
     /// Listview Builder
-    BlocBuilder<HistoryCubit, HistoryState>(
+    BlocBuilder<TripTrackingCubit, TripTrackingState>(
       builder: (context, state) {
         return Expanded(
           child: CustomListView(
@@ -49,7 +49,7 @@ class WaitingTimeListview extends StatelessWidget {
                         if (item['status'] == 0)
                           InkWell(
                             onTap: () {
-                              context.read<HistoryCubit>().toggleTimeStart();
+                              context.read<TripTrackingCubit>().toggleTimeStart();
                             },
                             child: Container(
                               padding: EdgeInsets.symmetric(
@@ -202,7 +202,7 @@ class WaitingTimeListview extends StatelessWidget {
                             child: SubmitButton(
                               onTap: () {
                                 context
-                                    .read<HistoryCubit>()
+                                    .read<TripTrackingCubit>()
                                     .updateStatusToPickUp(ind, 1);
                               },
                               title: context.l10n?.pickup,
@@ -227,7 +227,7 @@ class WaitingTimeListview extends StatelessWidget {
                                       context: context,
                                       onYes: () {
                                         context
-                                            .read<HistoryCubit>()
+                                            .read<TripTrackingCubit>()
                                             .updateStatusToPickUp(ind, 2);
                                         Navigator.pop(context);
                                       },

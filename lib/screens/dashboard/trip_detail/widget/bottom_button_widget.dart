@@ -34,7 +34,7 @@ class BottomButtonWidget extends StatelessWidget {
           Expanded(
             child: SubmitButton(
               onTap: () {
-                context.navigator.pushNamed(HistoryScreen.routeName);
+                context.navigator.pushNamed(TripTrackingScreen.routeName);
               },
               title: context.l10n?.startTip ?? "",
             ),

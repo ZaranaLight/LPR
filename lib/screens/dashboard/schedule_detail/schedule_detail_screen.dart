@@ -18,7 +18,23 @@ class ScheduleDetailScreen extends StatelessWidget {
     return BlocBuilder<ScheduleDetailCubit, ScheduleDetailState>(
       builder: (context, state) {
         return Scaffold(
-          bottomNavigationBar: BottomButtonWidget(),
+          bottomNavigationBar: SafeArea(
+            child: Container(
+              margin: EdgeInsets.symmetric(
+                horizontal: Constants.horizontalPadding,
+                vertical: 10.pw,
+              ),
+              height: 48.pw,
+              child: EmptyButton(
+                onTap: () {
+                  context.navigator.pop();
+                },
+                isShowBorder: true,
+                title: context.l10n?.back ?? "",
+              ),
+            ),
+          ),
+
           backgroundColor: ColorRes.white,
           body: StackedLoader(
             loading: state.loader,
@@ -155,7 +171,8 @@ class ScheduleDetailScreen extends StatelessWidget {
                                             index: index,
                                             onTapPickUp: () {
                                               context.navigator.pushNamed(
-                                                HistoryScreen.routeName,
+                                                TripTrackingScreen
+                                                    .routeName,
                                               );
                                             },
                                           );

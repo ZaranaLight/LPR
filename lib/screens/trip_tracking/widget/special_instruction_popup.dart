@@ -10,6 +10,7 @@ class SpecialInstructionPopup extends StatelessWidget {
     );
   }
 
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
@@ -21,6 +22,7 @@ class SpecialInstructionPopup extends StatelessWidget {
       content: Stack(
         children: [
           Column(
+
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

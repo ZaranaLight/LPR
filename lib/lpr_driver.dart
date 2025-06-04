@@ -59,10 +59,10 @@ export 'package:lpr_driver/screens/dashboard/trips/widget/trip_list_widget.dart'
 export 'package:lpr_driver/screens/dashboard/trip_history/cubit/trip_history_cubit.dart';
 export 'package:lpr_driver/screens/dashboard/trip_history/trip_history_screen.dart';
 export 'package:lpr_driver/screens/dashboard/trip_history/cubit/trip_history_state.dart';
-export 'package:lpr_driver/screens/trips_details_history/history_screen.dart';
-export 'package:lpr_driver/screens/trips_details_history/cubit/history_cubit.dart';
-export 'package:lpr_driver/screens/trips_details_history/widget/waiting_time_listview.dart';
-export 'package:lpr_driver/screens/trips_details_history/widget/special_instruction_popup.dart';
+export 'package:lpr_driver/screens/trip_tracking/trip_tracking_screen.dart';
+export 'package:lpr_driver/screens/trip_tracking/cubit/trip_tracking_cubit.dart';
+export 'package:lpr_driver/screens/trip_tracking/widget/waiting_time_listview.dart';
+export 'package:lpr_driver/screens/trip_tracking/widget/special_instruction_popup.dart';
 export 'package:lpr_driver/common/widget/trip_cell.dart';
 export 'package:table_calendar/table_calendar.dart';
 export 'package:lpr_driver/common/widget/date_range_picker.dart';
@@ -73,7 +73,7 @@ export 'package:lpr_driver/screens/dashboard/trip_detail/widget/custom_dashed_li
 export 'package:google_maps_flutter/google_maps_flutter.dart';
 export 'package:lpr_driver/screens/dashboard/trip_detail/widget/bottom_button_widget.dart';
 export 'package:lpr_driver/screens/dashboard/trip_detail/widget/trip_detail_bottom_sheet_widget.dart';
-export 'package:lpr_driver/screens/trips_details_history/widget/no_show_popup.dart';
+export 'package:lpr_driver/screens/trip_tracking/widget/no_show_popup.dart';
 export 'package:lpr_driver/screens/dashboard/chnagePassword/cubit/change_password_cubit.dart';
 export 'package:lpr_driver/screens/dashboard/privacy_policy/cubit/privacy_policy_cubit.dart';
 export 'package:lpr_driver/screens/dashboard/terms_of_use/cubit/terms_of_use_cubit.dart';
@@ -81,3 +81,7 @@ export 'package:lpr_driver/screens/dashboard/chnagePassword/change_password_scre
 export 'package:lpr_driver/screens/dashboard/privacy_policy/privacy_policy_screen.dart';
 export 'package:lpr_driver/screens/dashboard/terms_of_use/terms_of_use_screen.dart';
 export 'package:lpr_driver/screens/dashboard/schedule_detail/cubit/schedule_detail_cubit.dart';
+export 'package:lpr_driver/screens/dashboard/trips_history_detail/trips_history_detail_screen.dart';
+export 'package:lpr_driver/screens/dashboard/schedule_detail/schedule_detail_screen.dart';
+export 'package:lpr_driver/screens/dashboard/trips_history_detail/cubit/trips_history_detail_cubit.dart';
+export 'package:lpr_driver/screens/dashboard/trips_history_detail/widget/trip_history_detail_summary_list_widget.dart';

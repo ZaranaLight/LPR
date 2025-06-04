@@ -54,6 +54,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verification => 'Verification';
 
   @override
+  String get tripSummary => 'Trip Summary';
+
+  @override
   String get enterTheVerificationCode => 'Enter the verification code';
 
   @override
@@ -222,6 +225,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get back => 'Back';
 
   @override
+  String get pickedUP => 'Picked up';
+
+  @override
+  String get dropOff => 'Drop Off';
+
+  @override
+  String get areYouSureYouWantToMarkThisStudentAsNoShow => 'Are you sure you want to mark this student as \'\'No show\'\' ?';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
   String get accountSetting => 'Account Settings';
 
   @override
@@ -243,20 +261,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get change => 'Change';
 
   @override
+  String get grossTotal => 'Gross Total';
+
+  @override
+  String get success => 'Success';
+
+  @override
   String get am => 'AM';
-
-  @override
-  String get pickedUP => 'Picked up';
-
-  @override
-  String get dropOff => 'Drop Off';
-
-  @override
-  String get areYouSureYouWantToMarkThisStudentAsNoShow => 'Are you sure you want to mark this student as \'\'No show\'\' ?';
-
-  @override
-  String get yes => 'Yes';
-
-  @override
-  String get no => 'No';
 }

@@ -100,7 +100,14 @@ class TripHistoryScreen extends StatelessWidget {
                   itemCount: 2,
                   padding: EdgeInsets.symmetric(horizontal: 24.pw),
                   itemBuilder: (ctx, ind) {
-                    return TripCell(onTap: () {}, status: TripStatus.upcoming);
+                    return TripCell(
+                      onTap: () {
+                        context.navigator.pushNamed(
+                          TripsHistoryDetailScreen.routeName,
+                        );
+                      },
+                      status: TripStatus.upcoming,
+                    );
                   },
                 ),
               ),

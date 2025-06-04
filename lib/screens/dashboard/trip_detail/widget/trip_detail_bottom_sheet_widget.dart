@@ -54,94 +54,105 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
               Expanded(
                 child: Column(
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            "Ronald Richardsona",
-                            style: styleW500S20.copyWith(
-                              color: ColorRes.black2,
-                            ),
-                          ),
-                        ),
-
-                        /// Space
-                        8.pw.spaceHorizontal,
-
-                        /// Pick Up Button
-                        Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(9999.pw),
-                            color: ColorRes.lightPrimaryColor,
-                          ),
-                          child: Material(
-                            color: Colors.transparent,
-                            child: InkWell(
-                              onTap: onTapPickUp,
-                              borderRadius: BorderRadius.circular(9999.pw),
-                              child: Container(
-                                height: 28.pw,
-                                margin: EdgeInsets.only(left: 0.pw),
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 12.pw,
-                                  vertical: 5.pw,
-                                ),
-
-                                child: Center(
+                    Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        onTap: () {},
+                        borderRadius: BorderRadius.circular(5.pw),
+                        child: Column(
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
                                   child: Text(
-                                    context.l10n?.pickup ?? "",
-                                    style: styleW400S14.copyWith(
-                                      color: ColorRes.primary2,
+                                    "Ronald Richardsona",
+                                    style: styleW500S20.copyWith(
+                                      color: ColorRes.black2,
                                     ),
                                   ),
                                 ),
-                              ),
+
+                                /// Space
+                                8.pw.spaceHorizontal,
+
+                                Material(
+                                  color: Colors.transparent,
+                                  child: InkWell(
+                                    onTap: onTapPickUp,
+                                    borderRadius: BorderRadius.circular(
+                                      9999.pw,
+                                    ),
+                                    child: Container(
+                                      height: 28.pw,
+                                      margin: EdgeInsets.only(left: 0.pw),
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 12.pw,
+                                        vertical: 5.pw,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(
+                                          9999.pw,
+                                        ),
+                                        color: ColorRes.lightPrimaryColor,
+                                      ),
+                                      child: Center(
+                                        child: Text(
+                                          context.l10n?.pickup ?? "",
+                                          style: styleW400S14.copyWith(
+                                            color: ColorRes.primary2,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                        ),
-                      ],
-                    ),
 
-                    ///Space
-                    18.pw.spaceVertical,
+                            ///Space
+                            18.pw.spaceVertical,
 
-                    /// Address
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        SvgAsset(
-                          imagePath: AssetRes.tripActiveIcon,
-                          width: 16.pw,
-                        ),
+                            /// Address
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                SvgAsset(
+                                  imagePath: AssetRes.tripActiveIcon,
+                                  width: 16.pw,
+                                ),
 
-                        /// Space
-                        8.pw.spaceHorizontal,
-                        Expanded(
-                          child: Text(
-                            "2.5 miles • 8 mins to next stop",
-                            style: styleW400S14.copyWith(
-                              color: ColorRes.greyShade6,
-                              height: 0,
+                                /// Space
+                                8.pw.spaceHorizontal,
+                                Expanded(
+                                  child: Text(
+                                    "2.5 miles • 8 mins to next stop",
+                                    style: styleW400S14.copyWith(
+                                      color: ColorRes.greyShade6,
+                                      height: 0,
+                                    ),
+                                  ),
+                                ),
+
+                                /// Space
+                                8.pw.spaceHorizontal,
+
+                                /// Time
+                                Text(
+                                  "8:00 AM",
+                                  style: styleW400S14.copyWith(
+                                    color: ColorRes.greyShade6,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                        ),
 
-                        /// Space
-                        8.pw.spaceHorizontal,
-
-                        /// Time
-                        Text(
-                          "8:00 AM",
-                          style: styleW400S14.copyWith(
-                            color: ColorRes.greyShade6,
-                          ),
+                            ///Space
+                            16.pw.spaceVertical,
+                          ],
                         ),
-                      ],
+                      ),
                     ),
-
-                    ///Space
-                    16.pw.spaceVertical,
 
                     /// Divider
                     Divider(color: ColorRes.borderColor, height: 0),

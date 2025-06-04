@@ -14,6 +14,7 @@
   "forgotPassword": "Forgot Password",
   "login": "Login",
   "verification": "Verification",
+  "tripSummary": "Trip Summary",
   "enterTheVerificationCode": "Enter the verification code",
   "ifYouDidNotReceiveCode": "If you did not receive a code,",
   "resendCode": "resend code",
@@ -70,12 +71,11 @@
   "mmddyy": "mm/dd/yy",
   "startTip": "Start Trip",
   "back": "Back",
-  "am": "AM",
   "pickedUP": "Picked up",
   "dropOff": "Drop Off",
   "areYouSureYouWantToMarkThisStudentAsNoShow": "Are you sure you want to mark this student as ''No show'' ?",
   "yes": "Yes",
-  "no": "No"
+  "no": "No",
   "accountSetting": "Account Settings",
   "changePassword": "Change Password",
   "legal": "Legal",
@@ -83,5 +83,7 @@
   "termsOfUse": "Terms of Use",
   "logout": "Log Out",
   "change": "Change",
+  "grossTotal": "Gross Total",
+  "success": "Success",
   "am": "AM"
 }

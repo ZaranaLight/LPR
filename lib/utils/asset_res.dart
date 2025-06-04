@@ -44,6 +44,7 @@ class AssetRes {
   static const privacyImg = "${_images}privacy_img.png";
   static const termsImg = "${_images}terms_img.png";
   static const logoutImg = "${_images}logout_img.png";
+  static const calenderImg = "${_images}calender_img.png";
 
   ///__________________________________ temp __________________________________///
   // static const productImg1 = "${_temp}product_img_1.png";
