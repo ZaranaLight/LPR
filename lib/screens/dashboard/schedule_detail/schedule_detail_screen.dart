@@ -1,5 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
-
+import 'package:lpr_driver/screens/dashboard/schedule_detail/widget/schedule_detail_trip_detail.dart';
 
 class ScheduleDetailScreen extends StatelessWidget {
   const ScheduleDetailScreen({super.key});
@@ -92,7 +92,10 @@ class ScheduleDetailScreen extends StatelessWidget {
                         maxChildSize: 1,
 
                         builder: (context, scrollController) {
-                          return BlocBuilder<ScheduleDetailCubit, ScheduleDetailState>(
+                          return BlocBuilder<
+                            ScheduleDetailCubit,
+                            ScheduleDetailState
+                          >(
                             builder: (context, stops) {
                               return Container(
                                 width: double.infinity,
@@ -148,8 +151,13 @@ class ScheduleDetailScreen extends StatelessWidget {
                                           );
                                         },
                                         itemBuilder: (context, index) {
-                                          return TripDetailBottomSheetWidget(
+                                          return ScheduleDetailTripDetail(
                                             index: index,
+                                            onTapPickUp: () {
+                                              context.navigator.pushNamed(
+                                                HistoryScreen.routeName,
+                                              );
+                                            },
                                           );
                                         },
                                       ),

@@ -149,6 +149,12 @@ class TripDetailScreen extends StatelessWidget {
                                         itemBuilder: (context, index) {
                                           return TripDetailBottomSheetWidget(
                                             index: index,
+                                            onTapPickUp: () {
+                                              context.navigator.pushNamed(
+                                                HistoryScreen.routeName,
+                                              );
+
+                                            },
                                           );
                                         },
                                       ),

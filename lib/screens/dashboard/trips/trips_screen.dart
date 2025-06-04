@@ -142,9 +142,12 @@ class TripsScreen extends StatelessWidget {
   Widget _buildTabBarContainer(BuildContext context, TripsCubit provider) {
     final tabCount = 3;
     final tabWidth =
+
         (MediaQuery.of(context).size.width -
-            5.7 * Constants.horizontalPadding) /
+           5.8 * Constants.horizontalPadding) /
         tabCount;
+
+
 
     return SizedBox(
       height: 32.pw,
@@ -159,7 +162,8 @@ class TripsScreen extends StatelessWidget {
             bottom: 0,
             width: tabWidth,
             child: Container(
-              margin: EdgeInsets.symmetric(horizontal: 8.pw),
+              margin: EdgeInsets.symmetric(horizontal:15.pw),
+              
               decoration: BoxDecoration(
                 color: ColorRes.primary2,
                 borderRadius: BorderRadius.circular(30),

@@ -115,8 +115,9 @@ class ScheduleScreen extends StatelessWidget {
                   itemBuilder: (ctx, ind) {
                     return TripCell(
                       onTap: () {
-                        // context.navigator.pushNamed(HistoryScreen.routeName);
-                        context.navigator.pushNamed(ScheduleDetailScreen.routeName);
+                        context.navigator.pushNamed(
+                          ScheduleDetailScreen.routeName,
+                        );
                       },
                       status: TripStatus.active,
                     );

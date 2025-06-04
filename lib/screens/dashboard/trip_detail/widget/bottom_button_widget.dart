@@ -15,12 +15,15 @@ class BottomButtonWidget extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: EmptyButton(
-              onTap: () {
-                context.navigator.pop();
-              },
-              isShowBorder: true,
-              title: context.l10n?.back ?? "",
+            child: SizedBox(
+              height: 48.pw,
+              child: EmptyButton(
+                onTap: () {
+                  context.navigator.pop();
+                },
+                isShowBorder: true,
+                title: context.l10n?.back ?? "",
+              ),
             ),
           ),
 

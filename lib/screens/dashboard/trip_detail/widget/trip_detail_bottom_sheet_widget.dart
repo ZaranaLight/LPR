@@ -2,8 +2,13 @@ import 'package:lpr_driver/lpr_driver.dart';
 
 class TripDetailBottomSheetWidget extends StatelessWidget {
   final int index;
+  final VoidCallback onTapPickUp;
 
-  const TripDetailBottomSheetWidget({super.key, required this.index});
+  const TripDetailBottomSheetWidget({
+    super.key,
+    required this.index,
+    required this.onTapPickUp,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -64,27 +69,31 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
                         /// Space
                         8.pw.spaceHorizontal,
 
-                        Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: () {},
+                        /// Pick Up Button
+                        Container(
+                          decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(9999.pw),
-                            child: Container(
-                              height: 28.pw,
-                              margin: EdgeInsets.only(left: 0.pw),
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 12.pw,
-                                vertical: 5.pw,
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(9999.pw),
-                                color: ColorRes.lightPrimaryColor,
-                              ),
-                              child: Center(
-                                child: Text(
-                                  context.l10n?.pickup ?? "",
-                                  style: styleW400S14.copyWith(
-                                    color: ColorRes.primary2,
+                            color: ColorRes.lightPrimaryColor,
+                          ),
+                          child: Material(
+                            color: Colors.transparent,
+                            child: InkWell(
+                              onTap: onTapPickUp,
+                              borderRadius: BorderRadius.circular(9999.pw),
+                              child: Container(
+                                height: 28.pw,
+                                margin: EdgeInsets.only(left: 0.pw),
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 12.pw,
+                                  vertical: 5.pw,
+                                ),
+
+                                child: Center(
+                                  child: Text(
+                                    context.l10n?.pickup ?? "",
+                                    style: styleW400S14.copyWith(
+                                      color: ColorRes.primary2,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -135,7 +144,7 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
                     16.pw.spaceVertical,
 
                     /// Divider
-                    Divider(color: ColorRes.borderColor),
+                    Divider(color: ColorRes.borderColor, height: 0),
 
                     ///Space
                     24.pw.spaceVertical,
