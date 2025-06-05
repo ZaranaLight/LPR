@@ -171,7 +171,7 @@ class HistoryScreen extends StatelessWidget {
                   /// Listview Builder
                   WaitingTimeListview(),
 
-                  /// space
+                  /// space 
                   16.ph.spaceVertical,
 
                   Ink(

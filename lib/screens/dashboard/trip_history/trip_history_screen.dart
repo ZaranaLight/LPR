@@ -21,7 +21,7 @@ class TripHistoryScreen extends StatelessWidget {
             children: [
               /// App Bar Container
               Container(
-                padding: EdgeInsets.only(right: 24.pw, left: 24.pw, top: 60.ph),
+                padding: EdgeInsets.only(right: 16.pw, left: 24.pw, top: 60.ph),
                 decoration: BoxDecoration(
                   color: ColorRes.white,
                   border: Border.all(color: ColorRes.borderColor),
@@ -47,7 +47,21 @@ class TripHistoryScreen extends StatelessWidget {
                           style: styleW700S24,
                         ),
 
-                        SvgAsset(imagePath: AssetRes.notificationIcon),
+                        Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(8),
+                            onTap: () {
+                              // Your tap action
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: SvgAsset(
+                                imagePath: AssetRes.notificationIcon,
+                              ),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
 

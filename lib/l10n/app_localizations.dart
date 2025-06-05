@@ -315,7 +315,7 @@ abstract class AppLocalizations {
   /// **'Schedule'**
   String get schedule;
 
-  /// No description provided for @trips_details_history.
+  /// No description provided for @history.
   ///
   /// In en, this message translates to:
   /// **'History'**
@@ -519,6 +519,36 @@ abstract class AppLocalizations {
   /// **'Back'**
   String get back;
 
+  /// No description provided for @pickedUP.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up'**
+  String get pickedUP;
+
+  /// No description provided for @dropOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop Off'**
+  String get dropOff;
+
+  /// No description provided for @areYouSureYouWantToMarkThisStudentAsNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to mark this student as \'\'No show\'\' ?'**
+  String get areYouSureYouWantToMarkThisStudentAsNoShow;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
   /// No description provided for @accountSetting.
   ///
   /// In en, this message translates to:
@@ -567,35 +597,23 @@ abstract class AppLocalizations {
   /// **'AM'**
   String get am;
 
-  /// No description provided for @pickedUP.
+  /// No description provided for @youShouldWaitForMoreMinutesBeforePickup.
   ///
   /// In en, this message translates to:
-  /// **'Picked up'**
-  String get pickedUP;
+  /// **'You should wait for more minutes before pickup.'**
+  String get youShouldWaitForMoreMinutesBeforePickup;
 
-  /// No description provided for @dropOff.
+  /// No description provided for @estimatedArrivalAtSchool.
   ///
   /// In en, this message translates to:
-  /// **'Drop Off'**
-  String get dropOff;
+  /// **'Estimated arrival at school'**
+  String get estimatedArrivalAtSchool;
 
-  /// No description provided for @areYouSureYouWantToMarkThisStudentAsNoShow.
+  /// No description provided for @success.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to mark this student as \'\'No show\'\' ?'**
-  String get areYouSureYouWantToMarkThisStudentAsNoShow;
-
-  /// No description provided for @yes.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes'**
-  String get yes;
-
-  /// No description provided for @no.
-  ///
-  /// In en, this message translates to:
-  /// **'No'**
-  String get no;
+  /// **'Success'**
+  String get success;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

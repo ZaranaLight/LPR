@@ -43,20 +43,46 @@ class ScheduleScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        /// Title
-                        Expanded(
-                          child: Text(
-                            context.l10n?.scheduledTrips ?? "",
-                            style: styleW700S24.copyWith(
-                              color: ColorRes.black2,
-                            ),
-                          ),
+                        Text(
+                          context.l10n?.scheduledTrips ?? "",
+                          style: styleW700S24,
                         ),
 
-                        /// Notification Icon
-                        SvgAsset(imagePath: AssetRes.notificationIcon),
+                        // Material(
+                        //   color: Colors.transparent,
+                        //   child: InkWell(
+                        //     borderRadius: BorderRadius.circular(8),
+                        //     onTap: () {
+                        //       // Your tap action
+                        //     },
+                        //     child: Padding(
+                        //       padding: const EdgeInsets.all(8.0),
+                        //       child: SvgAsset(
+                        //         imagePath: AssetRes.notificationIcon,
+                        //       ),
+                        //     ),
+                        //   ),
+                        // ),
                       ],
                     ),
+
+                    // Row(
+                    //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //   children: [
+                    //     /// Title
+                    //     Expanded(
+                    //       child: Text(
+                    //         context.l10n?.scheduledTrips ?? "",
+                    //         style: styleW700S24.copyWith(
+                    //           color: ColorRes.black2,
+                    //         ),
+                    //       ),
+                    //     ),
+                    //
+                    //     /// Notification Icon
+                    //     SvgAsset(imagePath: AssetRes.notificationIcon),
+                    //   ],
+                    // ),
 
                     // space
                     24.ph.spaceVertical,

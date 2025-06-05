@@ -222,6 +222,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get back => 'Back';
 
   @override
+  String get pickedUP => 'Picked up';
+
+  @override
+  String get dropOff => 'Drop Off';
+
+  @override
+  String get areYouSureYouWantToMarkThisStudentAsNoShow => 'Are you sure you want to mark this student as \'\'No show\'\' ?';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
   String get accountSetting => 'Account Settings';
 
   @override
@@ -246,17 +261,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get am => 'AM';
 
   @override
-  String get pickedUP => 'Picked up';
+  String get youShouldWaitForMoreMinutesBeforePickup => 'You should wait for more minutes before pickup.';
 
   @override
-  String get dropOff => 'Drop Off';
+  String get estimatedArrivalAtSchool => 'Estimated arrival at school';
 
   @override
-  String get areYouSureYouWantToMarkThisStudentAsNoShow => 'Are you sure you want to mark this student as \'\'No show\'\' ?';
-
-  @override
-  String get yes => 'Yes';
-
-  @override
-  String get no => 'No';
+  String get success => 'Success';
 }

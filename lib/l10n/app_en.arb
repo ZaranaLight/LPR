@@ -70,12 +70,11 @@
   "mmddyy": "mm/dd/yy",
   "startTip": "Start Trip",
   "back": "Back",
-  "am": "AM",
   "pickedUP": "Picked up",
   "dropOff": "Drop Off",
   "areYouSureYouWantToMarkThisStudentAsNoShow": "Are you sure you want to mark this student as ''No show'' ?",
   "yes": "Yes",
-  "no": "No"
+  "no": "No",
   "accountSetting": "Account Settings",
   "changePassword": "Change Password",
   "legal": "Legal",
@@ -83,5 +82,8 @@
   "termsOfUse": "Terms of Use",
   "logout": "Log Out",
   "change": "Change",
-  "am": "AM"
+  "am": "AM",
+  "youShouldWaitForMoreMinutesBeforePickup": "You should wait for more minutes before pickup.",
+  "estimatedArrivalAtSchool": "Estimated arrival at school",
+  "success": "Success"
 }
