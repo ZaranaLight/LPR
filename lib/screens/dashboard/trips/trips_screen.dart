@@ -1,3 +1,4 @@
+import 'package:lpr_driver/common/widget/appbar2.dart';
 import 'package:lpr_driver/lpr_driver.dart';
 
 class TripsScreen extends StatelessWidget {
@@ -21,113 +22,13 @@ class TripsScreen extends StatelessWidget {
           child: Scaffold(
             body: Column(
               children: [
-
-                ///Custom AppBar
-                Container(
-                  padding: EdgeInsets.only(
-                    right: 18.pw,
-                    left: 24.pw,
-                    top: 10.ph,
-                  ),
-                  decoration: BoxDecoration(
-                    color: ColorRes.white,
-                    border: Border.all(color: ColorRes.borderColor),
-                    boxShadow: [
-                      BoxShadow(
-                        color: ColorRes.black.withValues(alpha: 0.05),
-                        // Color with opacity
-                        offset: Offset(0, 1),
-                        // x = 0, y = 4
-                        blurRadius: 2,
-                        // blur = 10
-                        spreadRadius: 0, // spread = 0
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    children: [
-
-                      /// space
-                      40.pw.spaceVertical,
-
-                      /// App Bar
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            context.l10n?.myTrips ?? "",
-                            style: styleW700S24.copyWith(
-                              color: ColorRes.black2,
-                            ),
-                          ),
-
-                          Material(
-                            color: Colors.transparent,
-                            child: InkWell(
-                              onTap: () {},
-                              borderRadius: BorderRadius.circular(5.pw),
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 8.pw,
-                                  vertical: 4.pw,
-                                ),
-                                child: Stack(
-                                  children: [
-                                    Padding(
-                                      padding: EdgeInsets.only(top: 8.pw),
-                                      child: SvgAsset(
-                                        imagePath: AssetRes.notificationIcon,
-                                        width: 24.pw,
-                                        height: 24.pw,
-                                      ),
-                                    ),
-                                    Positioned(
-                                      right: 0,
-                                      top: 0,
-                                      child: Container(
-                                        width: 14.pw,
-                                        height: 14.pw,
-                                        decoration: BoxDecoration(
-                                          color: ColorRes.red2,
-                                          borderRadius: BorderRadius.circular(
-                                            14.pw,
-                                          ),
-                                          border: Border.all(
-                                            color: ColorRes.white,
-                                            width: 1,
-                                          ),
-                                        ),
-                                        child: Center(
-                                          child: Text(
-                                            '6',
-                                            style: styleW500S12.copyWith(
-                                              fontSize: 10,
-                                              color: ColorRes.white,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      /// space
-                      12.pw.spaceVertical,
-
-                      ///Tab bar container
-                      _buildTabBarContainer(
-                        context,
-                        context.read<TripsCubit>(),
-                      ),
-
-                      ///Space
-                      16.pw.spaceVertical,
-                    ],
+                /// AppBar
+                AppBar2(
+                  title: context.l10n?.myTrips ?? "",
+                  onNotificationTap: () => {},
+                  tabBarWidget: _buildTabBarContainer(
+                    context,
+                    context.read<TripsCubit>(),
                   ),
                 ),
 
@@ -144,20 +45,14 @@ class TripsScreen extends StatelessWidget {
   Widget _buildTabBarContainer(BuildContext context, TripsCubit provider) {
     final tabCount = 3;
     final tabWidth =
-
-        (MediaQuery
-            .of(context)
-            .size
-            .width -
+        (MediaQuery.of(context).size.width -
             5.7 * Constants.horizontalPadding) /
-            tabCount;
-
+        tabCount;
 
     return SizedBox(
       height: 32.pw,
       child: Stack(
         children: [
-
           /// Sliding background animation
           AnimatedPositioned(
             duration: const Duration(milliseconds: 250),
@@ -254,7 +149,8 @@ class TripsScreen extends StatelessWidget {
           child: Text(
             text ?? "",
             style: styleW400S14.copyWith(
-              color: isSelected ? ColorRes.white : ColorRes.black,height:0
+              color: isSelected ? ColorRes.white : ColorRes.black,
+              height: 0,
             ),
           ),
         );

@@ -1,3 +1,4 @@
+import 'package:lpr_driver/common/widget/appbar2.dart';
 import 'package:lpr_driver/lpr_driver.dart';
 
 class TripHistoryScreen extends StatelessWidget {
@@ -19,75 +20,38 @@ class TripHistoryScreen extends StatelessWidget {
         return Scaffold(
           body: Column(
             children: [
-              /// App Bar Container
-              Container(
-                padding: EdgeInsets.only(right: 24.pw, left: 24.pw, top: 60.ph),
-                decoration: BoxDecoration(
-                  color: ColorRes.white,
-                  border: Border.all(color: ColorRes.borderColor),
-                  boxShadow: [
-                    BoxShadow(
-                      color: ColorRes.black.withValues(alpha: 0.05),
-                      // Color with opacity
-                      offset: Offset(0, 1),
-                      // x = 0, y = 4
-                      blurRadius: 2,
-                      // blur = 10
-                      spreadRadius: 0, // spread = 0
-                    ),
-                  ],
-                ),
-                child: Column(
+              /// AppBar
+              AppBar2(
+                title: context.l10n?.myTrips ?? "",
+                tabBarWidget: Row(
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          context.l10n?.tripsHistory ?? "",
-                          style: styleW700S24,
-                        ),
-
-                        SvgAsset(imagePath: AssetRes.notificationIcon),
-                      ],
+                    appBarButton(
+                      title: context.l10n?.mmddyy ?? "",
+                      onTap: () {
+                        context
+                            .read<TripHistoryCubit>()
+                            .showCustomDateRangePicker(context);
+                      },
+                      isIconShow: true,
                     ),
 
-                    // space
-                    24.ph.spaceVertical,
+                    /// space
+                    12.pw.spaceHorizontal,
 
-                    Row(
-                      children: [
-                        appBarButton(
-                          title: context.l10n?.mmddyy ?? "",
-                          onTap: () {
-                            context
-                                .read<TripHistoryCubit>()
-                                .showCustomDateRangePicker(context);
-                          },
-                          isIconShow: true,
-                        ),
-
-                        /// space
-                        12.pw.spaceHorizontal,
-
-                        appBarButton(
-                          title: context.l10n?.amTrips ?? "",
-                          onTap: () {},
-                          isIconShow: false,
-                        ),
-
-                        /// space
-                        12.pw.spaceHorizontal,
-
-                        appBarButton(
-                          title: context.l10n?.pmTrip ?? "",
-                          onTap: () {},
-                          isIconShow: false,
-                        ),
-                      ],
+                    appBarButton(
+                      title: context.l10n?.amTrips ?? "",
+                      onTap: () {},
+                      isIconShow: false,
                     ),
 
-                    // space
-                    16.ph.spaceVertical,
+                    /// space
+                    12.pw.spaceHorizontal,
+
+                    appBarButton(
+                      title: context.l10n?.pmTrip ?? "",
+                      onTap: () {},
+                      isIconShow: false,
+                    ),
                   ],
                 ),
               ),

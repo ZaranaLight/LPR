@@ -57,10 +57,13 @@ class TripDetailScreen extends StatelessWidget {
                             child: InkWell(
                               onTap: context.navigator.pop,
                               borderRadius: BorderRadius.circular(5),
-                              child: Center(
-                                child: SvgAsset(
-                                  imagePath: AssetRes.arrowLeftIcon,
-                                  height: 28.pw,
+                              child: Padding(
+                                padding: const EdgeInsets.all(5.0),
+                                child: Center(
+                                  child: SvgAsset(
+                                    imagePath: AssetRes.arrowLeftIcon,
+                                    width: 23.pw,
+                                  ),
                                 ),
                               ),
                             ),
@@ -86,10 +89,9 @@ class TripDetailScreen extends StatelessWidget {
                     /// Trip Detail Card
                     Expanded(
                       child: DraggableScrollableSheet(
-                        initialChildSize: 0.65,
+                        initialChildSize: 0.57,
                         minChildSize: 0.3,
                         maxChildSize: 1,
-
                         builder: (context, scrollController) {
                           return BlocBuilder<TripDetailCubit, TripDetailState>(
                             builder: (context, stops) {
@@ -98,14 +100,25 @@ class TripDetailScreen extends StatelessWidget {
                                 padding: EdgeInsets.only(top: 16.pw),
                                 decoration: BoxDecoration(
                                   color: ColorRes.white,
+                                  border: Border.all(
+                                    color: ColorRes.borderColor,
+                                  ),
                                   boxShadow: [
                                     BoxShadow(
                                       color: ColorRes.black.withValues(
                                         alpha: 0.1,
-                                      ),
+                                      ), // #0000001A = 10% black
                                       offset: Offset(0, -10),
                                       blurRadius: 15,
-                                      spreadRadius: 0, // spread = 0
+                                      spreadRadius: 0,
+                                    ),
+                                    BoxShadow(
+                                      color: ColorRes.black.withValues(
+                                        alpha: 0.1,
+                                      ), // #0000001A = 10% black
+                                      offset: Offset(0, -4),
+                                      blurRadius: 6,
+                                      spreadRadius: 0,
                                     ),
                                   ],
                                   borderRadius: BorderRadius.only(

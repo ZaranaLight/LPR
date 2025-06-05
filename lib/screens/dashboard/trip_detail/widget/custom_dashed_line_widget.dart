@@ -1,6 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
-
 class VerticalDashedLine extends StatelessWidget {
   final double height;
   final Color color;
@@ -14,7 +13,7 @@ class VerticalDashedLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      size: Size(2, height),
+      size: Size(5, height),
       painter: DashedLinePainter(color: color),
     );
   }
@@ -35,7 +34,7 @@ class DashedLinePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
       ..color = color
-      ..strokeWidth = 2;
+      ..strokeWidth = 2.2;
 
     double startY = 0;
     while (startY < size.height) {

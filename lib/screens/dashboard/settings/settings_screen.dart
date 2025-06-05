@@ -18,9 +18,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: Constants.safeAreaPadding.top + 20.pw,
-        ),
+        padding: EdgeInsets.symmetric(vertical: Constants.safeAreaPadding.top),
 
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,13 +30,12 @@ class SettingsScreen extends StatelessWidget {
               ),
               child: Text(
                 context.l10n?.settings ?? "",
-
                 style: styleW700S24.copyWith(color: ColorRes.black2),
               ),
             ),
 
             /// Vertical space
-            29.pw.spaceVertical,
+            24.pw.spaceVertical,
 
             /// Settings List
             Container(

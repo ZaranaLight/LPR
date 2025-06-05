@@ -22,7 +22,7 @@ class TripTrackingScreen extends StatelessWidget {
             children: [
               /// Back Button
               Align(
-                alignment: Alignment.centerRight,
+                alignment: Alignment.topLeft,
                 child: Container(
                   decoration: BoxDecoration(
                     color: ColorRes.white,
@@ -71,13 +71,16 @@ class TripTrackingScreen extends StatelessWidget {
               ),
 
               /// space
-              4.ph.spaceVertical,
+              9.ph.spaceVertical,
 
               /// Appbar
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text("Dominion Day School", style: styleW700S24),
+                  Text(
+                    "Dominion Day School",
+                    style: styleW700S24.copyWith(color: ColorRes.black2),
+                  ),
                   Container(
                     padding: EdgeInsets.symmetric(
                       horizontal: 12.pw,
@@ -89,7 +92,7 @@ class TripTrackingScreen extends StatelessWidget {
                     ),
                     child: Text(
                       context.l10n?.pmTrip ?? "",
-                      style: styleW500S14.copyWith(color: ColorRes.white),
+                      style: styleW400S14.copyWith(color: ColorRes.white),
                     ),
                   ),
                 ],
@@ -103,8 +106,8 @@ class TripTrackingScreen extends StatelessWidget {
                 padding: EdgeInsets.all(16.pw),
                 decoration: BoxDecoration(
                   color: ColorRes.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: ColorRes.borderColor),
+                  borderRadius: BorderRadius.circular(16.pw),
+                  border: Border.all(color: ColorRes.borderColor,width: 0.5),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
