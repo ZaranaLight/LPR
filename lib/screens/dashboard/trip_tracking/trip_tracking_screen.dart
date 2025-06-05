@@ -15,12 +15,32 @@ class TripTrackingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: BlocBuilder<TripTrackingCubit, TripTrackingState>(
+        builder: (context, state) {
+          return state.statusList.every((stop) => stop.status == 3)
+              ? SafeArea(
+                  child: Container(
+                    margin: EdgeInsets.symmetric(
+                      horizontal: Constants.horizontalPadding,
+                      vertical: 0.pw,
+                    ),
+                    height: 48.pw,
+                    child: SubmitButton(
+                      onTap: () {},
+                      title: context.l10n?.endTrip ?? "",
+                    ),
+                  ),
+                )
+              : SizedBox.shrink();
+        },
+      ),
       body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 24.ph),
-          child: Column(
-            children: [
-              /// Back Button
+        child: Column(
+          children: [
+            /// Back Button
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.ph),
+              child: Column(children: [
               Align(
                 alignment: Alignment.topLeft,
                 child: Container(
@@ -107,38 +127,59 @@ class TripTrackingScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: ColorRes.white,
                   borderRadius: BorderRadius.circular(16.pw),
-                  border: Border.all(color: ColorRes.borderColor,width: 0.5),
+                  border: Border.all(color: ColorRes.borderColor, width: 0.5),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       context.l10n?.nextStop ?? "",
-                      style: styleW600S16.copyWith(color: ColorRes.primary),
+                      style: styleW400S24.copyWith(
+                        color: ColorRes.primary,
+                        fontSize: 20.pw,
+                        height: 0,
+                      ),
                     ),
 
                     /// space
-                    8.ph.spaceVertical,
+                    14.ph.spaceVertical,
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Theresa Webb", style: styleW600S16),
+                        Text(
+                          "Theresa Webb",
+                          style: styleW600S16.copyWith(
+                            color: ColorRes.black2,
+                            height: 0,
+                          ),
+                        ),
 
                         Text(
                           "ETA: 5 mins",
-                          style: styleW400S16.copyWith(color: ColorRes.gray),
+                          style: styleW400S16.copyWith(
+                            color: ColorRes.gray,
+                            height: 0,
+                          ),
                         ),
                       ],
                     ),
 
+                    ///Space
+                    14.pw.spaceVertical,
+
+                    ///Address
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         /// Address Text
                         Expanded(
                           child: Text(
                             "123 Oak Street, Springfiel",
-                            style: styleW500S14.copyWith(color: ColorRes.gray),
+                            style: styleW400S16.copyWith(
+                              color: ColorRes.gray,
+                              height: 0,
+                            ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -148,15 +189,16 @@ class TripTrackingScreen extends StatelessWidget {
                         8.pw.spaceHorizontal,
 
                         /// Road Icon
-                        SvgAsset(imagePath: AssetRes.roadIcon),
+                        SvgAsset(imagePath: AssetRes.roadIcon, width: 14.pw),
 
                         /// space
                         8.pw.spaceHorizontal,
 
                         Text(
                           "2 miles",
-                          style: styleW500S14.copyWith(
+                          style: styleW400S16.copyWith(
                             color: ColorRes.greyShade2,
+                            height: 0,
                           ),
                         ),
                       ],
@@ -164,39 +206,17 @@ class TripTrackingScreen extends StatelessWidget {
                   ],
                 ),
               ),
+            ],),),
 
-              /// Listview Builder
-              WaitingTimeListview(),
+            /// Listview Builder
+            WaitingTimeListview(),
 
-              /// space
-              16.ph.spaceVertical,
+            /// space
+            16.ph.spaceVertical,
 
-              Ink(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: ColorRes.primary),
-                ),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(8),
-                  onTap: () {
-                    context.read<TripTrackingCubit>().toggleTimeStart();
-                  },
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(vertical: 14.ph),
-                    child: Center(
-                      child: Text(
-                        context.l10n?.startWaitingTime ?? "",
-                        style: styleW500S14.copyWith(color: ColorRes.primary),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
 
-              /// space
-              16.ph.spaceVertical,
-            ],
-          ),
+
+          ],
         ),
       ),
     );

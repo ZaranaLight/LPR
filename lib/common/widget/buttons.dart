@@ -147,7 +147,9 @@ class ColorButton extends StatelessWidget {
     this.onTap,
     this.enable = true,
     this.loading = false,
+    this.isShowBorder = false,
     this.bgColor,
+    this.height,
     this.textColor,
   });
 
@@ -156,17 +158,22 @@ class ColorButton extends StatelessWidget {
   final VoidCallback? onTap;
   final bool enable;
   final bool loading;
+  final bool isShowBorder;
   final Color? textColor;
   final Color? bgColor;
+  final double? height;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 100.w,
-      height: 56.pw,
+      height: height ?? 56.pw,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.pw),
         color: bgColor,
+        border: Border.all(
+          color: isShowBorder ? ColorRes.primary2 : Colors.transparent,
+        ),
       ),
       child: AnimatedSwitcher(
         duration: 300.milliseconds,
@@ -189,14 +196,13 @@ class ColorButton extends StatelessWidget {
               color: Colors.transparent,
               child: InkWell(
                 onTap: enable ? onTap : null,
-
                 borderRadius: BorderRadius.circular(8.pw),
                 child: Center(
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      if (prefixImg != "")
+                      if (prefixImg != null)
                         Padding(
                           padding: EdgeInsets.only(right: 8.0),
                           child: AssetsImg(
@@ -207,7 +213,7 @@ class ColorButton extends StatelessWidget {
                       Center(
                         child: Text(
                           title ?? '',
-                          style: styleW400S16.copyWith(color: textColor),
+                          style: styleW500S16.copyWith(color: textColor),
                         ),
                       ),
                     ],

@@ -153,6 +153,12 @@ abstract class AppLocalizations {
   /// **'Enter your ID'**
   String get enterUserId;
 
+  /// No description provided for @endTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'End Trip'**
+  String get endTrip;
+
   /// No description provided for @password.
   ///
   /// In en, this message translates to:
@@ -351,6 +357,12 @@ abstract class AppLocalizations {
   /// **'Pickup'**
   String get pickup;
 
+  /// No description provided for @pickup2.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick Up'**
+  String get pickup2;
+
   /// No description provided for @startWaitingTime.
   ///
   /// In en, this message translates to:
@@ -362,6 +374,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Show'**
   String get noShow;
+
+  /// No description provided for @droppedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Dropped Off'**
+  String get droppedOff;
+
+  /// No description provided for @callTheDispatchTeamForNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the dispatch team for \'No Show\'. '**
+  String get callTheDispatchTeamForNoShow;
 
   /// No description provided for @driverAssistant.
   ///
@@ -603,12 +627,6 @@ abstract class AppLocalizations {
   /// **'Gross Total'**
   String get grossTotal;
 
-  /// No description provided for @success.
-  ///
-  /// In en, this message translates to:
-  /// **'Success'**
-  String get success;
-
   /// No description provided for @locationPermission.
   ///
   /// In en, this message translates to:
@@ -616,29 +634,44 @@ abstract class AppLocalizations {
   String get locationPermission;
 
   /// No description provided for @openSettings.
-  /// No description provided for @youShouldWaitForMoreMinutesBeforePickup.
   ///
   /// In en, this message translates to:
   /// **'Open Settings'**
   String get openSettings;
-  /// **'You should wait for more minutes before pickup.'**
-  String get youShouldWaitForMoreMinutesBeforePickup;
 
   /// No description provided for @locationPermissionContent.
-  /// No description provided for @estimatedArrivalAtSchool.
   ///
   /// In en, this message translates to:
   /// **'Location permission is required to access your current location. Please grant location permission to continue.'**
   String get locationPermissionContent;
-  /// **'Estimated arrival at school'**
-  String get estimatedArrivalAtSchool;
 
   /// No description provided for @am.
-  /// No description provided for @success.
   ///
   /// In en, this message translates to:
   /// **'AM'**
   String get am;
+
+  /// No description provided for @youShouldWaitForMoreMinutesBeforePickup.
+  ///
+  /// In en, this message translates to:
+  /// **'You should wait for more minutes before pickup.'**
+  String get youShouldWaitForMoreMinutesBeforePickup;
+
+  /// No description provided for @estimatedArrivalAtSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated arrival at school'**
+  String get estimatedArrivalAtSchool;
+
+  /// No description provided for @youShouldWaitForMoreMinutesBeforePick.
+  ///
+  /// In en, this message translates to:
+  /// **'You should wait for more minutes before Pick Up.'**
+  String get youShouldWaitForMoreMinutesBeforePick;
+
+  /// No description provided for @success.
+  ///
+  /// In en, this message translates to:
   /// **'Success'**
   String get success;
 }

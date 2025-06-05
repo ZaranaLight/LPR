@@ -9,6 +9,8 @@
   "pleaseSignInYourAccountToStart": "Please sign-in your account to start",
   "userId": "User ID",
   "enterUserId": "Enter your ID",
+  "endTrip": "End Trip",
+
   "password": "Password",
   "enterYourPassword": "Enter your password...",
   "forgotPassword": "Forgot Password",
@@ -42,8 +44,11 @@
   "nextStop": "Next Stop",
   "miles": "miles",
   "pickup": "Pickup",
+  "pickup2": "Pick Up",
   "startWaitingTime": "Start Waiting Time",
   "noShow": "No Show",
+  "droppedOff": "Dropped Off",
+  "callTheDispatchTeamForNoShow": "Call the dispatch team for 'No Show'. ",
   "driverAssistant": "Driver Assistant:",
   "wheelChairRequired": "Wheelchair required:",
   "boosterSeatRequired": "Booster seat required:",
@@ -90,5 +95,6 @@
   "am": "AM",
   "youShouldWaitForMoreMinutesBeforePickup": "You should wait for more minutes before pickup.",
   "estimatedArrivalAtSchool": "Estimated arrival at school",
+  "youShouldWaitForMoreMinutesBeforePick": "You should wait for more minutes before Pick Up.",
   "success": "Success"
 }

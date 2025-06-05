@@ -34,6 +34,7 @@ class AssetRes {
   static const redSquareExclamation = "${_icons}red_square_exclamation.svg";
   static const beigeSquareExclamation = "${_icons}beige_square_exclamation.svg";
   static const editIcon = "${_icons}edit.svg";
+  static const checkIcon = "${_icons}check_icon.svg";
 
   ///__________________________________ images __________________________________///
   static const appLogo = "${_images}app_logo.png";
@@ -46,6 +47,9 @@ class AssetRes {
   static const termsImg = "${_images}terms_img.png";
   static const logoutImg = "${_images}logout_img.png";
   static const calenderImg = "${_images}calender_img.png";
+  static const rowLineImg = "${_images}row_line.png";
+  static const infoImg = "${_images}info_img.png";
+  static const phoneImg = "${_images}phone_img.png";
 
   ///__________________________________ temp __________________________________///
   // static const productImg1 = "${_temp}product_img_1.png";

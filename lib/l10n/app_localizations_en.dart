@@ -39,6 +39,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterUserId => 'Enter your ID';
 
   @override
+  String get endTrip => 'End Trip';
+
+  @override
   String get password => 'Password';
 
   @override
@@ -138,10 +141,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pickup => 'Pickup';
 
   @override
+  String get pickup2 => 'Pick Up';
+
+  @override
   String get startWaitingTime => 'Start Waiting Time';
 
   @override
   String get noShow => 'No Show';
+
+  @override
+  String get droppedOff => 'Dropped Off';
+
+  @override
+  String get callTheDispatchTeamForNoShow => 'Call the dispatch team for \'No Show\'. ';
 
   @override
   String get driverAssistant => 'Driver Assistant:';
@@ -264,20 +276,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get grossTotal => 'Gross Total';
 
   @override
-  String get success => 'Success';
-
-  @override
   String get locationPermission => 'Location Permission';
 
   @override
   String get openSettings => 'Open Settings';
-  String get youShouldWaitForMoreMinutesBeforePickup => 'You should wait for more minutes before pickup.';
 
   @override
   String get locationPermissionContent => 'Location permission is required to access your current location. Please grant location permission to continue.';
-  String get estimatedArrivalAtSchool => 'Estimated arrival at school';
 
   @override
   String get am => 'AM';
+
+  @override
+  String get youShouldWaitForMoreMinutesBeforePickup => 'You should wait for more minutes before pickup.';
+
+  @override
+  String get estimatedArrivalAtSchool => 'Estimated arrival at school';
+
+  @override
+  String get youShouldWaitForMoreMinutesBeforePick => 'You should wait for more minutes before Pick Up.';
+
+  @override
   String get success => 'Success';
 }

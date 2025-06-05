@@ -1,5 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/dashboard/schedule_detail/widget/schedule_detail_trip_detail.dart';
 
 class ScheduleDetailScreen extends StatelessWidget {
   const ScheduleDetailScreen({super.key});
@@ -171,8 +170,7 @@ class ScheduleDetailScreen extends StatelessWidget {
                                             index: index,
                                             onTapPickUp: () {
                                               context.navigator.pushNamed(
-                                                TripTrackingScreen
-                                                    .routeName,
+                                                TripTrackingScreen.routeName,
                                               );
                                             },
                                           );
