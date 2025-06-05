@@ -102,39 +102,37 @@ class WaitingTimeListview extends StatelessWidget {
                     Row(
                       children: [
                         InfoPopupWidget(
-                          customContent: () => ConstrainedBox(
-                            constraints: BoxConstraints(
-                              minWidth: 200,
-                              maxWidth: 100.w,
+                          customContent: () => Container(
+                            width: 100.w,
+                            padding: EdgeInsets.all(16.ph),
+                            margin: const EdgeInsets.symmetric(
+                              horizontal: 16.0,
                             ),
-                            child: Container(
-                              padding: EdgeInsets.all(16.ph),
-                              margin: const EdgeInsets.symmetric(
-                                horizontal: 16.0,
-                              ),
-                              decoration: BoxDecoration(
-                                color: ColorRes.lightRed,
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(color: ColorRes.darkRed),
-                              ),
-                              child: Row(
-                                children: [
-                                  SvgAsset(
-                                    imagePath: AssetRes.redSquareExclamation,
-                                  ),
+                            decoration: BoxDecoration(
+                              color: ColorRes.lightRed,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(color: ColorRes.darkRed),
+                            ),
+                            child: Row(
+                              children: [
+                                SvgAsset(
+                                  imagePath: AssetRes.redSquareExclamation,
+                                ),
 
-                                  12.pw.spaceHorizontal,
+                                12.pw.spaceHorizontal,
 
-                                  Expanded(
-                                    child: Text(
-                                      "You should wait for more minutes before pickup.",
-                                      style: styleW400S16.copyWith(
-                                        color: ColorRes.black5,
-                                      ),
+                                Expanded(
+                                  child: Text(
+                                    context
+                                            .l10n
+                                            ?.youShouldWaitForMoreMinutesBeforePickup ??
+                                        "",
+                                    style: styleW400S16.copyWith(
+                                      color: ColorRes.black5,
                                     ),
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
                           ),
                           arrowTheme: const InfoPopupArrowTheme(
@@ -145,7 +143,6 @@ class WaitingTimeListview extends StatelessWidget {
                           areaBackgroundColor: Colors.transparent,
                           indicatorOffset: Offset.zero,
                           contentOffset: Offset.zero,
-
                           child: SvgAsset(imagePath: AssetRes.clockIcon),
                         ),
 

@@ -271,10 +271,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openSettings => 'Open Settings';
+  String get youShouldWaitForMoreMinutesBeforePickup => 'You should wait for more minutes before pickup.';
 
   @override
   String get locationPermissionContent => 'Location permission is required to access your current location. Please grant location permission to continue.';
+  String get estimatedArrivalAtSchool => 'Estimated arrival at school';
 
   @override
   String get am => 'AM';
+  String get success => 'Success';
 }

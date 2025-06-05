@@ -616,22 +616,31 @@ abstract class AppLocalizations {
   String get locationPermission;
 
   /// No description provided for @openSettings.
+  /// No description provided for @youShouldWaitForMoreMinutesBeforePickup.
   ///
   /// In en, this message translates to:
   /// **'Open Settings'**
   String get openSettings;
+  /// **'You should wait for more minutes before pickup.'**
+  String get youShouldWaitForMoreMinutesBeforePickup;
 
   /// No description provided for @locationPermissionContent.
+  /// No description provided for @estimatedArrivalAtSchool.
   ///
   /// In en, this message translates to:
   /// **'Location permission is required to access your current location. Please grant location permission to continue.'**
   String get locationPermissionContent;
+  /// **'Estimated arrival at school'**
+  String get estimatedArrivalAtSchool;
 
   /// No description provided for @am.
+  /// No description provided for @success.
   ///
   /// In en, this message translates to:
   /// **'AM'**
   String get am;
+  /// **'Success'**
+  String get success;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

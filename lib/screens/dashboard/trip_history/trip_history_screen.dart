@@ -20,11 +20,70 @@ class TripHistoryScreen extends StatelessWidget {
         return Scaffold(
           body: Column(
             children: [
+              /// App Bar Container
+              Container(
+                padding: EdgeInsets.only(right: 16.pw, left: 24.pw, top: 60.ph),
+                decoration: BoxDecoration(
+                  color: ColorRes.white,
+                  border: Border.all(color: ColorRes.borderColor),
+                  boxShadow: [
+                    BoxShadow(
+                      color: ColorRes.black.withValues(alpha: 0.05),
+                      // Color with opacity
+                      offset: Offset(0, 1),
+                      // x = 0, y = 4
+                      blurRadius: 2,
+                      // blur = 10
+                      spreadRadius: 0, // spread = 0
+                    ),
+                  ],
+                ),
+                child: Column(
               /// AppBar
               AppBar2(
                 title: context.l10n?.myTrips ?? "",
                 tabBarWidget: Row(
                   children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          context.l10n?.tripsHistory ?? "",
+                          style: styleW700S24,
+                        ),
+
+                        Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(8),
+                            onTap: () {
+                              // Your tap action
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: SvgAsset(
+                                imagePath: AssetRes.notificationIcon,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    // space
+                    24.ph.spaceVertical,
+
+                    Row(
+                      children: [
+                        appBarButton(
+                          title: context.l10n?.mmddyy ?? "",
+                          onTap: () {
+                            context
+                                .read<TripHistoryCubit>()
+                                .showCustomDateRangePicker(context);
+                          },
+                          isIconShow: true,
+                        ),
                     appBarButton(
                       title: context.l10n?.mmddyy ?? "",
                       onTap: () {

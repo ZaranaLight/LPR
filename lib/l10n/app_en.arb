@@ -84,9 +84,11 @@
   "logout": "Log Out",
   "change": "Change",
   "grossTotal": "Gross Total",
-  "success": "Success",
   "locationPermission": "Location Permission",
   "openSettings": "Open Settings",
   "locationPermissionContent": "Location permission is required to access your current location. Please grant location permission to continue.",
-  "am": "AM"
+  "am": "AM",
+  "youShouldWaitForMoreMinutesBeforePickup": "You should wait for more minutes before pickup.",
+  "estimatedArrivalAtSchool": "Estimated arrival at school",
+  "success": "Success"
 }
