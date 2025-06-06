@@ -19,7 +19,6 @@ class TripHistoryScreen extends StatelessWidget {
         return Scaffold(
           body: Column(
             children: [
-              /// App Bar Container
               /// AppBar
               AppBar2(
                 title: context.l10n?.myTrips ?? "",
@@ -33,6 +32,7 @@ class TripHistoryScreen extends StatelessWidget {
                             .showCustomDateRangePicker(context);
                       },
                       isIconShow: true,
+                      isSelectedTab: false,
                     ),
 
                     /// space
@@ -40,8 +40,11 @@ class TripHistoryScreen extends StatelessWidget {
 
                     appBarButton(
                       title: context.l10n?.amTrips ?? "",
-                      onTap: () {},
+                      onTap: () {
+                        context.read<TripHistoryCubit>().toggleAmTrip();
+                      },
                       isIconShow: false,
+                      isSelectedTab: state.isAmSelected,
                     ),
 
                     /// space
@@ -49,7 +52,10 @@ class TripHistoryScreen extends StatelessWidget {
 
                     appBarButton(
                       title: context.l10n?.pmTrip ?? "",
-                      onTap: () {},
+                      onTap: () {
+                        context.read<TripHistoryCubit>().togglePmTrip();
+                      },
+                      isSelectedTab: state.isPmSelected,
                       isIconShow: false,
                     ),
                   ],
@@ -86,6 +92,7 @@ class TripHistoryScreen extends StatelessWidget {
     required String title,
     required Function()? onTap,
     required bool isIconShow,
+    required bool isSelectedTab,
   }) {
     return Material(
       color: Colors.transparent,
@@ -93,6 +100,7 @@ class TripHistoryScreen extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border.all(color: ColorRes.borderColor),
           borderRadius: BorderRadius.circular(30),
+          color: isSelectedTab ? ColorRes.primary : ColorRes.white,
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(30),
@@ -101,7 +109,12 @@ class TripHistoryScreen extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 16.pw, vertical: 6.ph),
             child: Row(
               children: [
-                Text(title, style: styleW400S14),
+                Text(
+                  title,
+                  style: styleW400S14.copyWith(
+                    color: isSelectedTab ? ColorRes.white : ColorRes.black,
+                  ),
+                ),
 
                 if (isIconShow) 12.pw.spaceHorizontal,
 

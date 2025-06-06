@@ -1,12 +1,28 @@
 part of 'schedule_cubit.dart';
 
 class ScheduleState extends Equatable {
-  const ScheduleState();
+  final bool loader;
+  final bool isAmSelected;
+  final bool isPmSelected;
 
-  ScheduleState copyWith({bool? isTimeStart}) {
-    return ScheduleState();
+  const ScheduleState({
+    this.loader = false,
+    this.isAmSelected = false,
+    this.isPmSelected = false,
+  });
+
+  ScheduleState copyWith({
+    bool? loader,
+    bool? isAmSelected,
+    bool? isPmSelected,
+  }) {
+    return ScheduleState(
+      loader: loader ?? this.loader,
+      isAmSelected: isAmSelected ?? this.isAmSelected,
+      isPmSelected: isPmSelected ?? this.isPmSelected,
+    );
   }
 
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [loader, isAmSelected, isPmSelected];
 }

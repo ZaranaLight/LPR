@@ -42,7 +42,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
       if (remaining <= 1) {
         timer.cancel();
         _timers.remove(index);
-        updatedList[index] = stop.copyWith(remainingSeconds: 0, status: 4);
+        updatedList[index] = stop.copyWith(remainingSeconds: 0 /*, status: 4*/);
       } else {
         updatedList[index] = stop.copyWith(remainingSeconds: remaining - 1);
       }

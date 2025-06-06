@@ -56,48 +56,46 @@ class _BottomBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.only(top: 5.ph),
-      color: ColorRes.black,
-      child: SafeArea(
-        child: Container(
-          decoration: BoxDecoration(
+      decoration: BoxDecoration(
+        color: ColorRes.black6,
+        boxShadow: [
+          BoxShadow(
             color: ColorRes.black.withValues(alpha: 0.8),
-            boxShadow: [
-              BoxShadow(
-                color: ColorRes.gray.withValues(alpha: 0.1),
-                blurRadius: 30,
-                spreadRadius: 0,
-                offset: const Offset(0, 4),
-              ),
-            ],
+            blurRadius: 30,
+            spreadRadius: 0,
+            offset: const Offset(0, 4),
           ),
-          child: Row(
-            children: [
-              _SingleItem(
-                index: 0,
-                name: context.l10n?.trips ?? "",
-                activeIcon: AssetRes.tripActiveIcon,
-                inactiveIcon: AssetRes.tripInActiveIcon,
-              ),
-              _SingleItem(
-                index: 1,
-                name: context.l10n?.schedule ?? "",
-                activeIcon: AssetRes.calenderActiveTickIcon,
-                inactiveIcon: AssetRes.calenderInActiveTickIcon,
-              ),
-              _SingleItem(
-                index: 2,
-                name: context.l10n?.history ?? "",
-                activeIcon: AssetRes.historyActiveIcon,
-                inactiveIcon: AssetRes.historyInActiveIcon,
-              ),
-              _SingleItem(
-                index: 3,
-                name: context.l10n?.settings ?? "",
-                activeIcon: AssetRes.settingsActiveIcon,
-                inactiveIcon: AssetRes.settingsInActiveIcon,
-              ),
-            ],
-          ),
+        ],
+      ),
+
+      child: SafeArea(
+        child: Row(
+          children: [
+            _SingleItem(
+              index: 0,
+              name: context.l10n?.trips ?? "",
+              activeIcon: AssetRes.tripActiveIcon,
+              inactiveIcon: AssetRes.tripInActiveIcon,
+            ),
+            _SingleItem(
+              index: 1,
+              name: context.l10n?.schedule ?? "",
+              activeIcon: AssetRes.calenderActiveTickIcon,
+              inactiveIcon: AssetRes.calenderInActiveTickIcon,
+            ),
+            _SingleItem(
+              index: 2,
+              name: context.l10n?.history ?? "",
+              activeIcon: AssetRes.historyActiveIcon,
+              inactiveIcon: AssetRes.historyInActiveIcon,
+            ),
+            _SingleItem(
+              index: 3,
+              name: context.l10n?.settings ?? "",
+              activeIcon: AssetRes.settingsActiveIcon,
+              inactiveIcon: AssetRes.settingsInActiveIcon,
+            ),
+          ],
         ),
       ),
     );
@@ -140,14 +138,13 @@ class _SingleItem extends StatelessWidget {
                   key: ValueKey<bool>(isSelected),
                   mainAxisSize: MainAxisSize.min,
                   children: [
-
                     /// Space
                     12.ph.spaceVertical,
 
                     /// Icon
                     SvgAsset(
                       imagePath: isSelected ? activeIcon : inactiveIcon,
-                      height: 20,
+                      height: 24.pw,
                     ),
 
                     /// Space

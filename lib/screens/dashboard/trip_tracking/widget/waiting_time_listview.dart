@@ -12,6 +12,7 @@ class WaitingTimeListview extends StatelessWidget {
     BlocBuilder<TripTrackingCubit, TripTrackingState>(
       builder: (context, state) {
         return Expanded(
+          
           child: Scrollbar(
             controller: context.read<TripTrackingCubit>().scrollController,
             thumbVisibility: true,

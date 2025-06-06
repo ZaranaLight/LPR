@@ -5,6 +5,14 @@ part 'schedule_state.dart';
 class ScheduleCubit extends Cubit<ScheduleState> {
   ScheduleCubit() : super(ScheduleState());
 
+  void toggleAmTrip() {
+    refresh(state.copyWith(isAmSelected: !state.isAmSelected));
+  }
+
+  void togglePmTrip() {
+    refresh(state.copyWith(isPmSelected: !state.isPmSelected));
+  }
+
   void refresh(ScheduleState state) {
     if (!isClosed) {
       emit(state.copyWith());
@@ -39,6 +47,4 @@ class ScheduleCubit extends Cubit<ScheduleState> {
       debugPrint('Selected Range: $rangeStart → $rangeEnd');
     }
   }
-
-
 }

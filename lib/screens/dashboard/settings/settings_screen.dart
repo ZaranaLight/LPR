@@ -23,6 +23,9 @@ class SettingsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            /// Vertical space
+            3.pw.spaceVertical,
+
             /// Custom AppBar
             Padding(
               padding: EdgeInsets.symmetric(
@@ -35,7 +38,7 @@ class SettingsScreen extends StatelessWidget {
             ),
 
             /// Vertical space
-            24.pw.spaceVertical,
+            20.pw.spaceVertical,
 
             /// Settings List
             Container(
@@ -57,7 +60,7 @@ class SettingsScreen extends StatelessWidget {
                       color: ColorRes.greyShade7,
                       borderRadius: BorderRadius.circular(50.pw),
                     ),
-                    padding: EdgeInsets.all(20.pw),
+                    padding: EdgeInsets.all(12.pw),
                     child: AssetsImg(
                       imagePath: AssetRes.maskUserImg,
                       width: 40.pw,
@@ -66,6 +69,8 @@ class SettingsScreen extends StatelessWidget {
 
                   ///Space between icon and text
                   16.pw.spaceHorizontal,
+
+                  /// User Name and Role
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

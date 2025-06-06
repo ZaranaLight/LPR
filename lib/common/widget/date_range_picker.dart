@@ -20,7 +20,7 @@ class CustomDateRangeCalendarState extends State<CustomDateRangeCalendar> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 45.h,
+      height: 50.h,
       child: TableCalendar(
         key: calendarKey,
         firstDay: DateTime(2020),
@@ -38,7 +38,6 @@ class CustomDateRangeCalendarState extends State<CustomDateRangeCalendar> {
             _rangeEnd = end;
             _focusedDay = focusedDay;
           });
-
           if (start != null && end != null) {
             Future.delayed(Duration(milliseconds: 300), () {
               widget.onRangeSelected(start, end);

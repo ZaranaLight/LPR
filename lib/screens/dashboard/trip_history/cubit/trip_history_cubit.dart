@@ -3,6 +3,20 @@ import 'package:lpr_driver/lpr_driver.dart';
 class TripHistoryCubit extends Cubit<TripHistoryState> {
   TripHistoryCubit() : super(TripHistoryState());
 
+  void refresh(TripHistoryState state) {
+    if (!isClosed) {
+      emit(state.copyWith());
+    }
+  }
+
+  void toggleAmTrip() {
+    refresh(state.copyWith(isAmSelected: !state.isAmSelected));
+  }
+
+  void togglePmTrip() {
+    refresh(state.copyWith(isPmSelected: !state.isPmSelected));
+  }
+
   Future<void> showCustomDateRangePicker(BuildContext context) async {
     DateTime? rangeStart;
     DateTime? rangeEnd;
