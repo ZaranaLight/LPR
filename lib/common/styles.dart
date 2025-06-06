@@ -64,6 +64,19 @@ TextStyle styleW400S16 = const TextStyle(
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w400,
 );
+TextStyle styleW400S18 = const TextStyle(
+  color: ColorRes.black,
+  fontSize: 18,
+  fontFamily: AssetRes.plusJakartaSans,
+  fontWeight: FontWeight.w400,
+);
+
+TextStyle styleW400S20 = const TextStyle(
+  color: ColorRes.black,
+  fontSize: 20,
+  fontFamily: AssetRes.plusJakartaSans,
+  fontWeight: FontWeight.w400,
+);
 
 TextStyle styleW400S24 = const TextStyle(
   color: ColorRes.black,
@@ -79,6 +92,12 @@ TextStyle styleW400S30 = const TextStyle(
   fontWeight: FontWeight.w400,
 );
 
+TextStyle styleW500S10 = const TextStyle(
+  color: ColorRes.black,
+  fontSize: 10,
+  fontFamily: AssetRes.plusJakartaSans,
+  fontWeight: FontWeight.w500,
+);
 TextStyle styleW500S12 = const TextStyle(
   color: ColorRes.black,
   fontSize: 12,
@@ -173,6 +192,12 @@ TextStyle styleW600S20 = const TextStyle(
 TextStyle styleW600S24 = const TextStyle(
   color: ColorRes.black,
   fontSize: 24,
+  fontFamily: AssetRes.plusJakartaSans,
+  fontWeight: FontWeight.w600,
+);
+TextStyle styleW600S32 = const TextStyle(
+  color: ColorRes.black,
+  fontSize: 32,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w600,
 );

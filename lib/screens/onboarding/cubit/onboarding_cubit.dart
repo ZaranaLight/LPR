@@ -33,7 +33,8 @@ class OnboardingCubit extends Cubit<OnboardingState> {
     refresh(state.copyWith(currentPage: index));
   }
 
-  void goToNextPage(BuildContext context) {
+  void goToNextPage(BuildContext context) async {
+    await PrefService.set(PrefKeys.userData, false);
     final nextPage = state.currentPage + 1;
     if (nextPage < state.onboardingPages.length) {
       pageController?.animateToPage(
@@ -43,14 +44,15 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       );
       changePage(nextPage);
     } else {
+      final hasPermission = await checkLocationPermission(context);
 
-
-      checkLocationPermission(context);
-      context.navigator.pushNamedAndRemoveUntil(
-        LoginScreen.routeName,
-            (value) => false,
-      );
-
+      if (hasPermission) {
+        await PrefService.set(PrefKeys.userData, true);
+        navigatorKey.currentState?.context.navigator.pushNamedAndRemoveUntil(
+          LoginScreen.routeName,
+          (value) => false,
+        );
+      }
     }
   }
 

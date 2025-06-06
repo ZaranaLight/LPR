@@ -90,13 +90,6 @@ class RouteManager {
         );
 
       /// Schedule Screen
-      case ScheduleDetailScreen.routeName:
-        return MaterialPageRoute(
-          builder: ScheduleDetailScreen.builder,
-          settings: settings,
-        );
-
-      /// Schedule Screen
       case TripHistoryScreen.routeName:
         return MaterialPageRoute(
           builder: TripHistoryScreen.builder,

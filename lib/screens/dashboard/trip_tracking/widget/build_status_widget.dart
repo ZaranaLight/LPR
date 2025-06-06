@@ -1,5 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/dashboard/trip_tracking/widget/show_custom_tooltip.dart';
 
 class BuildStatusWidget extends StatelessWidget {
   const BuildStatusWidget({super.key, required this.stop, required this.index});
@@ -52,53 +51,81 @@ class BuildStatusWidget extends StatelessWidget {
 
                     ///No Show button with tooltip
                     Expanded(
-                      child: ColorButton(
-                        key: btnKey,
-                        title: context.l10n?.noShow ?? "",
-                        height: 48.pw,
-                        textColor: ColorRes.darkRed,
-                        bgColor: ColorRes.lightRed,
-                        onTap: () {
-                          if (stop.remainingSeconds <= 0) {
-                            // Timer is done — allow No Show
-                            context.read<TripTrackingCubit>().updateStatus(
-                              index,
-                              4,
-                            );
-                          } else {
-                            showCustomTooltip(
-                              context: context,
+                      child: /* stop.remainingSeconds <= 0
+                          ?*/ stop.remainingSeconds <= 0
+                          ? ColorButton(
                               key: btnKey,
-                              textStyle: styleW400S16.copyWith(
-                                color: ColorRes.black5,
-                              ),
-                              decoration: BoxDecoration(
-                                color: ColorRes.lightRed,
-                                borderRadius: BorderRadius.circular(8.pw),
-                                border: Border.all(color: ColorRes.red5),
-                              ),
-                              message:
-                                  context
-                                      .l10n
-                                      ?.youShouldWaitForMoreMinutesBeforePick ??
-                                  "",
-                              icon: Container(
-                                decoration: BoxDecoration(
-                                  color: ColorRes.red5,
-                                  borderRadius: BorderRadius.circular(8.pw),
+                              title: context.l10n?.noShow ?? "",
+                              height: 48.pw,
+                              textColor: ColorRes.darkRed,
+                              bgColor: ColorRes.lightRed,
+                              onTap: () {
+                                context
+                                    .read<TripTrackingCubit>()
+                                    .updateStatusToNoShow(index, 4);
+                              },
+                            )
+                          : PopupMenuButton(
+                              constraints: BoxConstraints(maxWidth: 90.w),
+                              offset: Offset(0, 16),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(8.0),
                                 ),
-                                padding: EdgeInsets.all(6.pw),
-                                child: AssetsImg(
-                                  imagePath: AssetRes.infoImg,
-                                  height: 10.pw,
-                                  width: 8.pw,
-                                  color: ColorRes.white,
-                                ),
+                                side: BorderSide(color: ColorRes.red5),
                               ),
-                            );
-                          }
-                        },
-                      ),
+                              padding: EdgeInsets.all(12.pw),
+                              color: ColorRes.lightRed3,
+                              itemBuilder: (con) {
+                                return [
+                                  PopupMenuItem(
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Row(
+                                        children: [
+                                          /// Info icon
+                                          Container(
+                                            decoration: BoxDecoration(
+                                              color: ColorRes.red5,
+                                              borderRadius:
+                                                  BorderRadius.circular(8.pw),
+                                            ),
+                                            padding: EdgeInsets.all(6.pw),
+                                            child: AssetsImg(
+                                              imagePath: AssetRes.infoImg,
+                                              height: 10.pw,
+                                              width: 8.pw,
+                                              color: ColorRes.white,
+                                            ),
+                                          ),
+
+                                          /// Space between icon and text
+                                          16.pw.spaceHorizontal,
+
+                                          /// Expanded text
+                                          Expanded(
+                                            child: Text(
+                                              context
+                                                      .l10n
+                                                      ?.youShouldWaitForMoreMinutesBeforePick ??
+                                                  "",
+                                              style: styleW400S16,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ];
+                              },
+                              child: ColorButton(
+                                key: btnKey,
+                                title: context.l10n?.noShow ?? "",
+                                height: 48.pw,
+                                textColor: ColorRes.darkRed,
+                                bgColor: ColorRes.lightRed,
+                              ),
+                            ),
                     ),
                   ],
                 );
@@ -164,32 +191,48 @@ class BuildStatusWidget extends StatelessWidget {
                   ],
                 );
               } else if (status == 4) {
-                return Align(
-                  alignment: Alignment(-1, 1),
-                  child: InkWell(
-                    key: btnKey,
-                    onTap: () {
-                      showCustomTooltip(
-                        context: context,
-                        padding: EdgeInsets.all(8.pw),
-                        key: btnKey,
-                        textStyle: styleW400S16.copyWith(
-                          color: ColorRes.black5,
+                return PopupMenuButton(
+                  constraints: BoxConstraints(maxWidth: 90.w),
+                  offset: Offset(0, 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(16.0)),
+                    side: BorderSide(color: ColorRes.primary2),
+                  ),
+                  padding: EdgeInsets.all(12.pw),
+                  color: ColorRes.white,
+                  itemBuilder: (con) {
+                    return [
+                      PopupMenuItem(
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Row(
+                            children: [
+                              /// Info icon
+                              AssetsImg(
+                                imagePath: AssetRes.phoneImg,
+                                width: 28.pw,
+                              ),
+
+                              /// Space between icon and text
+                              16.pw.spaceHorizontal,
+
+                              /// Expanded text
+                              Expanded(
+                                child: Text(
+                                  context.l10n?.callTheDispatchTeamForNoShow ??
+                                      "",
+
+                                  style: styleW400S16,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                        decoration: BoxDecoration(
-                          color: ColorRes.white,
-                          borderRadius: BorderRadius.circular(16.pw),
-                          border: Border.all(color: ColorRes.primary2),
-                        ),
-                        message:
-                            context.l10n?.callTheDispatchTeamForNoShow ?? "",
-                        icon: AssetsImg(
-                          imagePath: AssetRes.phoneImg,
-                          width: 28.pw,
-                        ),
-                      );
-                    },
-                    borderRadius: BorderRadius.circular(5),
+                      ),
+                    ];
+                  },
+                  child: Align(
+                    alignment: Alignment(-1, 1),
                     child: Padding(
                       padding: EdgeInsets.symmetric(
                         vertical: 5.ph,
@@ -215,3 +258,32 @@ class BuildStatusWidget extends StatelessWidget {
     );
   }
 }
+
+//CustomTooltip(
+//                     message: context.l10n?.callTheDispatchTeamForNoShow ?? "",
+//                     direction: TooltipDirection.up,
+//                     borderRadius: 16.pw,
+//
+//                     borderColor: ColorRes.primary2,
+//                     backgroundColor: ColorRes.white,
+//                     leadingImg: Container(
+//                       padding: EdgeInsets.all(0.pw),
+//                       child: AssetsImg(
+//                         imagePath: AssetRes.phoneImg,
+//                         width: 28.pw,
+//                       ),
+//                     ),
+//                     child: Padding(
+//                       padding: EdgeInsets.symmetric(
+//                         vertical: 5.ph,
+//                         horizontal: 10.pw,
+//                       ),
+//                       child: Text(
+//                         "${context.l10n?.noShow}: 08:15 AM",
+//                         style: styleW400S16.copyWith(
+//                           color: ColorRes.darkRed,
+//                           height: 0,
+//                         ),
+//                       ),
+//                     ),
+//                   )

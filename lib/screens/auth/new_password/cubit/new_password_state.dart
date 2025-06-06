@@ -15,8 +15,8 @@ class NewPasswordState extends Equatable {
     this.newPwdError = "",
     this.confirmPwdError = "",
     this.loader = false,
-    this.hidePwd = false,
-    this.hideConPwd = false,
+    this.hidePwd = true,
+    this.hideConPwd = true,
   }) : newPasswordController = TextEditingController(text: newPassword),
        confirmPasswordController = TextEditingController(text: confirmPassword);
 

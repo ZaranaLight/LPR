@@ -4,6 +4,16 @@
 <dict>
     <key>io.flutter.embedded_views_preview</key>
     <true/>
+    <!-- Location Permission - When In Use -->
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Allow Location permission to the LPR to track your vehicle for students security.</string>
+
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>Allow Location permission to the LPR to track your vehicle for students security.</string>
+
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>Allow Location permission to the LPR to track your vehicle for students security.</string>
+
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>

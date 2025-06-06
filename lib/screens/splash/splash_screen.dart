@@ -25,9 +25,13 @@ class SplashScreen extends StatelessWidget {
   void navigateScreen(BuildContext context) {
     if (_splashInit) return;
     _splashInit = true;
+    bool isLogin = PrefService.getBool(PrefKeys.userData);
     Timer(1000.milliseconds, () {
-      // context.navigator.pushReplacementNamed(DashboardScreen.routeName);
-      context.navigator.pushReplacementNamed(OnboardingScreen.routeName);
+      if (isLogin) {
+        context.navigator.pushReplacementNamed(LoginScreen.routeName);
+      } else {
+        context.navigator.pushReplacementNamed(OnboardingScreen.routeName);
+      }
     });
   }
 }

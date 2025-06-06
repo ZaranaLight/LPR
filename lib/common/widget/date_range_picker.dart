@@ -124,7 +124,7 @@ class CustomDateRangeCalendarState extends State<CustomDateRangeCalendar> {
           formatButtonVisible: false,
           leftChevronIcon: Icon(Icons.chevron_left),
           rightChevronIcon: Icon(Icons.chevron_right),
-          titleTextStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          titleTextStyle: styleW600S16,
         ),
       ),
     );

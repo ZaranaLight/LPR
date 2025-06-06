@@ -1,7 +1,9 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
 class BottomButtonWidget extends StatelessWidget {
-  const BottomButtonWidget({super.key});
+  final bool isScheduleScreen;
+
+  const BottomButtonWidget({super.key, this.isScheduleScreen = false});
 
   @override
   Widget build(BuildContext context) {
@@ -12,10 +14,8 @@ class BottomButtonWidget extends StatelessWidget {
         bottom: Constants.safeAreaPadding.bottom + 20.pw,
         top: 10.pw,
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: SizedBox(
+      child: isScheduleScreen
+          ? SizedBox(
               height: 48.pw,
               child: EmptyButton(
                 onTap: () {
@@ -24,23 +24,36 @@ class BottomButtonWidget extends StatelessWidget {
                 isShowBorder: true,
                 title: context.l10n?.back ?? "",
               ),
-            ),
-          ),
+            )
+          : Row(
+              children: [
+                Expanded(
+                  child: SizedBox(
+                    height: 48.pw,
+                    child: EmptyButton(
+                      onTap: () {
+                        context.navigator.pop();
+                      },
+                      isShowBorder: true,
+                      title: context.l10n?.back ?? "",
+                    ),
+                  ),
+                ),
 
-          ///Space
-          20.pw.spaceHorizontal,
+                ///Space
+                20.pw.spaceHorizontal,
 
-          /// Submit Button
-          Expanded(
-            child: SubmitButton(
-              onTap: () {
-                context.navigator.pushNamed(TripTrackingScreen.routeName);
-              },
-              title: context.l10n?.startTip ?? "",
+                /// Submit Button
+                Expanded(
+                  child: SubmitButton(
+                    onTap: () {
+                      context.navigator.pushNamed(TripTrackingScreen.routeName);
+                    },
+                    title: context.l10n?.startTip ?? "",
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
     );
   }
 }

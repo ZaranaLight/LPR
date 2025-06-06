@@ -1,12 +1,12 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
-
 void openAppBottomShit({
   required BuildContext context,
   String? image,
   String? title,
   String? content,
   String? btnText,
+  Color? imgColor,
   VoidCallback? onBtnTap,
 }) {
   showModalBottomSheet(
@@ -22,6 +22,7 @@ void openAppBottomShit({
         content: content,
         btnText: btnText,
         onBtnTap: onBtnTap,
+        imgColor: imgColor,
       );
     },
   );
@@ -34,6 +35,7 @@ class AppBottomShit extends StatelessWidget {
     this.title,
     this.content,
     this.btnText,
+    this.imgColor,
     this.onBtnTap,
   });
 
@@ -42,6 +44,7 @@ class AppBottomShit extends StatelessWidget {
   final String? content;
   final String? btnText;
   final VoidCallback? onBtnTap;
+  final Color? imgColor;
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +91,7 @@ class AppBottomShit extends StatelessWidget {
                           imagePath: image!,
                           height: 40.pw,
                           width: 40.pw,
-                          color: ColorRes.white,
+                          color: imgColor ?? ColorRes.white,
                         ),
                       ),
                     ),

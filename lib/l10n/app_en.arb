@@ -10,7 +10,6 @@
   "userId": "User ID",
   "enterUserId": "Enter your ID",
   "endTrip": "End Trip",
-
   "password": "Password",
   "enterYourPassword": "Enter your password...",
   "forgotPassword": "Forgot Password",
@@ -93,7 +92,6 @@
   "openSettings": "Open Settings",
   "locationPermissionContent": "Location permission is required to access your current location. Please grant location permission to continue.",
   "am": "AM",
-  "youShouldWaitForMoreMinutesBeforePickup": "You should wait for more minutes before pickup.",
   "estimatedArrivalAtSchool": "Estimated arrival at school",
   "youShouldWaitForMoreMinutesBeforePick": "You should wait for more minutes before Pick Up.",
   "success": "Success"

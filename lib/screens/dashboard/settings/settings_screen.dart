@@ -63,7 +63,7 @@ class SettingsScreen extends StatelessWidget {
                     padding: EdgeInsets.all(12.pw),
                     child: AssetsImg(
                       imagePath: AssetRes.maskUserImg,
-                      width: 40.pw,
+                      width: 32.pw,
                     ),
                   ),
 
@@ -166,10 +166,7 @@ class SettingsScreen extends StatelessWidget {
                 prefixImg: AssetRes.logoutImg,
 
                 onTap: () {
-                  context.navigator.pushNamedAndRemoveUntil(
-                    LoginScreen.routeName,
-                    (value) => false,
-                  );
+                  context.read<SettingsCubit>().onLogoutTap(context);
                 },
               ),
             ),

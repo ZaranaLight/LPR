@@ -6,8 +6,9 @@ class TripDetailScreen extends StatelessWidget {
   static const routeName = "trip_detail";
 
   static Widget builder(BuildContext context) {
+    final bool isScheduleScreen = context.args == true;
     return BlocProvider<TripDetailCubit>(
-      create: (c) => TripDetailCubit(),
+      create: (c) => TripDetailCubit(isScheduleScreen),
       child: TripDetailScreen(),
     );
   }
@@ -17,7 +18,7 @@ class TripDetailScreen extends StatelessWidget {
     return BlocBuilder<TripDetailCubit, TripDetailState>(
       builder: (context, state) {
         return Scaffold(
-          bottomNavigationBar: BottomButtonWidget(),
+          bottomNavigationBar: BottomButtonWidget(isScheduleScreen: state.isScheduleScreen,),
           backgroundColor: ColorRes.white,
           body: StackedLoader(
             loading: state.loader,
@@ -58,11 +59,11 @@ class TripDetailScreen extends StatelessWidget {
                               onTap: context.navigator.pop,
                               borderRadius: BorderRadius.circular(5),
                               child: Padding(
-                                padding: const EdgeInsets.all(5.0),
+                                padding: const EdgeInsets.all(8.0),
                                 child: Center(
                                   child: SvgAsset(
                                     imagePath: AssetRes.arrowLeftIcon,
-                                    width: 23.pw,
+                                    width: 20.pw,
                                   ),
                                 ),
                               ),

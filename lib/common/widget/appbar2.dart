@@ -29,7 +29,7 @@ class AppBar2 extends StatelessWidget implements PreferredSizeWidget {
         border: Border.all(color: ColorRes.borderColor),
         boxShadow: [
           BoxShadow(
-            color: ColorRes.black.withOpacity(0.05),
+            color: ColorRes.black.withValues(alpha: 0.05),
             offset: Offset(0, 1),
             blurRadius: 2,
             spreadRadius: 0,
@@ -88,8 +88,7 @@ class AppBar2 extends StatelessWidget implements PreferredSizeWidget {
                               child: Center(
                                 child: Text(
                                   '6',
-                                  style: styleW500S12.copyWith(
-                                    fontSize: 10,
+                                  style: styleW500S10.copyWith(
                                     color: ColorRes.white,
                                   ),
                                 ),

@@ -288,9 +288,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get am => 'AM';
 
   @override
-  String get youShouldWaitForMoreMinutesBeforePickup => 'You should wait for more minutes before pickup.';
-
-  @override
   String get estimatedArrivalAtSchool => 'Estimated arrival at school';
 
   @override

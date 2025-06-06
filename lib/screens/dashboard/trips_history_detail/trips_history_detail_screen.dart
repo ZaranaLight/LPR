@@ -55,10 +55,7 @@ class TripsHistoryDetailScreen extends StatelessWidget {
                       /// School Name
                       Text(
                         "Dominion Day School",
-                        style: styleW400S16.copyWith(
-                          fontSize: 20.pw,
-                          color: ColorRes.black2,
-                        ),
+                        style: styleW400S20.copyWith(color: ColorRes.black2),
                       ),
 
                       /// Space
@@ -176,10 +173,7 @@ class TripsHistoryDetailScreen extends StatelessWidget {
                       children: [
                         Text(
                           context.l10n?.tripSummary ?? "",
-                          style: styleW400S16.copyWith(
-                            color: ColorRes.black2,
-                            fontSize: 18.pw,
-                          ),
+                          style: styleW400S18.copyWith(color: ColorRes.black2),
                         ),
 
                         /// Space
@@ -271,16 +265,10 @@ class TripsHistoryDetailScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(
-            title,
-            style: styleW400S14.copyWith(fontSize: 12.pw, color: ColorRes.gray),
-          ),
+          Text(title, style: styleW400S12.copyWith(color: ColorRes.gray)),
           Text(
             value,
-            style: styleW400S24.copyWith(
-              fontSize: 20.pw,
-              color: valueColor ?? ColorRes.black2,
-            ),
+            style: styleW400S24.copyWith(color: valueColor ?? ColorRes.black2),
           ),
         ],
       ),

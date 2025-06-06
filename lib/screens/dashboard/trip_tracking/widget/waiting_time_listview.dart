@@ -1,4 +1,3 @@
-
 import 'package:lpr_driver/lpr_driver.dart';
 import 'package:lpr_driver/screens/dashboard/trip_tracking/widget/build_status_widget.dart';
 
@@ -12,10 +11,11 @@ class WaitingTimeListview extends StatelessWidget {
     BlocBuilder<TripTrackingCubit, TripTrackingState>(
       builder: (context, state) {
         return Expanded(
-          
-          child: Scrollbar(
+          child: RawScrollbar(
             controller: context.read<TripTrackingCubit>().scrollController,
-            thumbVisibility: true,
+          thickness: 8.pw,
+            trackColor: ColorRes.greyShade9,
+            radius: Radius.circular(20.pw),
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 24.ph),
               child: CustomListView(
@@ -93,9 +93,9 @@ class WaitingTimeListview extends StatelessWidget {
                                 ),
                                 child: Center(
                                   child: Text(
-                                    context.read<TripTrackingCubit>().formatSeconds(
-                                      item.remainingSeconds,
-                                    ),
+                                    context
+                                        .read<TripTrackingCubit>()
+                                        .formatSeconds(item.remainingSeconds),
                                     style: styleW400S16.copyWith(
                                       color: ColorRes.darkGreen,
                                     ),
@@ -141,52 +141,11 @@ class WaitingTimeListview extends StatelessWidget {
                         /// Pickup Time Row
                         Row(
                           children: [
-                            // InfoPopupWidget(
-                            //   customContent: () => Container(
-                            //     width: 100.w,
-                            //     padding: EdgeInsets.all(16.ph),
-                            //     margin: const EdgeInsets.symmetric(
-                            //       horizontal: 16.0,
-                            //     ),
-                            //     decoration: BoxDecoration(
-                            //       color: ColorRes.lightRed,
-                            //       borderRadius: BorderRadius.circular(10),
-                            //       border: Border.all(color: ColorRes.darkRed),
-                            //     ),
-                            //     child: Row(
-                            //       children: [
-                            //         SvgAsset(
-                            //           imagePath: AssetRes.redSquareExclamation,
-                            //         ),
-                            //
-                            //         12.pw.spaceHorizontal,
-                            //
-                            //         Expanded(
-                            //           child: Text(
-                            //             context
-                            //                 .l10n
-                            //                 ?.youShouldWaitForMoreMinutesBeforePickup ??
-                            //                 "",
-                            //             style: styleW400S16.copyWith(
-                            //               color: ColorRes.black5,
-                            //             ),
-                            //           ),
-                            //         ),
-                            //       ],
-                            //     ),
-                            //   ),
-                            //   arrowTheme: const InfoPopupArrowTheme(
-                            //     arrowSize: Size(0, 0),
-                            //   ),
-                            //   dismissTriggerBehavior:
-                            //   PopupDismissTriggerBehavior.onTapArea,
-                            //   areaBackgroundColor: Colors.transparent,
-                            //   indicatorOffset: Offset.zero,
-                            //   contentOffset: Offset.zero,
-                            //   child: SvgAsset(imagePath: AssetRes.clockIcon,width: 14.pw,),
-                            // ),
                             /// Clock Icon
-                            SvgAsset(imagePath: AssetRes.clockIcon, width: 14.pw),
+                            SvgAsset(
+                              imagePath: AssetRes.clockIcon,
+                              width: 14.pw,
+                            ),
 
                             /// space
                             12.pw.spaceHorizontal,
@@ -195,7 +154,9 @@ class WaitingTimeListview extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 "${context.l10n?.pickup}: 08:15 PM",
-                                style: styleW400S16.copyWith(color: ColorRes.gray),
+                                style: styleW400S16.copyWith(
+                                  color: ColorRes.gray,
+                                ),
                               ),
                             ),
                           ],

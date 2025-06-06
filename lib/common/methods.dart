@@ -28,7 +28,7 @@ Future<bool> checkLocationPermission(BuildContext context) async {
           context.l10n?.locationPermissionContent ??
           "Please enable location access in settings to use this feature.",
       btnText: context.l10n?.openSettings ?? "Open Settings",
-      image: AssetRes.locationIcon,
+      image: AssetRes.locationIcon,imgColor: ColorRes.black,
       // Replace with relevant asset if needed
       onBtnTap: () {
         openAppSettings();

@@ -26,7 +26,7 @@ class DashedLinePainter extends CustomPainter {
 
   DashedLinePainter({
     this.color = Colors.grey,
-    this.dashHeight = 6,
+    this.dashHeight =4,
     this.dashSpace = 4,
   });
 
@@ -34,7 +34,7 @@ class DashedLinePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
       ..color = color
-      ..strokeWidth = 2.2;
+      ..strokeWidth = 2;
 
     double startY = 0;
     while (startY < size.height) {

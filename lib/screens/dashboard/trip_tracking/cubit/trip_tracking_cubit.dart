@@ -5,8 +5,8 @@ part 'trip_tracking_state.dart';
 class TripTrackingCubit extends Cubit<TripTrackingState> {
   TripTrackingCubit() : super(TripTrackingState());
   final ScrollController scrollController = ScrollController();
-  final Map<int, Timer> _timers = {};
 
+  final Map<int, Timer> _timers = {};
 
   void refresh(TripTrackingState state) {
     if (!isClosed) {

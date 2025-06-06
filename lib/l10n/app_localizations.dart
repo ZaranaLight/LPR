@@ -651,12 +651,6 @@ abstract class AppLocalizations {
   /// **'AM'**
   String get am;
 
-  /// No description provided for @youShouldWaitForMoreMinutesBeforePickup.
-  ///
-  /// In en, this message translates to:
-  /// **'You should wait for more minutes before pickup.'**
-  String get youShouldWaitForMoreMinutesBeforePickup;
-
   /// No description provided for @estimatedArrivalAtSchool.
   ///
   /// In en, this message translates to:

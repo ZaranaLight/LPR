@@ -20,10 +20,7 @@ class OnboardingPageWidget extends StatelessWidget {
         80.pw.spaceVertical,
 
         ///Title
-        Text(
-          model.title,
-          style: styleW600S24.copyWith(fontSize: 32, color: ColorRes.black2),
-        ),
+        Text(model.title, style: styleW600S32.copyWith(color: ColorRes.black2)),
 
         ///Space
         30.pw.spaceVertical,

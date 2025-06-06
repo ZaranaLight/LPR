@@ -23,6 +23,13 @@ class AppView extends StatelessWidget {
               onGenerateRoute: RouteManager.onGenerateRoute,
               theme: ThemeData(
                 scaffoldBackgroundColor: ColorRes.scaffoldBGColor,
+                scrollbarTheme: ScrollbarThemeData(
+                  thumbColor: WidgetStateProperty.all(ColorRes.greyShade9),
+                  trackColor: WidgetStateProperty.all(ColorRes.greyShade9),
+                  trackBorderColor: WidgetStateProperty.all(
+                    ColorRes.greyShade9,
+                  ),
+                ),
                 colorScheme: const ColorScheme.light().copyWith(
                   primary: ColorRes.primary,
                   secondary: ColorRes.black,

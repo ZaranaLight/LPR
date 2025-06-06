@@ -10,4 +10,14 @@ class SettingsCubit extends Cubit<SettingsState> {
       emit(state.copyWith());
     }
   }
+  void onLogoutTap(BuildContext context) {
+    clearLocalData();
+    context.navigator.pushNamedAndRemoveUntil(
+      LoginScreen.routeName,
+          (value) => false,
+    );
+  }
+  Future<void> clearLocalData() async {
+    await PrefService.removeKey(PrefKeys.userData);
+  }
 }

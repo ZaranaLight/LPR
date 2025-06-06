@@ -37,10 +37,7 @@ class TripHistoryDetailSummaryListWidget extends StatelessWidget {
                   children: [
                     Text(
                       "Sarah Johnson",
-                      style: styleW400S16.copyWith(
-                        color: ColorRes.black2,
-                        fontSize: 18.pw,
-                      ),
+                      style: styleW400S18.copyWith(color: ColorRes.black2),
                     ),
 
                     Container(

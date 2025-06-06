@@ -3,7 +3,11 @@ import 'package:lpr_driver/lpr_driver.dart';
 part 'trip_detail_state.dart';
 
 class TripDetailCubit extends Cubit<TripDetailState> {
-  TripDetailCubit() : super(TripDetailState());
+  TripDetailCubit(bool isScheduleScreen)
+      : super(TripDetailState()) {
+    refresh(state.copyWith(isScheduleScreen: isScheduleScreen));
+  }
+
 
   void refresh(TripDetailState state) {
     if (!isClosed) {
