@@ -60,7 +60,7 @@ class _BottomBar extends StatelessWidget {
         color: ColorRes.black6,
         boxShadow: [
           BoxShadow(
-            color: ColorRes.black.withValues(alpha: 0.8),
+            color: ColorRes.black.withValues(alpha: 0.08),
             blurRadius: 30,
             spreadRadius: 0,
             offset: const Offset(0, 4),
