@@ -18,7 +18,9 @@ class TripDetailScreen extends StatelessWidget {
     return BlocBuilder<TripDetailCubit, TripDetailState>(
       builder: (context, state) {
         return Scaffold(
-          bottomNavigationBar: BottomButtonWidget(isScheduleScreen: state.isScheduleScreen,),
+          bottomNavigationBar: BottomButtonWidget(
+            isScheduleScreen: state.isScheduleScreen,
+          ),
           backgroundColor: ColorRes.white,
           body: StackedLoader(
             loading: state.loader,
@@ -149,27 +151,35 @@ class TripDetailScreen extends StatelessWidget {
 
                                     ///Spa
                                     Expanded(
-                                      child: CustomListView(
-                                        itemCount: 10,
-                                        controller: scrollController,
-                                        separatorBuilder: (context, index) {
-                                          return Container(
-                                            width: double.infinity,
-                                            margin: EdgeInsets.only(
-                                              bottom: 0.pw,
-                                            ),
-                                          );
-                                        },
-                                        itemBuilder: (context, index) {
-                                          return TripDetailBottomSheetWidget(
-                                            index: index,
-                                            onTapPickUp: () {
-                                              context.navigator.pushNamed(
-                                                TripTrackingScreen.routeName,
-                                              );
-                                            },
-                                          );
-                                        },
+                                      child: RawScrollbar(
+                                        controller: context
+                                            .read<TripDetailCubit>()
+                                            .scrollController,
+                                        thickness: 8.pw,
+                                        trackColor: ColorRes.greyShade9,
+                                        radius: Radius.circular(20.pw),
+                                        child: CustomListView(
+                                          itemCount: 10,
+                                          controller: scrollController,
+                                          separatorBuilder: (context, index) {
+                                            return Container(
+                                              width: double.infinity,
+                                              margin: EdgeInsets.only(
+                                                bottom: 0.pw,
+                                              ),
+                                            );
+                                          },
+                                          itemBuilder: (context, index) {
+                                            return TripDetailBottomSheetWidget(
+                                              index: index,
+                                              onTapPickUp: () {
+                                                context.navigator.pushNamed(
+                                                  TripTrackingScreen.routeName,
+                                                );
+                                              },
+                                            );
+                                          },
+                                        ),
                                       ),
                                     ),
                                   ],

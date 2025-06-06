@@ -13,22 +13,28 @@ void hideKeyboard({BuildContext? context}) {
 
 Future<bool> checkLocationPermission(BuildContext context) async {
   final permission = await Permission.location.request();
-
+  print('test--------------------1');
+  print(permission.isGranted);
   if (!context.mounted) return false;
 
   if (permission.isGranted || permission.isLimited) {
+    print('test--------------------2');
+    print(permission.isGranted);
+
     return true;
   } else if (permission.isDenied ||
       permission.isPermanentlyDenied ||
       permission.isRestricted) {
+    print('test--------------------3');
+    print(permission.isGranted);
+
     openAppBottomShit(
       context: context,
-      title: context.l10n?.locationPermission ?? "Location Permission",
-      content:
-          context.l10n?.locationPermissionContent ??
-          "Please enable location access in settings to use this feature.",
-      btnText: context.l10n?.openSettings ?? "Open Settings",
-      image: AssetRes.locationIcon,imgColor: ColorRes.black,
+      title: context.l10n?.locationPermission,
+      content: context.l10n?.locationPermissionContent,
+      btnText: context.l10n?.openSettings,
+      image: AssetRes.locationIcon,
+      imgColor: ColorRes.black,
       // Replace with relevant asset if needed
       onBtnTap: () {
         openAppSettings();

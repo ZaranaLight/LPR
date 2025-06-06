@@ -17,7 +17,6 @@ class LoginCubit extends Cubit<LoginState> {
 
   void onTapLoginTap(BuildContext context) async {
     if (validation(context)) {
-
       context.navigator.pushNamed(OtpScreen.routeName);
     }
   }
@@ -28,6 +27,8 @@ class LoginCubit extends Cubit<LoginState> {
 
     if (state.userIdController.text.trim().isEmpty) {
       userIdError = context.l10n?.userIDISRequired ?? '';
+    } else if (!state.userIdController.text.trim().isEmailValid()) {
+      userIdError = context.l10n?.userIdIsInvalid ?? '';
     }
     if (state.passwordController.text.trim().isEmpty) {
       passwordError = context.l10n?.passwordISRequired ?? '';

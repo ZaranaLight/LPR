@@ -291,6 +291,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get estimatedArrivalAtSchool => 'Estimated arrival at school';
 
   @override
+  String get userIdIsInvalid => 'User ID is invalid';
+
+  @override
   String get youShouldWaitForMoreMinutesBeforePick => 'You should wait for more minutes before Pick Up.';
 
   @override

@@ -43,8 +43,14 @@ class OnboardingCubit extends Cubit<OnboardingState> {
         curve: Curves.easeInOut,
       );
       changePage(nextPage);
-    } else {
+    } else if(context.mounted){
+
+
       final hasPermission = await checkLocationPermission(context);
+      navigatorKey.currentState?.context.navigator.pushNamedAndRemoveUntil(
+        LoginScreen.routeName,
+            (value) => false,
+      );
 
       if (hasPermission) {
         await PrefService.set(PrefKeys.userData, true);

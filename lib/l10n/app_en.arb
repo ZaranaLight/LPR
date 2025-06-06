@@ -93,6 +93,7 @@
   "locationPermissionContent": "Location permission is required to access your current location. Please grant location permission to continue.",
   "am": "AM",
   "estimatedArrivalAtSchool": "Estimated arrival at school",
+  "userIdIsInvalid": "User ID is invalid",
   "youShouldWaitForMoreMinutesBeforePick": "You should wait for more minutes before Pick Up.",
   "success": "Success"
 }

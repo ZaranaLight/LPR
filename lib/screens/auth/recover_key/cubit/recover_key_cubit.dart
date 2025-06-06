@@ -21,10 +21,10 @@ class RecoverKeyCubit extends Cubit<RecoverKeyState> {
     String userIdError = "";
     if (state.userIdController.text.trim().isEmpty) {
       userIdError = context.l10n?.userIDISRequired ?? '';
+    } else if (!state.userIdController.text.trim().isEmailValid()) {
+      userIdError = context.l10n?.userIdIsInvalid ?? '';
     }
-
     refresh(state.copyWith(userIdError: userIdError));
-
     return userIdError.isEmpty;
   }
 }

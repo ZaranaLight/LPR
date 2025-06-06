@@ -657,6 +657,12 @@ abstract class AppLocalizations {
   /// **'Estimated arrival at school'**
   String get estimatedArrivalAtSchool;
 
+  /// No description provided for @userIdIsInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'User ID is invalid'**
+  String get userIdIsInvalid;
+
   /// No description provided for @youShouldWaitForMoreMinutesBeforePick.
   ///
   /// In en, this message translates to:

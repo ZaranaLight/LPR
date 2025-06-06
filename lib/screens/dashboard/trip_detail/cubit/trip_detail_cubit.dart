@@ -8,7 +8,7 @@ class TripDetailCubit extends Cubit<TripDetailState> {
     refresh(state.copyWith(isScheduleScreen: isScheduleScreen));
   }
 
-
+  final ScrollController scrollController = ScrollController();
   void refresh(TripDetailState state) {
     if (!isClosed) {
       emit(state.copyWith());
