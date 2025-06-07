@@ -11,23 +11,20 @@ void hideKeyboard({BuildContext? context}) {
   }
 }
 
+Future<void> logoutUser() async {
+  await PrefService.removeKey(PrefKeys.tokens);
+  await PrefService.removeKey(PrefKeys.tokenType);
+  await PrefService.removeKey(PrefKeys.userData);
+}
+
 Future<bool> checkLocationPermission(BuildContext context) async {
   final permission = await Permission.location.request();
-  print('test--------------------1');
-  print(permission.isGranted);
   if (!context.mounted) return false;
-
   if (permission.isGranted || permission.isLimited) {
-    print('test--------------------2');
-    print(permission.isGranted);
-
     return true;
   } else if (permission.isDenied ||
       permission.isPermanentlyDenied ||
       permission.isRestricted) {
-    print('test--------------------3');
-    print(permission.isGranted);
-
     openAppBottomShit(
       context: context,
       title: context.l10n?.locationPermission,

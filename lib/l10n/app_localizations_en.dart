@@ -117,6 +117,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordLengthError => 'Password must be longer than or equal to 8 characters';
 
   @override
+  String get passwordValidation => 'The password field must contain at least one uppercase and one lowercase letter, one symbol,one number';
+
+  @override
   String get pmTrip => 'PM Trip';
 
   @override

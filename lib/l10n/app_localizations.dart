@@ -309,6 +309,12 @@ abstract class AppLocalizations {
   /// **'Password must be longer than or equal to 8 characters'**
   String get passwordLengthError;
 
+  /// No description provided for @passwordValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'The password field must contain at least one uppercase and one lowercase letter, one symbol,one number'**
+  String get passwordValidation;
+
   /// No description provided for @pmTrip.
   ///
   /// In en, this message translates to:

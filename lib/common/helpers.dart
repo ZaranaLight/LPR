@@ -1,8 +1,4 @@
-import 'dart:io';
-
-import 'package:lpr_driver/common/widget/custom_toast.dart';
 import 'package:lpr_driver/lpr_driver.dart';
-
 
 void showErrorMsg(String msg, {BuildContext? context}) {
   showCustomToast(msg, error: true);
@@ -10,10 +6,11 @@ void showErrorMsg(String msg, {BuildContext? context}) {
 }
 
 Future<void> showCatchToast(
-    dynamic exception,
-    StackTrace? stack, {
-      String? msg,
-    }) async {
+  String msg,
+  dynamic exception,
+  StackTrace? stack,
+) async {
+  debugPrint(stack.toString());
   bool isInternetOn = false;
   try {
     final result = await InternetAddress.lookup('example.com');
@@ -28,12 +25,12 @@ Future<void> showCatchToast(
   if (!isInternetOn) {
     content = "Check you Internet connection !";
   } else if (kDebugMode) {
-    content = msg ?? exception.toString();
+    content = msg;
   } else {
     content = "Something went wrong !";
   }
   showCustomToast(content, error: true);
-  debugPrint("Error: $exception");
+  debugPrint("Error: $msg");
 }
 
 void showSuccessToast(String msg) {

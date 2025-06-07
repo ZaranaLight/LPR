@@ -17,8 +17,31 @@ class LoginCubit extends Cubit<LoginState> {
 
   void onTapLoginTap(BuildContext context) async {
     if (validation(context)) {
-      context.navigator.pushNamed(OtpScreen.routeName);
+      await loginWithEmail(context);
     }
+  }
+
+  Future<void> loginWithEmail(BuildContext context) async {
+    try {
+      refresh(state.copyWith(loader: true));
+      final model = await AuthenticationApi.loginWithEmailAPI(
+        email: state.userIdController.text,
+        password: state.passwordController.text,
+      );
+
+      if (model != null) {
+        await PrefService.set(PrefKeys.tokens, model.data?.token);
+        await PrefService.set(PrefKeys.tokenType, model.data?.tokenType);
+
+        if (context.mounted) {
+          context.navigator.pushNamed(OtpScreen.routeName);
+          showSuccessToast(model.message ?? "");
+        }
+      }
+    } catch (e, stack) {
+      showCatchToast(e.toString(), e, stack);
+    }
+    emit(state.copyWith(loader: false));
   }
 
   bool validation(BuildContext context) {
@@ -34,6 +57,8 @@ class LoginCubit extends Cubit<LoginState> {
       passwordError = context.l10n?.passwordISRequired ?? '';
     } else if (state.passwordController.text.length < 8) {
       passwordError = context.l10n?.passwordLengthError ?? '';
+    } else if (!state.passwordController.text.isValidPassword()) {
+      passwordError = context.l10n?.passwordValidation ?? '';
     }
 
     refresh(state.copyWith(userIdError: userIdError, pwdError: passwordError));

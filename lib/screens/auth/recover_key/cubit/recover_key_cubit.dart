@@ -13,8 +13,26 @@ class RecoverKeyCubit extends Cubit<RecoverKeyState> {
 
   Future<void> onContinueTap(BuildContext context) async {
     if (validation(context)) {
-      context.navigator.pushNamed(NewPasswordScreen.routeName);
+      changePasswordAPI(context);
     }
+  }
+
+  Future<void> changePasswordAPI(BuildContext context) async {
+    try {
+      refresh(state.copyWith(loader: true));
+      final model = await AuthenticationApi.changePasswordAPI(
+        email: state.userIdController.text,
+      );
+      if (model != null) {
+        if (context.mounted) {
+          context.navigator.pushNamed(NewPasswordScreen.routeName);
+          showSuccessToast(model.message ?? "");
+        }
+      }
+    } catch (e, stack) {
+      showCatchToast(e.toString(), e, stack);
+    }
+    refresh(state.copyWith(loader: false));
   }
 
   bool validation(BuildContext context) {
