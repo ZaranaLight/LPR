@@ -17,7 +17,7 @@ class LoginCubit extends Cubit<LoginState> {
 
   void onTapLoginTap(BuildContext context) async {
     if (validation(context)) {
-      context.navigator.pushNamed(OtpScreen.routeName);
+      context.navigator.pushReplacementNamed(DashboardScreen.routeName);
     }
   }
 
