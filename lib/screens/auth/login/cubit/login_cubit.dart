@@ -34,7 +34,7 @@ class LoginCubit extends Cubit<LoginState> {
         await PrefService.set(PrefKeys.tokenType, model.data?.tokenType);
 
         if (context.mounted) {
-          context.navigator.pushNamed(OtpScreen.routeName);
+          context.navigator.pushReplacementNamed(DashboardScreen.routeName);
           showSuccessToast(model.message ?? "");
         }
       }

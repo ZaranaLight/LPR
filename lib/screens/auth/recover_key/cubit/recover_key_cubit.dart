@@ -25,7 +25,7 @@ class RecoverKeyCubit extends Cubit<RecoverKeyState> {
       );
       if (model != null) {
         if (context.mounted) {
-          context.navigator.pushNamed(NewPasswordScreen.routeName);
+          context.navigator.pushNamed(OtpScreen.routeName);
           showSuccessToast(model.message ?? "");
         }
       }

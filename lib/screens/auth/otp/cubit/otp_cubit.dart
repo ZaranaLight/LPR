@@ -28,6 +28,7 @@ class OtpCubit extends Cubit<OtpState> {
       if (model != null) {
         if (context.mounted) {
           // context.navigator.pushReplacementNamed(DashboardScreen.routeName);
+          context.navigator.pushNamed(NewPasswordScreen.routeName);
           showSuccessToast(model.message ?? "");
         }
       }
