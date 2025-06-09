@@ -36,6 +36,23 @@ class NewPasswordCubit extends Cubit<NewPasswordState> {
     }
   }
 
+  Future<void> changePasswordApi(BuildContext context) async {
+    try {
+      refresh(state.copyWith(loader: true));
+      // final model = await AuthenticationApi.changePasswordAPI(
+      //   email: state.userIdController.text,otp: otp,password: passordController.text,
+      // );
+      // if (model != null) {
+      if (context.mounted) {
+        context.navigator.pushNamed(NewPasswordScreen.routeName);
+      }
+      // }
+    } catch (e, stack) {
+      showCatchToast(e.toString(), e, stack);
+    }
+    refresh(state.copyWith(loader: false));
+  }
+
   bool validation(BuildContext context) {
     String newPwdError = "";
     String confirmPwdError = "";

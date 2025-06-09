@@ -63,7 +63,6 @@ class ApiService {
         return response;
       }
     } catch (e) {
-      print('Logging error in postApi: $e');
       debugPrint(e.toString());
     }
     return null;

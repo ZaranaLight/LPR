@@ -1,6 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
-
 void showCustomToast(String msg, {bool? error}) {
   Widget widget() {
     final topSafeArea = Constants.safeAreaPadding.top;
@@ -16,7 +15,7 @@ void showCustomToast(String msg, {bool? error}) {
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
-            color: ColorRes.greyShade1,
+            color: ColorRes.white,
             boxShadow: [
               BoxShadow(
                 offset: const Offset(0, 16),
@@ -75,14 +74,19 @@ void showCustomToast(String msg, {bool? error}) {
                               Text(
                                 error == true ? "Error" : "Success",
                                 style: styleW700S17.copyWith(
-                                  color: ColorRes.white,
+                                  color: ColorRes.black,
                                 ),
                               ),
 
                               /// Space
                               const SizedBox(height: 2),
 
-                              Text(msg, style: styleW400S13),
+                              Text(
+                                msg,
+                                style: styleW400S13.copyWith(
+                                  color: ColorRes.black2,
+                                ),
+                              ),
                             ],
                           ),
                         ),

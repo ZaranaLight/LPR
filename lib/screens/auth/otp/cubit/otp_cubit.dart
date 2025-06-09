@@ -12,9 +12,6 @@ class OtpCubit extends Cubit<OtpState> {
   }
 
   Future<void> onVerifyTap(BuildContext context) async {
-    var token = PrefService.getString(PrefKeys.tokens);
-
-    print('token--- R${token}');
     if (validation(context)) {
       await verifyLoginOTP(context);
       // context.navigator.pushReplacementNamed(DashboardScreen.routeName);
