@@ -35,7 +35,7 @@ class ScheduleCubit extends Cubit<ScheduleState> {
             onRangeSelected: (start, end) {
               rangeStart = start;
               rangeEnd = end;
-              Navigator.of(context).pop(); // close popup after selection
+              refresh(state.copyWith(rangeStart: start, rangeEnd: end));
             },
           ),
         ),

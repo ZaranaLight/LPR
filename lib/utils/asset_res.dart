@@ -50,6 +50,7 @@ class AssetRes {
   static const rowLineImg = "${_images}row_line.png";
   static const infoImg = "${_images}info_img.png";
   static const phoneImg = "${_images}phone_img.png";
+  static const notificationImg = "${_images}notification_img.png";
 
   ///__________________________________ temp __________________________________///
   // static const productImg1 = "${_temp}product_img_1.png";

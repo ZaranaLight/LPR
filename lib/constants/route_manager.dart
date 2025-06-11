@@ -1,4 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:lpr_driver/screens/dashboard/notification/notification_screen.dart';
 
 class RouteManager {
   static String get initialRoute => SplashScreen.routeName;
@@ -121,6 +122,13 @@ class RouteManager {
       case TripsHistoryDetailScreen.routeName:
         return MaterialPageRoute(
           builder: TripsHistoryDetailScreen.builder,
+          settings: settings,
+        );
+
+       ///Notification Screen
+      case NotificationScreen.routeName:
+        return MaterialPageRoute(
+          builder: NotificationScreen.builder,
           settings: settings,
         );
 

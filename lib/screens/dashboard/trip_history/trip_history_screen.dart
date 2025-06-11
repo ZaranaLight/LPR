@@ -22,43 +22,56 @@ class TripHistoryScreen extends StatelessWidget {
               /// AppBar
               AppBar2(
                 title: context.l10n?.myTrips ?? "",
-                tabBarWidget: Row(
-                  children: [
-                    appBarButton(
-                      title: context.l10n?.mmddyy ?? "",
-                      onTap: () {
-                        context
-                            .read<TripHistoryCubit>()
-                            .showCustomDateRangePicker(context);
-                      },
-                      isIconShow: true,
-                      isSelectedTab: false,
-                    ),
+                tabBarWidget: SizedBox(
+                  width: 100.h,
+                  child: Wrap(
+                    runSpacing: 5.pw,
+                    spacing: 8.pw,
+                    children: [
+                      /// Date Range Button
+                      appBarButton(
+                        title:
+                            state.rangeStart != null && state.rangeEnd != null
+                            ? formatDateRange(
+                                state.rangeStart!,
+                                state.rangeEnd!,
+                              )
+                            : context.l10n?.mmddyy ?? "",
+                        onTap: () {
+                          context
+                              .read<TripHistoryCubit>()
+                              .showCustomDateRangePicker(context);
+                        },
+                        isIconShow: true,
+                        isSelectedTab: false,
+                      ),
 
-                    /// space
-                    12.pw.spaceHorizontal,
+                      /// AM/PM Trip Toggle Buttons
+                      Row(
+                        spacing: 8.pw,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          appBarButton(
+                            title: context.l10n?.amTrips ?? "",
+                            onTap: () {
+                              context.read<TripHistoryCubit>().toggleAmTrip();
+                            },
+                            isIconShow: false,
+                            isSelectedTab: state.isAmSelected,
+                          ),
 
-                    appBarButton(
-                      title: context.l10n?.amTrips ?? "",
-                      onTap: () {
-                        context.read<TripHistoryCubit>().toggleAmTrip();
-                      },
-                      isIconShow: false,
-                      isSelectedTab: state.isAmSelected,
-                    ),
-
-                    /// space
-                    12.pw.spaceHorizontal,
-
-                    appBarButton(
-                      title: context.l10n?.pmTrip ?? "",
-                      onTap: () {
-                        context.read<TripHistoryCubit>().togglePmTrip();
-                      },
-                      isSelectedTab: state.isPmSelected,
-                      isIconShow: false,
-                    ),
-                  ],
+                          appBarButton(
+                            title: context.l10n?.pmTrip ?? "",
+                            onTap: () {
+                              context.read<TripHistoryCubit>().togglePmTrip();
+                            },
+                            isSelectedTab: state.isPmSelected,
+                            isIconShow: false,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
 
@@ -108,11 +121,14 @@ class TripHistoryScreen extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.pw, vertical: 6.ph),
             child: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  title,
-                  style: styleW400S14.copyWith(
-                    color: isSelectedTab ? ColorRes.white : ColorRes.black,
+                Flexible(
+                  child: Text(
+                    title,
+                    style: styleW400S14.copyWith(
+                      color: isSelectedTab ? ColorRes.white : ColorRes.black,
+                    ),
                   ),
                 ),
 

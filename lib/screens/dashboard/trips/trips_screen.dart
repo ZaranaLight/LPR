@@ -1,4 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:lpr_driver/screens/dashboard/notification/notification_screen.dart';
 
 class TripsScreen extends StatelessWidget {
   const TripsScreen({super.key});
@@ -24,7 +25,9 @@ class TripsScreen extends StatelessWidget {
                 /// AppBar
                 AppBar2(
                   title: context.l10n?.myTrips ?? "",
-                  onNotificationTap: () => {},
+                  onNotificationTap: () => {
+                    context.navigator.pushNamed(NotificationScreen.routeName),
+                  },
                   tabBarWidget: _buildTabBarContainer(
                     context,
                     context.read<TripsCubit>(),

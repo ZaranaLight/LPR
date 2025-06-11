@@ -30,6 +30,7 @@
   "passwordISRequired": "password is required",
   "verify": "Verify",
   "newPassword": "New password",
+  "ok": "Ok",
   "enterNewPassword": "Enter a new password",
   "confirmPassword": "Confirm password",
   "enterConfirmPassword": "Enter Confirm password",
@@ -95,6 +96,7 @@
   "am": "AM",
   "estimatedArrivalAtSchool": "Estimated arrival at school",
   "userIdIsInvalid": "User ID is invalid",
+  "notifications": "Notifications",
   "youShouldWaitForMoreMinutesBeforePick": "You should wait for more minutes before Pick Up.",
   "success": "Success"
 }

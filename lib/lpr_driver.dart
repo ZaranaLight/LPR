@@ -97,3 +97,6 @@ export 'package:lpr_driver/utils/end_points.dart';
 export 'package:lpr_driver/apis/app_response.dart';
 export 'package:lpr_driver/common/helpers.dart';
 export 'package:lpr_driver/apis/authentication_api.dart';
+export 'package:lpr_driver/screens/dashboard/notification/cubit/notification_cubit.dart';
+
+export 'package:lpr_driver/screens/dashboard/notification/model/notification_model_class.dart';

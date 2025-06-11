@@ -102,6 +102,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newPassword => 'New password';
 
   @override
+  String get ok => 'Ok';
+
+  @override
   String get enterNewPassword => 'Enter a new password';
 
   @override
@@ -295,6 +298,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get userIdIsInvalid => 'User ID is invalid';
+
+  @override
+  String get notifications => 'Notifications';
 
   @override
   String get youShouldWaitForMoreMinutesBeforePick => 'You should wait for more minutes before Pick Up.';

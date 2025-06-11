@@ -23,6 +23,7 @@ extension ValidationExt on String {
   bool isPhoneValid() {
     return RegExp(r"(^(?:[+0]9)?[0-9]{10,12}$)").hasMatch(this);
   }
+
   bool isValidPassword() {
     final hasMinLength = length >= 8;
     final hasUppercase = contains(RegExp(r'[A-Z]'));
@@ -30,10 +31,13 @@ extension ValidationExt on String {
     final hasNumber = contains(RegExp(r'[0-9]'));
     final hasSymbol = contains(RegExp(r'[!@#\$%^&*(),.?":{}|<>_\[\]\\/~`+=-]'));
 
-    return hasMinLength && hasUppercase && hasLowercase && hasNumber && hasSymbol;
+    return hasMinLength &&
+        hasUppercase &&
+        hasLowercase &&
+        hasNumber &&
+        hasSymbol;
   }
 }
-
 
 Color getTripStatusColor(TripStatus status) {
   switch (status) {
@@ -60,6 +64,7 @@ Color getTripStatusOpacityColor(TripStatus status) {
       return ColorRes.lightRed;
   }
 }
+
 String capitalizeEnum(dynamic enumValue) {
   final name = enumValue.toString().split('.').last;
   return name[0].toUpperCase() + name.substring(1);
@@ -151,6 +156,10 @@ extension DateFormatingExt on DateTime {
     } catch (e) {
       return null;
     }
+  }
+
+  String? get formatTime {
+    return DateFormat('hh:mm a').format(this); // Example: 10:00 AM
   }
 }
 

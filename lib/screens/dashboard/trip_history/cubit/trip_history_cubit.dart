@@ -33,12 +33,14 @@ class TripHistoryCubit extends Cubit<TripHistoryState> {
             onRangeSelected: (start, end) {
               rangeStart = start;
               rangeEnd = end;
-              Navigator.of(context).pop(); // close popup after selection
+              refresh(state.copyWith(rangeStart: start, rangeEnd: end));
             },
           ),
         ),
       ),
     );
+    
+
 
     // Optional: Use the selected dates
     if (rangeStart != null && rangeEnd != null) {

@@ -279,6 +279,12 @@ abstract class AppLocalizations {
   /// **'New password'**
   String get newPassword;
 
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'Ok'**
+  String get ok;
+
   /// No description provided for @enterNewPassword.
   ///
   /// In en, this message translates to:
@@ -668,6 +674,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'User ID is invalid'**
   String get userIdIsInvalid;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
 
   /// No description provided for @youShouldWaitForMoreMinutesBeforePick.
   ///

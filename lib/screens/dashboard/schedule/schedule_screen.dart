@@ -22,43 +22,54 @@ class ScheduleScreen extends StatelessWidget {
               /// AppBar
               AppBar2(
                 title: context.l10n?.scheduledTrips ?? "",
-                tabBarWidget: Row(
-                  children: [
-                    appBarButton(
-                      title: context.l10n?.mmddyy ?? "",
-                      onTap: () {
-                        context.read<ScheduleCubit>().showCustomDateRangePicker(
-                          context,
-                        );
-                      },
-                      isIconShow: true,
-                      isSelectedTab: false,
-                    ),
+                tabBarWidget: SizedBox(
+                  width: 100.w,
+                  child: Wrap(
+                    spacing: 8.pw,
+                    runSpacing: 5.pw,
+                    children: [
+                      appBarButton(
+                        title:
+                            state.rangeStart != null && state.rangeEnd != null
+                            ? formatDateRange(
+                                state.rangeStart!,
+                                state.rangeEnd!,
+                              )
+                            : context.l10n?.mmddyy ?? "",
+                        onTap: () {
+                          context
+                              .read<ScheduleCubit>()
+                              .showCustomDateRangePicker(context);
+                        },
+                        isIconShow: true,
+                        isSelectedTab: false,
+                      ),
 
-                    /// space
-                    12.pw.spaceHorizontal,
+                      Row(
+                        spacing: 8.pw,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          appBarButton(
+                            title: context.l10n?.amTrips ?? "",
+                            onTap: () {
+                              context.read<ScheduleCubit>().toggleAmTrip();
+                            },
+                            isIconShow: false,
+                            isSelectedTab: state.isAmSelected,
+                          ),
 
-                    appBarButton(
-                      title: context.l10n?.amTrips ?? "",
-                      onTap: () {
-                        context.read<ScheduleCubit>().toggleAmTrip();
-                      },
-                      isIconShow: false,
-                      isSelectedTab: state.isAmSelected,
-                    ),
-
-                    /// space
-                    12.pw.spaceHorizontal,
-
-                    appBarButton(
-                      title: context.l10n?.pmTrip ?? "",
-                      onTap: () {
-                        context.read<ScheduleCubit>().togglePmTrip();
-                      },
-                      isIconShow: false,
-                      isSelectedTab: state.isPmSelected,
-                    ),
-                  ],
+                          appBarButton(
+                            title: context.l10n?.pmTrip ?? "",
+                            onTap: () {
+                              context.read<ScheduleCubit>().togglePmTrip();
+                            },
+                            isIconShow: false,
+                            isSelectedTab: state.isPmSelected,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
 
@@ -114,11 +125,14 @@ class ScheduleScreen extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.pw, vertical: 6.ph),
             child: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  title,
-                  style: styleW400S14.copyWith(
-                    color: isSelectedTab ? ColorRes.white : ColorRes.black,
+                Flexible(
+                  child: Text(
+                    title,
+                    style: styleW400S14.copyWith(
+                      color: isSelectedTab ? ColorRes.white : ColorRes.black,
+                    ),
                   ),
                 ),
 
