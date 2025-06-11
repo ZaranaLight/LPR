@@ -24,6 +24,7 @@ class TripDetailScreen extends StatelessWidget {
           backgroundColor: ColorRes.white,
           body: StackedLoader(
             loading: state.loader,
+
             child: Stack(
               children: [
                 // AssetsImg(imagePath: AssetRes.mapImg),
@@ -49,45 +50,50 @@ class TripDetailScreen extends StatelessWidget {
                     60.ph.spaceVertical,
 
                     /// App Bar
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 25.pw),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          /// Back Button
-                          Material(
-                            color: Colors.transparent,
-                            child: InkWell(
-                              onTap: context.navigator.pop,
-                              borderRadius: BorderRadius.circular(5),
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Center(
-                                  child: SvgAsset(
-                                    imagePath: AssetRes.arrowLeftIcon,
-                                    width: 20.pw,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        /// Back Button
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: Constants.horizontalPadding,
+                          ),
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Material(
+                              color: Colors.transparent,
+                              child: InkWell(
+                                onTap: context.navigator.pop,
+                                borderRadius: BorderRadius.circular(5),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Center(
+                                    child: SvgAsset(
+                                      imagePath: AssetRes.arrowLeftIcon,
+                                      width: Constants.isTablet ? 15.pw : 20.pw,
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                           ),
+                        ),
 
-                          ///Space
-                          85.pw.spaceHorizontal,
-
-                          /// Title
-                          Expanded(
+                        /// Title
+                        SizedBox(
+                          width: Constants.isTablet ? 60.h : 30.h,
+                          child: Center(
                             child: Text(
                               context.l10n?.tripDetails ?? "",
                               style: styleW600S20,
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
 
                     /// Space
-                    24.ph.spaceVertical,
+                    Constants.horizontalPadding.spaceVertical,
 
                     /// Trip Detail Card
                     Expanded(
@@ -125,8 +131,12 @@ class TripDetailScreen extends StatelessWidget {
                                     ),
                                   ],
                                   borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(24.pw),
-                                    topRight: Radius.circular(24.pw),
+                                    topLeft: Radius.circular(
+                                      Constants.horizontalPadding,
+                                    ),
+                                    topRight: Radius.circular(
+                                      Constants.horizontalPadding,
+                                    ),
                                   ),
                                 ),
                                 child: Column(
@@ -147,15 +157,19 @@ class TripDetailScreen extends StatelessWidget {
                                     ),
 
                                     /// Space
-                                    22.pw.spaceVertical,
+                                    Constants.isTablet
+                                        ? 5.pw.spaceVertical
+                                        : 22.pw.spaceVertical,
 
                                     ///Spa
                                     Expanded(
                                       child: RawScrollbar(
-                                        controller: context
-                                            .read<TripDetailCubit>()
-                                            .scrollController,
-                                        thickness: 8.pw,
+                                        controller: scrollController,
+                                        thickness: Constants.isTablet?4.pw:8.pw,
+                                        interactive: true,
+                                        thumbVisibility: true,
+
+                                        // Optional: makes scrollbar always visible
                                         trackColor: ColorRes.greyShade9,
                                         radius: Radius.circular(20.pw),
                                         child: CustomListView(

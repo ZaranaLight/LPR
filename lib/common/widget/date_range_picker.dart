@@ -39,13 +39,8 @@ class CustomDateRangeCalendarState extends State<CustomDateRangeCalendar> {
               setState(() {
                 _rangeStart = start;
                 _rangeEnd = end;
-                // _focusedDay = focusedDay;
+                _focusedDay = focusedDay;
               });
-              // if (start != null && end != null) {
-              //   Future.delayed(Duration(milliseconds: 300), () {
-              //     widget.onRangeSelected(start, end);
-              //   });
-              // }
             },
             onPageChanged: (focusedDay) => _focusedDay = focusedDay,
             calendarStyle: CalendarStyle(

@@ -17,8 +17,8 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
       children: [
         ///Dashed Line
         Positioned(
-          left: 37.pw,
-          top: index == 0 ? 5 : 0,
+          left: Constants.isTablet ? 21.pw : 37.pw,
+          top: index == 0 ? 6.pw : 0,
           child: VerticalDashedLine(
             height: index + 1 == 10 ? 10 : (20 * contentCellHeight) - 10,
             color: ColorRes.greyShade8,
@@ -33,16 +33,16 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
               InkWell(
                 onTap: onTapPickUp,
                 child: Container(
-                  padding: EdgeInsets.only(left: 25.pw),
+                  padding: EdgeInsets.only(left: Constants.horizontalPadding),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       ///Circle Number
                       Container(
-                        margin: const EdgeInsets.symmetric(vertical: 1.0),
+                        margin: EdgeInsets.symmetric(vertical: 6.pw),
                         child: Container(
-                          width: 28.pw,
-                          height: 28.pw,
+                          width: Constants.isTablet ? 14.pw : 28.pw,
+                          height: Constants.isTablet ? 14.pw : 28.pw,
                           decoration: BoxDecoration(
                             color: index + 1 == 10
                                 ? ColorRes.black2
@@ -65,7 +65,9 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
                       ),
 
                       /// Space
-                      16.pw.spaceHorizontal,
+                      Constants.isTablet
+                          ? 11.pw.spaceHorizontal
+                          : 16.pw.spaceHorizontal,
 
                       /// Trip Details
                       StudentTripDetailCell(),
@@ -81,7 +83,10 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
               Container(
                 color: ColorRes.primary2,
 
-                margin: EdgeInsets.only(left: 80, right: 24.pw),
+                margin: EdgeInsets.only(
+                  left: 80,
+                  right: Constants.horizontalPadding,
+                ),
 
                 child: Divider(color: ColorRes.borderColor, height: 0),
               ),
@@ -103,7 +108,7 @@ class StudentTripDetailCell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: Padding(
-        padding: EdgeInsets.only(left: 8.0, top: 5.pw, right: 8.pw),
+        padding: EdgeInsets.only(top: 5.pw),
         child: Column(
           children: [
             Row(
@@ -121,12 +126,12 @@ class StudentTripDetailCell extends StatelessWidget {
                 8.pw.spaceHorizontal,
 
                 Container(
-                  height: 28.pw,
-
+                  height: Constants.horizontalPadding,
                   padding: EdgeInsets.symmetric(
-                    horizontal: 12.pw,
-                    vertical: 5.pw,
+                    horizontal: 8.pw,
+                    vertical: 3.pw,
                   ),
+
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(9999.pw),
                     color: ColorRes.lightPrimaryColor,
@@ -142,7 +147,7 @@ class StudentTripDetailCell extends StatelessWidget {
             ),
 
             ///Space
-            18.pw.spaceVertical,
+            Constants.isTablet ? 7.pw.spaceVertical : 18.pw.spaceVertical,
 
             /// Address
             Row(
@@ -152,7 +157,7 @@ class StudentTripDetailCell extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 2.0),
                   child: SvgAsset(
                     imagePath: AssetRes.tripActiveIcon,
-                    width: 16.pw,
+                    width: Constants.isTablet ? 10.pw : 16.pw,
                   ),
                 ),
 
@@ -180,7 +185,7 @@ class StudentTripDetailCell extends StatelessWidget {
             ),
 
             ///Space
-            16.pw.spaceVertical,
+            Constants.isTablet ? 7.pw.spaceVertical : 16.pw.spaceVertical,
           ],
         ),
       ),

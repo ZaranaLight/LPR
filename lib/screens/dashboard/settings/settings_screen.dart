@@ -24,7 +24,7 @@ class SettingsScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// Vertical space
-            3.pw.spaceVertical,
+            9.pw.spaceVertical,
 
             /// Custom AppBar
             Padding(
@@ -38,7 +38,7 @@ class SettingsScreen extends StatelessWidget {
             ),
 
             /// Vertical space
-            20.pw.spaceVertical,
+            Constants.isTablet ? 12.pw.spaceVertical : 20.pw.spaceVertical,
 
             /// Settings List
             Container(
@@ -52,7 +52,7 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              padding: EdgeInsets.all(24.pw),
+              padding: EdgeInsets.all(Constants.isTablet ? 12.pw : 24.pw),
               child: Row(
                 children: [
                   Container(
@@ -63,12 +63,14 @@ class SettingsScreen extends StatelessWidget {
                     padding: EdgeInsets.all(12.pw),
                     child: AssetsImg(
                       imagePath: AssetRes.maskUserImg,
-                      width: 32.pw,
+                      width: Constants.isTablet ? 16.pw : 32.pw,
                     ),
                   ),
 
                   ///Space between icon and text
-                  16.pw.spaceHorizontal,
+                  Constants.isTablet
+                      ? 10.pw.spaceHorizontal
+                      : 16.pw.spaceHorizontal,
 
                   /// User Name and Role
                   Expanded(
@@ -103,7 +105,7 @@ class SettingsScreen extends StatelessWidget {
             ),
 
             /// Vertical space
-            16.pw.spaceVertical,
+            Constants.isTablet ? 6.pw.spaceVertical : 16.pw.spaceVertical,
 
             Padding(
               padding: EdgeInsets.symmetric(
@@ -124,7 +126,7 @@ class SettingsScreen extends StatelessWidget {
             ),
 
             /// Vertical space
-            16.pw.spaceVertical,
+            Constants.isTablet ? 8.pw.spaceVertical : 16.pw.spaceVertical,
 
             Padding(
               padding: EdgeInsets.symmetric(
@@ -164,7 +166,6 @@ class SettingsScreen extends StatelessWidget {
                 bgColor: ColorRes.lightRed2,
                 textColor: ColorRes.red3,
                 prefixImg: AssetRes.logoutImg,
-
                 onTap: () {
                   context.read<SettingsCubit>().onLogoutTap(context);
                 },
@@ -202,14 +203,20 @@ class _TabWidget extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24.pw, vertical: 12.pw),
+            padding: EdgeInsets.symmetric(
+              horizontal: Constants.horizontalPadding,
+              vertical: Constants.isTablet ? 8.pw : 12.pw,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  padding: EdgeInsets.symmetric(vertical: 4.pw),
 
-                  child: AssetsImg(imagePath: leadImg ?? "", width: 16.pw),
+                  child: AssetsImg(
+                    imagePath: leadImg ?? "",
+                    width: Constants.isTablet ? 10.pw : 16.pw,
+                  ),
                 ),
 
                 /// Space between icon and text
@@ -227,7 +234,7 @@ class _TabWidget extends StatelessWidget {
                   child: SvgAsset(
                     imagePath: AssetRes.backIcon,
                     color: ColorRes.gray,
-                    width: 8.pw,
+                    width: Constants.isTablet ? 4.pw : 8.pw,
                   ),
                 ),
               ],

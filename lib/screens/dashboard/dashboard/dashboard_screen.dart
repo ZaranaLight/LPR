@@ -144,7 +144,8 @@ class _SingleItem extends StatelessWidget {
                     /// Icon
                     SvgAsset(
                       imagePath: isSelected ? activeIcon : inactiveIcon,
-                      height: 24.pw,
+                      width: Constants.isTablet?11.pw:Constants.horizontalPadding,
+
                     ),
 
                     /// Space

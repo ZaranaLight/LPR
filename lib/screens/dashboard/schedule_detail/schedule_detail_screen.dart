@@ -128,8 +128,8 @@
 //                                     ),
 //                                   ],
 //                                   borderRadius: BorderRadius.only(
-//                                     topLeft: Radius.circular(24.pw),
-//                                     topRight: Radius.circular(24.pw),
+//                                     topLeft: Radius.circular(Constants.horizontalPadding),
+//                                     topRight: Radius.circular(Constants.horizontalPadding),
 //                                   ),
 //                                 ),
 //                                 child: Column(

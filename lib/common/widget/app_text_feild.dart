@@ -109,7 +109,12 @@ class AppTextField extends StatelessWidget {
             ),
             contentPadding:
                 customPadding ??
-                EdgeInsets.only(left: 12.pw, right: 12.pw, top: 10, bottom: 8),
+                EdgeInsets.only(
+                  left: 12.pw,
+                  right: 12.pw,
+                  top: 10.pw,
+                  bottom: 8.pw,
+                ),
             border: customBorder ?? inputBorder(),
             focusedBorder: (customBorder ?? inputBorder()).copyWith(
               borderSide: BorderSide(color: ColorRes.primary2),

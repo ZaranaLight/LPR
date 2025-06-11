@@ -59,7 +59,7 @@ void showCustomToast(String msg, {bool? error}) {
                             imagePath: error == true
                                 ? AssetRes.closeIcon
                                 : AssetRes.checkIcon,
-                            height: 24.pw,
+                            height: Constants.horizontalPadding,
                           ),
                         ),
 

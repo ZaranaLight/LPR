@@ -19,6 +19,9 @@ class ChangePasswordScreen extends StatelessWidget {
         return Scaffold(
           body: Column(
             children: [
+              /// Space
+              10.pw.spaceVertical,
+
               /// Appbar
               CommonAppbar(title: context.l10n?.changePassword ?? ""),
 

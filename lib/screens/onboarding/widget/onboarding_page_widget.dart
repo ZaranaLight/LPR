@@ -14,10 +14,13 @@ class OnboardingPageWidget extends StatelessWidget {
         100.pw.spaceVertical,
 
         ///Space
-        AssetsImg(imagePath: model.image, width: 220.pw),
+        AssetsImg(
+          imagePath: model.image,
+          width: Constants.isTablet ? 150.pw : 220.pw,
+        ),
 
         ///Space
-        80.pw.spaceVertical,
+        Constants.isTablet ? 30.pw.spaceVertical : 80.pw.spaceVertical,
 
         ///Title
         Text(model.title, style: styleW600S32.copyWith(color: ColorRes.black2)),

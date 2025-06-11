@@ -81,8 +81,8 @@ class ScheduleScreen extends StatelessWidget {
                 child: CustomListView(
                   itemCount: 20,
                   padding: EdgeInsets.only(
-                    left: 24.pw,
-                    right: 24.pw,
+                    left: Constants.horizontalPadding,
+                    right: Constants.horizontalPadding,
                     bottom: Constants.safeAreaPadding.bottom,
                   ),
                   itemBuilder: (ctx, ind) {

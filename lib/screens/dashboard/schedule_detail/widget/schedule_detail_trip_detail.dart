@@ -55,7 +55,7 @@ class ScheduleDetailTripDetail extends StatelessWidget {
               ),
 
               /// Space
-              24.pw.spaceHorizontal,
+              Constants.horizontalPadding.spaceHorizontal,
 
               /// Trip Details
               Expanded(

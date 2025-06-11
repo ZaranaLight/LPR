@@ -7,7 +7,7 @@ class TripHistoryDetailSummaryListWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      margin: EdgeInsets.symmetric(horizontal: 24.pw),
+      margin: EdgeInsets.symmetric(horizontal: Constants.horizontalPadding),
       decoration: BoxDecoration(
         border: Border.all(width: 0.5, color: ColorRes.borderColor),
         color: ColorRes.white,
@@ -27,9 +27,9 @@ class TripHistoryDetailSummaryListWidget extends StatelessWidget {
           onTap: () {},
           borderRadius: BorderRadius.circular(12.pw),
           child: Padding(
-            padding: EdgeInsets.all(16.pw),
+            padding: EdgeInsets.all( Constants.isTablet?10.pw:16.pw),
             child: Column(
-              spacing: 12.pw,
+              spacing: Constants.isTablet?8.pw: 12.pw,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
@@ -62,9 +62,9 @@ class TripHistoryDetailSummaryListWidget extends StatelessWidget {
 
                 /// People Icon and Students Count
                 Row(
-                  spacing: 12.pw,
+                  spacing:Constants.isTablet?8.pw: 12.pw,
                   children: [
-                    SvgAsset(imagePath: AssetRes.clockIcon, width: 14.pw),
+                    SvgAsset(imagePath: AssetRes.clockIcon, width: Constants.isTablet?8.pw:14.pw),
                     Text(
                       '7:35 AM',
                       style: styleW400S14.copyWith(color: ColorRes.gray),
@@ -74,11 +74,11 @@ class TripHistoryDetailSummaryListWidget extends StatelessWidget {
 
                 /// People Icon and Students Count
                 Row(
-                  spacing: 12.pw,
+                  spacing: Constants.isTablet?8.pw:12.pw,
                   children: [
                     SvgAsset(
                       imagePath: AssetRes.locationIcon,
-                      width: 14.pw,
+                      width: Constants.isTablet?8.pw:14.pw,
                       color: ColorRes.greyShade6,
                     ),
                     Expanded(

@@ -48,7 +48,7 @@ class NewPasswordScreen extends StatelessWidget {
                         ),
 
                         /// Space
-                        24.ph.spaceVertical,
+                        Constants.horizontalPadding.ph.spaceVertical,
 
                         AppTextField(
                           controller: state.newPasswordController,

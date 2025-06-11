@@ -58,7 +58,7 @@ class LoginScreen extends StatelessWidget {
                   ),
 
                   /// Space
-                  24.ph.spaceVertical,
+                  Constants.horizontalPadding.ph.spaceVertical,
 
                   /// Email
                   AppTextField(
@@ -70,7 +70,7 @@ class LoginScreen extends StatelessWidget {
                   ),
 
                   /// Space
-                  24.ph.spaceVertical,
+                  Constants.horizontalPadding.ph.spaceVertical,
 
                   /// Password
                   AppTextField(

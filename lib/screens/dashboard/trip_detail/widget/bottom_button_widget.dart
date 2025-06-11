@@ -15,28 +15,29 @@ class BottomButtonWidget extends StatelessWidget {
         top: 10.pw,
       ),
       child: isScheduleScreen
-          ? SizedBox(
-              height: 48.pw,
+          ? Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: Constants.isTablet ? 30.pw : 0,
+              ),
               child: EmptyButton(
                 onTap: () {
                   context.navigator.pop();
                 },
                 isShowBorder: true,
+                height: 48.pw,
                 title: context.l10n?.back ?? "",
               ),
             )
           : Row(
               children: [
                 Expanded(
-                  child: SizedBox(
+                  child: EmptyButton(
+                    onTap: () {
+                      context.navigator.pop();
+                    },
+                    isShowBorder: true,
                     height: 48.pw,
-                    child: EmptyButton(
-                      onTap: () {
-                        context.navigator.pop();
-                      },
-                      isShowBorder: true,
-                      title: context.l10n?.back ?? "",
-                    ),
+                    title: context.l10n?.back ?? "",
                   ),
                 ),
 
@@ -46,6 +47,7 @@ class BottomButtonWidget extends StatelessWidget {
                 /// Submit Button
                 Expanded(
                   child: SubmitButton(
+                    height: 48.pw,
                     onTap: () {
                       context.navigator.pushNamed(TripTrackingScreen.routeName);
                     },

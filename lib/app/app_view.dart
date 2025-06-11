@@ -7,6 +7,7 @@ class AppView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Constants.isTablet = MediaQuery.of(context).size.width > 600;
     Constants.deviceHeight = MediaQuery.of(context).size.height;
     Constants.deviceWidth = MediaQuery.of(context).size.width;
     Constants.safeAreaPadding = MediaQuery.of(context).padding;

@@ -23,7 +23,8 @@ class SubmitButton extends StatelessWidget {
     return AnimatedContainer(
       duration: 200.milliseconds,
       width: 100.w,
-      height: height ?? 48,
+      alignment: Alignment.center,
+      height: Constants.isTablet ? 28.pw : height ?? 48.pw,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.pw),
         color: enable
@@ -78,12 +79,16 @@ class EmptyButton extends StatelessWidget {
     super.key,
     this.title,
     this.onTap,
+    this.height,
+    this.width,
     this.enable = true,
     this.loading = false,
     this.isShowBorder = false,
   });
 
   final String? title;
+  final double? height;
+  final double? width;
   final VoidCallback? onTap;
   final bool enable;
   final bool loading;
@@ -92,8 +97,9 @@ class EmptyButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 100.w,
-      height: 55,
+
+      height:Constants.isTablet ? 28.pw : height ?? 55.pw,
+
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.pw),
         border: Border.all(
@@ -166,8 +172,8 @@ class ColorButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 100.w,
-      height: height ?? 56.pw,
+
+      height: Constants.isTablet ? 28.pw :height ?? 55.pw,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.pw),
         color: bgColor,

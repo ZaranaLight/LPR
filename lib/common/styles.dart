@@ -2,293 +2,293 @@ import 'package:lpr_driver/lpr_driver.dart';
 
 /// ------------------------ Familjen Grotesk ------------------------
 
-TextStyle styleW300S12 = const TextStyle(
+TextStyle styleW300S12 = TextStyle(
   color: ColorRes.black,
-  fontSize: 12,
+  fontSize: Constants.isTablet ? 14 : 12,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w300,
 );
 
-TextStyle styleW300S14 = const TextStyle(
+TextStyle styleW300S14 = TextStyle(
   color: ColorRes.black,
-  fontSize: 14,
+  fontSize: Constants.isTablet ? 16 : 14,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w300,
 );
 
-TextStyle styleW400S9 = const TextStyle(
+TextStyle styleW400S9 = TextStyle(
   color: ColorRes.black,
-  fontSize: 9,
+  fontSize: Constants.isTablet ? 11 : 9,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w400,
 );
 
-TextStyle styleW400S10 = const TextStyle(
+TextStyle styleW400S10 = TextStyle(
   color: ColorRes.black,
-  fontSize: 10,
+  fontSize: Constants.isTablet ? 12 : 10,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w400,
 );
 
-TextStyle styleW400S12 = const TextStyle(
+TextStyle styleW400S12 = TextStyle(
   color: ColorRes.black,
-  fontSize: 12,
+  fontSize: Constants.isTablet ? 14 : 12,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w400,
 );
 
-TextStyle styleW400S13 = const TextStyle(
+TextStyle styleW400S13 = TextStyle(
   color: ColorRes.black,
-  fontSize: 13,
+  fontSize: Constants.isTablet ? 15 : 13,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w400,
 );
 
-TextStyle styleW400S14 = const TextStyle(
+TextStyle styleW400S14 = TextStyle(
   color: ColorRes.black,
-  fontSize: 14,
+  fontSize: Constants.isTablet ? 16 : 14,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w400,
 );
 
-TextStyle styleW400S15 = const TextStyle(
+TextStyle styleW400S15 = TextStyle(
   color: ColorRes.black,
-  fontSize: 15,
+  fontSize: Constants.isTablet ? 17 : 15,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w400,
 );
 
-TextStyle styleW400S16 = const TextStyle(
+TextStyle styleW400S16 = TextStyle(
   color: ColorRes.black,
-  fontSize: 16,
+  fontSize: Constants.isTablet ? 18 : 16,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w400,
 );
-TextStyle styleW400S18 = const TextStyle(
+TextStyle styleW400S18 = TextStyle(
   color: ColorRes.black,
-  fontSize: 18,
-  fontFamily: AssetRes.plusJakartaSans,
-  fontWeight: FontWeight.w400,
-);
-
-TextStyle styleW400S20 = const TextStyle(
-  color: ColorRes.black,
-  fontSize: 20,
+  fontSize: Constants.isTablet ? 20 : 18,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w400,
 );
 
-TextStyle styleW400S24 = const TextStyle(
+TextStyle styleW400S20 = TextStyle(
   color: ColorRes.black,
-  fontSize: 24,
+  fontSize: Constants.isTablet ? 22 : 20,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w400,
 );
 
-TextStyle styleW400S30 = const TextStyle(
+TextStyle styleW400S24 = TextStyle(
   color: ColorRes.black,
-  fontSize: 30,
+  fontSize: Constants.isTablet ? 26 : 24,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w400,
 );
 
-TextStyle styleW500S10 = const TextStyle(
+TextStyle styleW400S30 = TextStyle(
   color: ColorRes.black,
-  fontSize: 10,
+  fontSize: Constants.isTablet ? 32 : 30,
+  fontFamily: AssetRes.plusJakartaSans,
+  fontWeight: FontWeight.w400,
+);
+
+TextStyle styleW500S10 = TextStyle(
+  color: ColorRes.black,
+  fontSize: Constants.isTablet ? 12 : 10,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w500,
 );
-TextStyle styleW500S12 = const TextStyle(
+TextStyle styleW500S12 = TextStyle(
   color: ColorRes.black,
-  fontSize: 12,
-  fontFamily: AssetRes.plusJakartaSans,
-  fontWeight: FontWeight.w500,
-);
-
-TextStyle styleW500S14 = const TextStyle(
-  color: ColorRes.black,
-  fontSize: 14,
+  fontSize: Constants.isTablet ? 14 : 12,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w500,
 );
 
-TextStyle styleW500S16 = const TextStyle(
+TextStyle styleW500S14 = TextStyle(
   color: ColorRes.black,
-  fontSize: 16,
+  fontSize: Constants.isTablet ? 16 : 14,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w500,
 );
 
-TextStyle styleW500S18 = const TextStyle(
+TextStyle styleW500S16 = TextStyle(
   color: ColorRes.black,
-  fontSize: 18,
+  fontSize: Constants.isTablet ? 18 : 16,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w500,
 );
 
-TextStyle styleW500S20 = const TextStyle(
+TextStyle styleW500S18 = TextStyle(
   color: ColorRes.black,
-  fontSize: 20,
+  fontSize: Constants.isTablet ? 20 : 18,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w500,
 );
 
-TextStyle styleW500S24 = const TextStyle(
+TextStyle styleW500S20 = TextStyle(
   color: ColorRes.black,
-  fontSize: 24,
+  fontSize: Constants.isTablet ? 22 : 20,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w500,
 );
 
-TextStyle styleW500S26 = const TextStyle(
+TextStyle styleW500S24 = TextStyle(
   color: ColorRes.black,
-  fontSize: 26,
+  fontSize: Constants.isTablet ? 26 : 24,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w500,
 );
 
-TextStyle styleW600S12 = const TextStyle(
+TextStyle styleW500S26 = TextStyle(
   color: ColorRes.black,
-  fontSize: 12,
+  fontSize: Constants.isTablet ? 28 : 26,
+  fontFamily: AssetRes.plusJakartaSans,
+  fontWeight: FontWeight.w500,
+);
+
+TextStyle styleW600S12 = TextStyle(
+  color: ColorRes.black,
+  fontSize: Constants.isTablet ? 14 : 12,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w600,
 );
 
-TextStyle styleW600S14 = const TextStyle(
+TextStyle styleW600S14 = TextStyle(
   color: ColorRes.black,
-  fontSize: 14,
+  fontSize: Constants.isTablet ? 16 : 14,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w600,
 );
 
-TextStyle styleW600S15 = const TextStyle(
+TextStyle styleW600S15 = TextStyle(
   color: ColorRes.black,
-  fontSize: 15,
+  fontSize: Constants.isTablet ? 17 : 15,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w600,
 );
 
-TextStyle styleW600S16 = const TextStyle(
+TextStyle styleW600S16 = TextStyle(
   color: ColorRes.black,
-  fontSize: 16,
+  fontSize: Constants.isTablet ? 18 : 16,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w600,
 );
 
-TextStyle styleW600S18 = const TextStyle(
+TextStyle styleW600S18 = TextStyle(
   color: ColorRes.black,
-  fontSize: 18,
+  fontSize: Constants.isTablet ? 20 : 18,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w600,
 );
 
-TextStyle styleW600S20 = const TextStyle(
+TextStyle styleW600S20 = TextStyle(
   color: ColorRes.black,
-  fontSize: 20,
+  fontSize: Constants.isTablet ? 22 : 20,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w600,
 );
 
-TextStyle styleW600S24 = const TextStyle(
+TextStyle styleW600S24 = TextStyle(
   color: ColorRes.black,
-  fontSize: 24,
+  fontSize: Constants.isTablet ? 26 : 24,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w600,
 );
-TextStyle styleW600S32 = const TextStyle(
+TextStyle styleW600S32 = TextStyle(
   color: ColorRes.black,
-  fontSize: 32,
+  fontSize: Constants.isTablet ? 34 : 32,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w600,
 );
 
-TextStyle styleW700S11 = const TextStyle(
+TextStyle styleW700S11 = TextStyle(
   color: ColorRes.black,
-  fontSize: 11,
+  fontSize: Constants.isTablet ? 13 : 11,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w700,
 );
 
-TextStyle styleW700S12 = const TextStyle(
+TextStyle styleW700S12 = TextStyle(
   color: ColorRes.black,
-  fontSize: 12,
+  fontSize: Constants.isTablet ? 14 : 12,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w700,
 );
 
-TextStyle styleW700S14 = const TextStyle(
+TextStyle styleW700S14 = TextStyle(
   color: ColorRes.black,
-  fontSize: 14,
+  fontSize: Constants.isTablet ? 16 : 14,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w700,
 );
 
-TextStyle styleW700S16 = const TextStyle(
+TextStyle styleW700S16 = TextStyle(
   color: ColorRes.black,
-  fontSize: 16,
+  fontSize: Constants.isTablet ? 18 : 16,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w700,
 );
 
-TextStyle styleW700S17 = const TextStyle(
+TextStyle styleW700S17 = TextStyle(
   color: ColorRes.black,
-  fontSize: 17,
+  fontSize: Constants.isTablet ? 19 : 17,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w700,
 );
 
-TextStyle styleW700S18 = const TextStyle(
+TextStyle styleW700S18 = TextStyle(
   color: ColorRes.black,
-  fontSize: 18,
+  fontSize: Constants.isTablet ? 20 : 18,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w700,
 );
 
-TextStyle styleW700S19 = const TextStyle(
+TextStyle styleW700S19 = TextStyle(
   color: ColorRes.black,
-  fontSize: 19,
+  fontSize: Constants.isTablet ? 21 : 19,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w700,
 );
 
-TextStyle styleW700S20 = const TextStyle(
+TextStyle styleW700S20 = TextStyle(
   color: ColorRes.black,
-  fontSize: 20,
+  fontSize: Constants.isTablet ? 22 : 20,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w700,
 );
 
-TextStyle styleW700S22 = const TextStyle(
+TextStyle styleW700S22 = TextStyle(
   color: ColorRes.black,
-  fontSize: 22,
+  fontSize: Constants.isTablet ? 24 : 22,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w700,
 );
 
-TextStyle styleW700S24 = const TextStyle(
+TextStyle styleW700S24 = TextStyle(
   color: ColorRes.black,
-  fontSize: 24,
+  fontSize: Constants.isTablet ? 26 : 24,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w700,
 );
 
-TextStyle styleW700S30 = const TextStyle(
+TextStyle styleW700S30 = TextStyle(
   color: ColorRes.black,
-  fontSize: 30,
+  fontSize: Constants.isTablet ? 32 : 30,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w700,
 );
 
-TextStyle styleW900S14 = const TextStyle(
+TextStyle styleW900S14 = TextStyle(
   color: ColorRes.black,
-  fontSize: 14,
+  fontSize: Constants.isTablet ? 16 : 14,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w900,
 );
 
-TextStyle styleCustom = const TextStyle(
+TextStyle styleCustom = TextStyle(
   color: ColorRes.black,
-  fontSize: 14,
+  fontSize: Constants.isTablet ? 16 : 14,
   fontFamily: AssetRes.plusJakartaSans,
   fontWeight: FontWeight.w400,
 );

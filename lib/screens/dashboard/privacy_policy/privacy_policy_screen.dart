@@ -20,6 +20,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              /// Space
+              10.pw.spaceVertical,
               /// Appbar
               Container(
                 decoration: BoxDecoration(
@@ -64,8 +66,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 padding: EdgeInsets.only(
                   left: Constants.horizontalPadding + 5.pw,
                   right: Constants.horizontalPadding + 5.pw,
-                  bottom: Constants.safeAreaPadding.bottom + 24.pw,
-                  top: 24.ph,
+                  bottom: Constants.safeAreaPadding.bottom + Constants.horizontalPadding,
+                  top: Constants.horizontalPadding,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -86,7 +88,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                     ),
 
                     /// Space
-                    24.pw.spaceVertical,
+                    Constants.horizontalPadding.spaceVertical,
 
                     /// Title
                     Text(

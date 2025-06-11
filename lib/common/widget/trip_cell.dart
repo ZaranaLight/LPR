@@ -9,7 +9,7 @@ class TripCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 8.pw),
+      margin: EdgeInsets.symmetric(vertical: Constants.isTablet ? 5.pw : 8.pw),
       decoration: BoxDecoration(
         color: ColorRes.white,
         borderRadius: BorderRadius.circular(12.pw),
@@ -29,7 +29,7 @@ class TripCell extends StatelessWidget {
           borderRadius: BorderRadius.circular(12.pw),
           onTap: onTap,
           child: Padding(
-            padding: EdgeInsets.all(16.pw),
+            padding: EdgeInsets.all(  Constants.isTablet ? 10.pw:16.pw),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -72,16 +72,21 @@ class TripCell extends StatelessWidget {
                 ),
 
                 /// space
-                16.ph.spaceVertical,
+                Constants.isTablet ? 8.pw.spaceVertical : 16.ph.spaceVertical,
 
                 /// Clock Icon & Time Text
                 Row(
                   children: [
                     /// Clock Icon
-                    SvgAsset(imagePath: AssetRes.clockIcon, width: 14.pw),
+                    SvgAsset(
+                      imagePath: AssetRes.clockIcon,
+                      width: Constants.isTablet ? 10.pw : 14.pw,
+                    ),
 
                     /// space
-                    12.pw.spaceHorizontal,
+                    Constants.isTablet
+                        ? 8.pw.spaceHorizontal
+                        : 12.pw.spaceHorizontal,
 
                     /// Time Text
                     Text(
@@ -93,12 +98,14 @@ class TripCell extends StatelessWidget {
                     ),
 
                     ///Space
-                    12.pw.spaceHorizontal,
+                    Constants.isTablet
+                        ? 8.pw.spaceHorizontal
+                        : 12.pw.spaceHorizontal,
 
                     /// Dot Icon
                     Container(
-                      width: 5.pw,
-                      height: 5.pw,
+                      width: Constants.isTablet ? 3.pw : 5.pw,
+                      height: Constants.isTablet ? 3.pw : 5.pw,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8.pw),
                         color: ColorRes.gray,
@@ -106,7 +113,9 @@ class TripCell extends StatelessWidget {
                     ),
 
                     ///Space
-                    12.pw.spaceHorizontal,
+                    Constants.isTablet
+                        ? 8.pw.spaceHorizontal
+                        : 12.pw.spaceHorizontal,
 
                     /// AM Text
                     Container(
@@ -130,16 +139,21 @@ class TripCell extends StatelessWidget {
                 ),
 
                 /// space
-                15.ph.spaceVertical,
+                Constants.isTablet ? 8.pw.spaceVertical : 15.ph.spaceVertical,
 
                 /// Peoples Icon & Text
                 Row(
                   children: [
                     /// Clock Icon
-                    SvgAsset(imagePath: AssetRes.peoplesIcon),
+                    SvgAsset(
+                      imagePath: AssetRes.peoplesIcon,
+                      width: Constants.isTablet ? 8.pw : 17.pw,
+                    ),
 
                     /// space
-                    12.pw.spaceHorizontal,
+                    Constants.isTablet
+                        ? 8.pw.spaceHorizontal
+                        : 12.pw.spaceHorizontal,
 
                     /// Students Text
                     Text(
@@ -153,7 +167,7 @@ class TripCell extends StatelessWidget {
                 ),
 
                 /// space
-                12.ph.spaceVertical,
+                Constants.isTablet ? 8.pw.spaceVertical : 12.ph.spaceVertical,
 
                 /// View Text with icon
                 Row(
@@ -165,7 +179,9 @@ class TripCell extends StatelessWidget {
                     ),
 
                     /// space
-                    8.pw.spaceHorizontal,
+                    Constants.isTablet
+                        ? 6.pw.spaceHorizontal
+                        : 8.pw.spaceHorizontal,
 
                     /// Clock Icon
                     SvgAsset(

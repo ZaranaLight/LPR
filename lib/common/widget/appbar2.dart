@@ -23,7 +23,11 @@ class AppBar2 extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(right: 18.pw, left: 24.pw, top: 10.ph),
+      padding: EdgeInsets.only(
+        right: onNotificationTap != null ? 15 : 18.pw,
+        left: Constants.horizontalPadding,
+        top: Constants.safeAreaPadding.top + 5.ph,
+      ),
       decoration: BoxDecoration(
         color: ColorRes.white,
         border: Border.all(color: ColorRes.borderColor),
@@ -36,18 +40,19 @@ class AppBar2 extends StatelessWidget implements PreferredSizeWidget {
           ),
         ],
       ),
+
       child: Column(
         children: [
-          /// Space
-          45.pw.spaceVertical,
-
           /// App Bar Row
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                title ?? "",
-                style: styleW700S24.copyWith(color: ColorRes.black2),
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 5.pw),
+                child: Text(
+                  title ?? "",
+                  style: styleW700S24.copyWith(color: ColorRes.black2),
+                ),
               ),
               if (onNotificationTap != null)
                 Material(
@@ -55,28 +60,30 @@ class AppBar2 extends StatelessWidget implements PreferredSizeWidget {
                   child: InkWell(
                     onTap: onNotificationTap,
                     borderRadius: BorderRadius.circular(5.pw),
-                    child: Padding(
+                    child: Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 8.pw,
+                        horizontal: 5.pw,
                         vertical: 4.pw,
                       ),
                       child: Stack(
                         children: [
-                          Padding(
-                            padding: EdgeInsets.only(top: 0.pw),
-                            child: SvgAsset(
-                              imagePath: AssetRes.notificationIcon,
-                              width: 24.pw,
-                              height: 24.pw,
-                            ),
+                          SvgAsset(
+                            imagePath: AssetRes.notificationIcon,
+                            width: Constants.isTablet
+                                ? 16.pw
+                                : Constants.horizontalPadding,
+                            height: Constants.isTablet
+                                ? 16.pw
+                                : Constants.horizontalPadding,
                           ),
 
                           Positioned(
                             right: 0,
                             top: 0,
                             child: Container(
-                              width: 14.pw,
-                              height: 14.pw,
+                              width: Constants.isTablet ? 9.pw : 15.pw,
+                              height: Constants.isTablet ? 9.pw : 15.pw,
+
                               decoration: BoxDecoration(
                                 color: ColorRes.red2,
                                 borderRadius: BorderRadius.circular(14.pw),

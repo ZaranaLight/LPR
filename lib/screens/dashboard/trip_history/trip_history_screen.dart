@@ -21,7 +21,7 @@ class TripHistoryScreen extends StatelessWidget {
             children: [
               /// AppBar
               AppBar2(
-                title: context.l10n?.myTrips ?? "",
+                title: context.l10n?.tripsHistory ?? "",
                 tabBarWidget: SizedBox(
                   width: 100.h,
                   child: Wrap(
@@ -81,7 +81,7 @@ class TripHistoryScreen extends StatelessWidget {
               Expanded(
                 child: CustomListView(
                   itemCount: 2,
-                  padding: EdgeInsets.symmetric(horizontal: 24.pw),
+                  padding: EdgeInsets.symmetric(horizontal: Constants.horizontalPadding),
                   itemBuilder: (ctx, ind) {
                     return TripCell(
                       onTap: () {

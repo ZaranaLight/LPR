@@ -8,9 +8,9 @@ class TripListWidget extends StatelessWidget {
     return CustomListView(
       itemCount: 20,
       padding: EdgeInsets.only(
-        left: 24.pw,
-        right: 24.pw,
-        top: 8.pw,
+        left: Constants.horizontalPadding,
+        right: Constants.horizontalPadding,
+        top:Constants.isTablet?5.pw: 8.pw,
         bottom: Constants.safeAreaPadding.bottom + 20.pw,
       ),
 

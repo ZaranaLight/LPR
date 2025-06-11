@@ -26,7 +26,9 @@ class TripTrackingScreen extends StatelessWidget {
                     ),
                     height: 48.pw,
                     child: SubmitButton(
-                      onTap: () {},
+                      onTap: () {
+                        context.navigator.pop();
+                      },
                       title: context.l10n?.endTrip ?? "",
                     ),
                   ),
@@ -34,12 +36,15 @@ class TripTrackingScreen extends StatelessWidget {
               : SizedBox.shrink();
         },
       ),
+
       body: SafeArea(
         child: Column(
           children: [
             /// Back Button
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24.ph),
+              padding: EdgeInsets.symmetric(
+                horizontal: Constants.horizontalPadding,
+              ),
               child: Column(
                 children: [
                   Align(
@@ -194,11 +199,13 @@ class TripTrackingScreen extends StatelessWidget {
                             /// Road Icon
                             SvgAsset(
                               imagePath: AssetRes.roadIcon,
-                              width: 14.pw,
+                              width: Constants.isTablet ? 8.pw : 14.pw,
                             ),
 
                             /// space
-                            8.pw.spaceHorizontal,
+                            Constants.isTablet
+                                ? 4.pw.spaceHorizontal
+                                : 8.pw.spaceHorizontal,
 
                             Text(
                               "2 miles",

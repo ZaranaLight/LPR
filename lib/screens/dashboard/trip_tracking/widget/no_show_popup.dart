@@ -21,7 +21,7 @@ class NoShowPopup extends StatelessWidget {
         horizontal: Constants.horizontalPadding,
       ),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      contentPadding: EdgeInsets.all(24.ph),
+      contentPadding: EdgeInsets.all(Constants.horizontalPadding),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -30,7 +30,7 @@ class NoShowPopup extends StatelessWidget {
           Text(context.l10n?.noShow ?? "", style: styleW500S24),
 
           /// Space
-          24.ph.spaceVertical,
+        Constants.horizontalPadding.spaceVertical,
 
           Text(
             context.l10n?.areYouSureYouWantToMarkThisStudentAsNoShow ?? "",

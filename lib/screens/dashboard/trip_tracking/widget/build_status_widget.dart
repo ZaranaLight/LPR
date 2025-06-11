@@ -32,6 +32,7 @@ class BuildStatusWidget extends StatelessWidget {
                   textColor: ColorRes.primary2,
                   bgColor: ColorRes.white,
                   height: 48.pw,
+
                   isShowBorder: true,
                 );
               } else if (status == 1) {
@@ -51,8 +52,7 @@ class BuildStatusWidget extends StatelessWidget {
 
                     ///No Show button with tooltip
                     Expanded(
-                      child: /* stop.remainingSeconds <= 0
-                          ?*/ stop.remainingSeconds <= 0
+                      child: stop.remainingSeconds <= 0
                           ? ColorButton(
                               key: btnKey,
                               title: context.l10n?.noShow ?? "",
@@ -88,9 +88,15 @@ class BuildStatusWidget extends StatelessWidget {
                                             decoration: BoxDecoration(
                                               color: ColorRes.red5,
                                               borderRadius:
-                                                  BorderRadius.circular(8.pw),
+                                                  BorderRadius.circular(
+                                                    Constants.isTablet
+                                                        ? 4.pw
+                                                        : 8.pw,
+                                                  ),
                                             ),
-                                            padding: EdgeInsets.all(6.pw),
+                                            padding: EdgeInsets.all(
+                                              Constants.isTablet ? 3.pw : 6.pw,
+                                            ),
                                             child: AssetsImg(
                                               imagePath: AssetRes.infoImg,
                                               height: 10.pw,
@@ -159,14 +165,14 @@ class BuildStatusWidget extends StatelessWidget {
                 );
               } else if (status == 3) {
                 return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     ///Picked up and dropped off times
-                    Expanded(
-                      child: Text(
-                        "Picked Up: 08:00",
-                        style: styleW400S16.copyWith(color: ColorRes.darkGreen),
-                        textAlign: TextAlign.start,
-                      ),
+                    Text(
+                      "Picked Up: 08:00",
+                      style: styleW400S16.copyWith(color: ColorRes.darkGreen),
+                      textAlign: TextAlign.start,
                     ),
 
                     /// Space between times
@@ -177,16 +183,11 @@ class BuildStatusWidget extends StatelessWidget {
                       ),
                     ),
 
-                    ///Space between times
-                    16.pw.spaceHorizontal,
-
                     /// Dropped off time
-                    Expanded(
-                      child: Text(
-                        "${context.l10n?.droppedOff}: ${DateTime.now().hour}:${DateTime.now().minute}",
-                        style: styleW400S16.copyWith(color: ColorRes.darkGreen),
-                        textAlign: TextAlign.start,
-                      ),
+                    Text(
+                      "${context.l10n?.droppedOff}: ${DateTime.now().hour}:${DateTime.now().minute}",
+                      style: styleW400S16.copyWith(color: ColorRes.darkGreen),
+                      textAlign: TextAlign.start,
                     ),
                   ],
                 );
@@ -200,6 +201,7 @@ class BuildStatusWidget extends StatelessWidget {
                   ),
                   padding: EdgeInsets.all(12.pw),
                   color: ColorRes.white,
+                  borderRadius: BorderRadius.circular(5.pw),
                   itemBuilder: (con) {
                     return [
                       PopupMenuItem(
@@ -210,7 +212,7 @@ class BuildStatusWidget extends StatelessWidget {
                               /// Info icon
                               AssetsImg(
                                 imagePath: AssetRes.phoneImg,
-                                width: 28.pw,
+                                width: Constants.horizontalPadding,
                               ),
 
                               /// Space between icon and text
@@ -258,32 +260,3 @@ class BuildStatusWidget extends StatelessWidget {
     );
   }
 }
-
-//CustomTooltip(
-//                     message: context.l10n?.callTheDispatchTeamForNoShow ?? "",
-//                     direction: TooltipDirection.up,
-//                     borderRadius: 16.pw,
-//
-//                     borderColor: ColorRes.primary2,
-//                     backgroundColor: ColorRes.white,
-//                     leadingImg: Container(
-//                       padding: EdgeInsets.all(0.pw),
-//                       child: AssetsImg(
-//                         imagePath: AssetRes.phoneImg,
-//                         width: 28.pw,
-//                       ),
-//                     ),
-//                     child: Padding(
-//                       padding: EdgeInsets.symmetric(
-//                         vertical: 5.ph,
-//                         horizontal: 10.pw,
-//                       ),
-//                       child: Text(
-//                         "${context.l10n?.noShow}: 08:15 AM",
-//                         style: styleW400S16.copyWith(
-//                           color: ColorRes.darkRed,
-//                           height: 0,
-//                         ),
-//                       ),
-//                     ),
-//                   )

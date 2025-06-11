@@ -46,13 +46,15 @@ class TripsScreen extends StatelessWidget {
 
   Widget _buildTabBarContainer(BuildContext context, TripsCubit provider) {
     final tabCount = 3;
-    final tabWidth =
-        (MediaQuery.of(context).size.width -
-            5.7 * Constants.horizontalPadding) /
-        tabCount;
+
+    final tabWidth = Constants.isTablet
+        ? (Constants.horizontalPadding - 5.6 * Constants.horizontalPadding) /
+              tabCount
+        : (Constants.figmaPageWidth - 5.5 * Constants.horizontalPadding) /
+              tabCount;
 
     return SizedBox(
-      height: 32.pw,
+      // height: 32.pw,
       child: Stack(
         children: [
           /// Sliding background animation
@@ -138,7 +140,10 @@ class TripsScreen extends StatelessWidget {
     return BlocBuilder<TripsCubit, TripsState>(
       builder: (context, state) {
         return Container(
-          padding: EdgeInsets.symmetric(vertical: 7.pw, horizontal: 16.pw),
+          padding: EdgeInsets.symmetric(
+            vertical: Constants.isTablet ? 5.pw : 7.pw,
+            horizontal: 16.pw,
+          ),
           margin: EdgeInsets.only(right: 8.pw),
           decoration: BoxDecoration(
             color: isSelected ? ColorRes.primary2 : Colors.transparent,

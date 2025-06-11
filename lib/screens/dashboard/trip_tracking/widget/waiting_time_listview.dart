@@ -13,11 +13,14 @@ class WaitingTimeListview extends StatelessWidget {
         return Expanded(
           child: RawScrollbar(
             controller: context.read<TripTrackingCubit>().scrollController,
-          thickness: 8.pw,
+            thickness: Constants.isTablet?4.pw: 8.pw,
             trackColor: ColorRes.greyShade9,
+
             radius: Radius.circular(20.pw),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24.ph),
+              padding: EdgeInsets.symmetric(
+                horizontal: Constants.horizontalPadding,
+              ),
               child: CustomListView(
                 controller: context.read<TripTrackingCubit>().scrollController,
                 itemCount: state.statusList.length,
@@ -66,9 +69,14 @@ class WaitingTimeListview extends StatelessWidget {
                                         context: context,
                                       );
                                     },
-                                    child: Image.asset(
-                                      AssetRes.circleExclamationIcon,
-                                      width: 16.ph,
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(top: 3.0),
+                                      child: Image.asset(
+                                        AssetRes.circleExclamationIcon,
+                                        width: Constants.isTablet
+                                            ? 10.pw
+                                            : 16.ph,
+                                      ),
                                     ),
                                   ),
 
@@ -116,11 +124,14 @@ class WaitingTimeListview extends StatelessWidget {
                             SvgAsset(
                               imagePath: AssetRes.locationIcon,
                               width: 12.pw,
-                              height: 16.pw,
+
+                              height: Constants.isTablet ? 10.pw : 16.pw,
                             ),
 
                             /// space
-                            12.pw.spaceHorizontal,
+                            Constants.isTablet
+                                ? 10.pw.spaceHorizontal
+                                : 12.pw.spaceHorizontal,
 
                             /// Name Text
                             Expanded(
@@ -144,7 +155,7 @@ class WaitingTimeListview extends StatelessWidget {
                             /// Clock Icon
                             SvgAsset(
                               imagePath: AssetRes.clockIcon,
-                              width: 14.pw,
+                              width: Constants.isTablet ? 10.pw : 14.pw,
                             ),
 
                             /// space

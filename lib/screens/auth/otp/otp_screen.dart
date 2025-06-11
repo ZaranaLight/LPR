@@ -62,7 +62,7 @@ class OtpScreen extends StatelessWidget {
                         ),
 
                         /// Space
-                        24.ph.spaceVertical,
+                        Constants.horizontalPadding.ph.spaceVertical,
 
                         /// OTP Input
                         Pinput(
@@ -158,9 +158,9 @@ class OtpScreen extends StatelessWidget {
 
   PinTheme pinTheme() {
     return PinTheme(
-      width: 48.pw,
-      height: 48.pw,
-      textStyle: styleW400S16,
+      width: Constants.isTablet ? 35.pw : 48.pw,
+      height: Constants.isTablet ? 30.pw : 48.pw,
+      textStyle:  styleW400S16,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(6.pw),
         color: ColorRes.white,

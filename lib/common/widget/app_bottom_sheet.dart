@@ -54,7 +54,7 @@ class AppBottomShit extends StatelessWidget {
         children: [
           Padding(
             padding: EdgeInsets.only(
-              top: 24.ph,
+              top: Constants.horizontalPadding,
               left: Constants.horizontalPadding,
               right: Constants.horizontalPadding,
               bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -109,7 +109,7 @@ class AppBottomShit extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
 
-                24.ph.spaceVertical,
+                Constants.horizontalPadding.ph.spaceVertical,
 
                 SafeArea(
                   top: false,

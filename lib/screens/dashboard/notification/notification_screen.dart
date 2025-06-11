@@ -127,8 +127,8 @@ class NotificationScreen extends StatelessWidget {
           margin: EdgeInsets.only(
             bottom: 12.pw,
             top: 16.pw,
-            left: 24.pw,
-            right: 24.pw,
+            left: Constants.horizontalPadding,
+            right: Constants.horizontalPadding,
           ),
 
           child: Row(

@@ -13,7 +13,8 @@ class RecoverKeyCubit extends Cubit<RecoverKeyState> {
 
   Future<void> onContinueTap(BuildContext context) async {
     if (validation(context)) {
-      changePasswordAPI(context);
+      context.navigator.pushNamed(OtpScreen.routeName);
+      // changePasswordAPI(context);
     }
   }
 

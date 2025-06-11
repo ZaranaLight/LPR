@@ -20,7 +20,8 @@ class CommonAppbar extends StatelessWidget {
       bottom: false,
       child: Padding(
         padding: EdgeInsets.only(
-          left: Constants.horizontalPadding - 8.pw,
+          left:   Constants.horizontalPadding - 5.pw,
+
           right: Constants.horizontalPadding,
           top: 0.pw,
           bottom: 8.ph,
@@ -37,12 +38,13 @@ class CommonAppbar extends StatelessWidget {
                     onTap: context.navigator.pop,
                     borderRadius: BorderRadius.circular(5),
                     child: SizedBox(
-                      height: 40.pw,
-                      width: 40.pw,
+                      height: Constants.isTablet?20.pw:40.pw,
+                      width:Constants.isTablet?20.pw: 40.pw,
                       child: Center(
                         child: SvgAsset(
                           imagePath: AssetRes.arrowLeftIcon,
-                          height: 28.pw,
+
+
                         ),
                       ),
                     ),
