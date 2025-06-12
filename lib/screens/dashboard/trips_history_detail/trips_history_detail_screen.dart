@@ -37,8 +37,7 @@ class TripsHistoryDetailScreen extends StatelessWidget {
             child: Column(
               children: [
                 /// Space
-                12.pw.spaceVertical,
-
+                if (Constants.isTablet) 10.ph.spaceVertical,
 
                 /// App Bar Title
                 CommonAppbar(title: context.l10n?.tripDetails ?? ""),
@@ -49,7 +48,7 @@ class TripsHistoryDetailScreen extends StatelessWidget {
                     right: Constants.horizontalPadding,
                     left: Constants.horizontalPadding,
                     bottom: 20.ph,
-                    top: 5.pw
+                    top: 5.ph,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,15 +60,15 @@ class TripsHistoryDetailScreen extends StatelessWidget {
                       ),
 
                       /// Space
-                      16.pw.spaceVertical,
+                      16.ph.spaceVertical,
 
                       ///Calendar and Date
                       Row(
-                        spacing: Constants.isTablet?8.pw: 12.pw,
+                        spacing: Constants.isTablet ? 8.pw : 12.pw,
                         children: [
                           AssetsImg(
                             imagePath: AssetRes.calenderImg,
-                            width:Constants.isTablet?8.pw: 12.pw,
+                            width: Constants.isTablet ? 8.pw : 12.pw,
                           ),
                           Text(
                             'March 20, 2025',
@@ -79,13 +78,16 @@ class TripsHistoryDetailScreen extends StatelessWidget {
                       ),
 
                       /// Space
-                      10.pw.spaceVertical,
+                      10.ph.spaceVertical,
 
                       ///Clock and Time
                       Row(
-                        spacing:Constants.isTablet?8.pw:  12.pw,
+                        spacing: Constants.isTablet ? 8.pw : 12.pw,
                         children: [
-                          SvgAsset(imagePath: AssetRes.clockIcon, width:Constants.isTablet?8.pw:  14.pw),
+                          SvgAsset(
+                            imagePath: AssetRes.clockIcon,
+                            width: Constants.isTablet ? 8.pw : 14.pw,
+                          ),
 
                           Text(
                             '7:30 AM - 9:00 AM',
@@ -114,15 +116,15 @@ class TripsHistoryDetailScreen extends StatelessWidget {
                       ),
 
                       /// Space
-                      10.pw.spaceVertical,
+                      10.ph.spaceVertical,
 
                       /// People Icon and Students Count
                       Row(
-                        spacing:Constants.isTablet?8.pw:  12.pw,
+                        spacing: Constants.isTablet ? 8.pw : 12.pw,
                         children: [
                           SvgAsset(
                             imagePath: AssetRes.peoplesIcon,
-                            width: Constants.isTablet?8.pw: 14.pw,
+                            width: Constants.isTablet ? 8.pw : 14.pw,
                           ),
                           Text(
                             '7 Students',
@@ -152,8 +154,10 @@ class TripsHistoryDetailScreen extends StatelessWidget {
                   /// Trip Summary Card
                   Container(
                     width: double.infinity,
-                    margin: EdgeInsets.symmetric(horizontal: Constants.horizontalPadding),
-                    padding: EdgeInsets.all(Constants.isTablet?10.pw: 16.pw),
+                    margin: EdgeInsets.symmetric(
+                      horizontal: Constants.horizontalPadding,
+                    ),
+                    padding: EdgeInsets.all(Constants.isTablet ? 10.pw : 16.pw),
                     decoration: BoxDecoration(
                       border: Border.all(
                         width: 0.5,
@@ -179,7 +183,9 @@ class TripsHistoryDetailScreen extends StatelessWidget {
                         ),
 
                         /// Space
-                        Constants.isTablet?10.pw.spaceVertical: 20.pw.spaceVertical,
+                        Constants.isTablet
+                            ? 10.pw.spaceVertical
+                            : 20.pw.spaceVertical,
 
                         /// Total Stops
                         Container(
@@ -230,19 +236,21 @@ class TripsHistoryDetailScreen extends StatelessWidget {
                   ),
 
                   /// Space
-                  Constants.isTablet?10.pw.spaceVertical:  12.pw.spaceVertical,
+                  Constants.isTablet
+                      ? 10.pw.spaceVertical
+                      : 12.pw.spaceVertical,
 
                   /// Students List
                   CustomListView(
                     itemCount: 15,
-
                     separatorBuilder: (context, index) {
                       return Container(
                         width: double.infinity,
-                        margin: EdgeInsets.only(bottom:  Constants.isTablet?12.pw:16.pw),
+                        margin: EdgeInsets.only(
+                          bottom: Constants.isTablet ? 12.pw : 16.pw,
+                        ),
                       );
                     },
-
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {

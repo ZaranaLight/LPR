@@ -24,7 +24,7 @@ class TripTrackingScreen extends StatelessWidget {
                       horizontal: Constants.horizontalPadding,
                       vertical: 0.pw,
                     ),
-                    height: 48.pw,
+                    height: 48.ph,
                     child: SubmitButton(
                       onTap: () {
                         context.navigator.pop();
@@ -174,7 +174,7 @@ class TripTrackingScreen extends StatelessWidget {
                         ),
 
                         ///Space
-                        14.pw.spaceVertical,
+                        14.ph.spaceVertical,
 
                         ///Address
                         Row(

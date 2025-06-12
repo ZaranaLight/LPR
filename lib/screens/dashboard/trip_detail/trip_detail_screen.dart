@@ -106,7 +106,7 @@ class TripDetailScreen extends StatelessWidget {
                             builder: (context, stops) {
                               return Container(
                                 width: double.infinity,
-                                padding: EdgeInsets.only(top: 16.pw),
+                                padding: EdgeInsets.only(top: 16.ph),
                                 decoration: BoxDecoration(
                                   color: ColorRes.white,
                                   border: Border.all(
@@ -158,14 +158,16 @@ class TripDetailScreen extends StatelessWidget {
 
                                     /// Space
                                     Constants.isTablet
-                                        ? 5.pw.spaceVertical
-                                        : 22.pw.spaceVertical,
+                                        ? 5.ph.spaceVertical
+                                        : 22.ph.spaceVertical,
 
                                     ///Spa
                                     Expanded(
                                       child: RawScrollbar(
                                         controller: scrollController,
-                                        thickness: Constants.isTablet?4.pw:8.pw,
+                                        thickness: Constants.isTablet
+                                            ? 4.pw
+                                            : 8.pw,
                                         interactive: true,
                                         thumbVisibility: true,
 
@@ -178,9 +180,6 @@ class TripDetailScreen extends StatelessWidget {
                                           separatorBuilder: (context, index) {
                                             return Container(
                                               width: double.infinity,
-                                              margin: EdgeInsets.only(
-                                                bottom: 0.pw,
-                                              ),
                                             );
                                           },
                                           itemBuilder: (context, index) {

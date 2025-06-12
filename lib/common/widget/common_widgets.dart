@@ -1,6 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
-
 class ErrorText extends StatelessWidget {
   const ErrorText({super.key, this.error, this.topPadding = 0});
 
@@ -18,10 +17,14 @@ class ErrorText extends StatelessWidget {
             /// Error Icon
             Padding(
               padding: EdgeInsets.only(top: 1),
-              child: SvgAsset(imagePath: AssetRes.errorIcon, height: 16.pw),
+              child: SvgAsset(
+                imagePath: AssetRes.errorIcon,
+                height: Constants.isTablet ? 9.pw : 16.pw,
+              ),
             ),
 
             /// Space
+            ///
             SizedBox(width: 4.pw),
 
             Expanded(
@@ -39,8 +42,7 @@ class ErrorText extends StatelessWidget {
       sizeCurve: Curves.bounceOut,
       firstCurve: Curves.bounceOut,
       secondCurve: Curves.bounceOut,
-      crossFadeState:
-      (error ?? '').isNotEmpty
+      crossFadeState: (error ?? '').isNotEmpty
           ? CrossFadeState.showFirst
           : CrossFadeState.showSecond,
       duration: 300.milliseconds,
@@ -196,12 +198,10 @@ class RadioButtonCell extends StatelessWidget {
                 padding: EdgeInsets.only(top: 4),
                 child: AnimatedSwitcher(
                   duration: 300.milliseconds,
-                  transitionBuilder: (
-                      Widget child,
-                      Animation<double> animation,
-                      ) {
-                    return ScaleTransition(scale: animation, child: child);
-                  },
+                  transitionBuilder:
+                      (Widget child, Animation<double> animation) {
+                        return ScaleTransition(scale: animation, child: child);
+                      },
                   child: Builder(
                     key: ValueKey<bool>(isSelected),
                     builder: (context) {
@@ -276,12 +276,10 @@ class RadioButtonCell2 extends StatelessWidget {
                 padding: EdgeInsets.only(top: 4),
                 child: AnimatedSwitcher(
                   duration: 300.milliseconds,
-                  transitionBuilder: (
-                      Widget child,
-                      Animation<double> animation,
-                      ) {
-                    return ScaleTransition(scale: animation, child: child);
-                  },
+                  transitionBuilder:
+                      (Widget child, Animation<double> animation) {
+                        return ScaleTransition(scale: animation, child: child);
+                      },
                   child: Container(
                     key: ValueKey<bool>(isSelected),
                     height: 16,
@@ -289,8 +287,7 @@ class RadioButtonCell2 extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color:
-                        isSelected
+                        color: isSelected
                             ? ColorRes.primary
                             : ColorRes.greyShade1.withValues(alpha: 0.2),
                       ),
@@ -350,7 +347,9 @@ class AppIconButton extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(500),
-          child: Center(child: SvgAsset(imagePath: icon, height: 20.pw)),
+          child: Center(
+            child: SvgAsset(imagePath: icon, height: 20.pw),
+          ),
         ),
       ),
     );

@@ -13,7 +13,7 @@ class WaitingTimeListview extends StatelessWidget {
         return Expanded(
           child: RawScrollbar(
             controller: context.read<TripTrackingCubit>().scrollController,
-            thickness: Constants.isTablet?4.pw: 8.pw,
+            thickness: Constants.isTablet ? 4.pw : 8.pw,
             trackColor: ColorRes.greyShade9,
 
             radius: Radius.circular(20.pw),
@@ -33,8 +33,8 @@ class WaitingTimeListview extends StatelessWidget {
                     padding: EdgeInsets.only(
                       top: 20.ph,
                       bottom: ind + 1 == state.statusList.length
-                          ? Constants.safeAreaPadding.bottom + 20.pw
-                          : 20.pw,
+                          ? Constants.safeAreaPadding.bottom + 20.ph
+                          : 20.ph,
                     ),
 
                     child: Column(
@@ -123,8 +123,6 @@ class WaitingTimeListview extends StatelessWidget {
                             /// Exclamation mark icon
                             SvgAsset(
                               imagePath: AssetRes.locationIcon,
-                              width: 12.pw,
-
                               height: Constants.isTablet ? 10.pw : 16.pw,
                             ),
 
@@ -155,7 +153,7 @@ class WaitingTimeListview extends StatelessWidget {
                             /// Clock Icon
                             SvgAsset(
                               imagePath: AssetRes.clockIcon,
-                              width: Constants.isTablet ? 10.pw : 14.pw,
+                              height: Constants.isTablet ? 10.pw : 14.pw,
                             ),
 
                             /// space

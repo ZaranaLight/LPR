@@ -50,56 +50,53 @@ class TripsScreen extends StatelessWidget {
     final tabWidth = Constants.isTablet
         ? (Constants.horizontalPadding - 5.6 * Constants.horizontalPadding) /
               tabCount
-        : (Constants.figmaPageWidth - 5.5 * Constants.horizontalPadding) /
+        : (Constants.figmaPageWidth - 4.5 * Constants.horizontalPadding) /
               tabCount;
 
-    return SizedBox(
-      // height: 32.pw,
-      child: Stack(
-        children: [
-          /// Sliding background animation
-          AnimatedPositioned(
-            duration: const Duration(milliseconds: 250),
-            curve: Curves.easeIn,
-            left: tabWidth * provider.state.selectedIndex,
-            top: 0,
-            bottom: 0,
-            width: tabWidth,
-            child: Container(
-              margin: EdgeInsets.symmetric(horizontal: 15.pw),
-              decoration: BoxDecoration(
-                color: ColorRes.primary2,
-                borderRadius: BorderRadius.circular(30),
-              ),
+    return Stack(
+      children: [
+        /// Sliding background animation
+        AnimatedPositioned(
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeIn,
+          left: tabWidth * provider.state.selectedIndex,
+          top: 0,
+          bottom: 0,
+          width: tabWidth,
+          child: Container(
+            margin: EdgeInsets.symmetric(horizontal: 15.pw),
+            decoration: BoxDecoration(
+              color: ColorRes.primary2,
+              borderRadius: BorderRadius.circular(30),
             ),
           ),
+        ),
 
-          /// Actual tabs
-          Row(
-            children: List.generate(tabCount, (index) {
-              final isSelected = provider.state.selectedIndex == index;
-              final text = [
-                context.l10n?.today ?? "",
-                context.l10n?.amTrips ?? "",
-                context.l10n?.pmTrips ?? "",
-              ][index];
-              return Builder(
-                builder: (tabContext) {
-                  return InkWell(
-                    onTap: () {
-                      DefaultTabController.of(
-                        tabContext,
-                      ).animateTo(index); // optional sync
-                      provider.changeTab(index);
-                    },
-                    child: _tabWidget(text, isSelected, context),
-                  );
-                },
-              );
-            }),
-          ),
-        ],
-      ),
+        /// Actual tabs
+        Row(
+          children: List.generate(tabCount, (index) {
+            final isSelected = provider.state.selectedIndex == index;
+            final text = [
+              context.l10n?.today ?? "",
+              context.l10n?.amTrips ?? "",
+              context.l10n?.pmTrips ?? "",
+            ][index];
+            return Builder(
+              builder: (tabContext) {
+                return InkWell(
+                  onTap: () {
+                    DefaultTabController.of(
+                      tabContext,
+                    ).animateTo(index); // optional sync
+                    provider.changeTab(index);
+                  },
+                  child: _tabWidget(text, isSelected, context),
+                );
+              },
+            );
+          }),
+        ),
+      ],
     );
   }
 
@@ -141,7 +138,7 @@ class TripsScreen extends StatelessWidget {
       builder: (context, state) {
         return Container(
           padding: EdgeInsets.symmetric(
-            vertical: Constants.isTablet ? 5.pw : 7.pw,
+            vertical: Constants.isTablet ? 5.ph : 7.ph,
             horizontal: 16.pw,
           ),
           margin: EdgeInsets.only(right: 8.pw),

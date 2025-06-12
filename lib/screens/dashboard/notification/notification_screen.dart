@@ -62,7 +62,7 @@ class NotificationScreen extends StatelessWidget {
                 CommonAppbar(title: context.l10n?.notifications ?? ""),
 
                 /// Space
-                4.pw.spaceVertical,
+                4.ph.spaceVertical,
 
                 /// Notification List
                 Expanded(

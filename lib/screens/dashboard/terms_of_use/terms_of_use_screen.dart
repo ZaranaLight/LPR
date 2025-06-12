@@ -81,7 +81,7 @@ class TermsOfUseScreen extends StatelessWidget {
                     ),
 
                     /// Space
-                    9.pw.spaceVertical,
+                    9.ph.spaceVertical,
 
                     /// Description
                     Text(
@@ -99,7 +99,7 @@ class TermsOfUseScreen extends StatelessWidget {
                     ),
 
                     /// Space
-                    9.pw.spaceVertical,
+                    9.ph.spaceVertical,
 
                     /// Description
                     Text(

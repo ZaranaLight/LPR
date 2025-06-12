@@ -31,7 +31,7 @@ class BuildStatusWidget extends StatelessWidget {
                   onTap: () => cubit.updateStatus(index, 1),
                   textColor: ColorRes.primary2,
                   bgColor: ColorRes.white,
-                  height: 48.pw,
+                  height: 48.ph,
 
                   isShowBorder: true,
                 );
@@ -56,7 +56,7 @@ class BuildStatusWidget extends StatelessWidget {
                           ? ColorButton(
                               key: btnKey,
                               title: context.l10n?.noShow ?? "",
-                              height: 48.pw,
+                              height: 48.ph,
                               textColor: ColorRes.darkRed,
                               bgColor: ColorRes.lightRed,
                               onTap: () {
@@ -127,7 +127,7 @@ class BuildStatusWidget extends StatelessWidget {
                               child: ColorButton(
                                 key: btnKey,
                                 title: context.l10n?.noShow ?? "",
-                                height: 48.pw,
+                                height: 48.ph,
                                 textColor: ColorRes.darkRed,
                                 bgColor: ColorRes.lightRed,
                               ),

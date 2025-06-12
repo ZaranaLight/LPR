@@ -54,8 +54,10 @@ class OnboardingScreen extends StatelessWidget {
                 ),
               ),
 
+
+
               /// Space
-              100.pw.spaceVertical,
+              80.ph.spaceVertical,
             ],
           );
         },

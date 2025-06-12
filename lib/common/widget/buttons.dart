@@ -24,7 +24,7 @@ class SubmitButton extends StatelessWidget {
       duration: 200.milliseconds,
       width: 100.w,
       alignment: Alignment.center,
-      height: Constants.isTablet ? 28.pw : height ?? 48.pw,
+      height: Constants.isTablet ? 48.ph : height ?? 48.ph,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.pw),
         color: enable
@@ -97,8 +97,7 @@ class EmptyButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-
-      height:Constants.isTablet ? 28.pw : height ?? 55.pw,
+      height: Constants.isTablet ? 45.ph : height ?? 48.ph,
 
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.pw),
@@ -172,8 +171,8 @@ class ColorButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      height: Constants.isTablet ? 45.ph : height ?? 48.ph,
 
-      height: Constants.isTablet ? 28.pw :height ?? 55.pw,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.pw),
         color: bgColor,
@@ -213,7 +212,7 @@ class ColorButton extends StatelessWidget {
                           padding: EdgeInsets.only(right: 8.0),
                           child: AssetsImg(
                             imagePath: prefixImg ?? "",
-                            width: 16.pw,
+                            width:Constants.isTablet?10.pw: 16.pw,
                           ),
                         ),
                       Center(

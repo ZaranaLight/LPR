@@ -24,7 +24,7 @@ class SettingsScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// Vertical space
-            9.pw.spaceVertical,
+            9.ph.spaceVertical,
 
             /// Custom AppBar
             Padding(
@@ -38,7 +38,7 @@ class SettingsScreen extends StatelessWidget {
             ),
 
             /// Vertical space
-            Constants.isTablet ? 12.pw.spaceVertical : 20.pw.spaceVertical,
+            Constants.isTablet ? 12.ph.spaceVertical : 20.ph.spaceVertical,
 
             /// Settings List
             Container(
@@ -87,7 +87,7 @@ class SettingsScreen extends StatelessWidget {
                         ),
 
                         ///Space between icon and text
-                        10.pw.spaceVertical,
+                        10.ph.spaceVertical,
 
                         /// Driver Role
                         Text(
@@ -105,12 +105,12 @@ class SettingsScreen extends StatelessWidget {
             ),
 
             /// Vertical space
-            Constants.isTablet ? 6.pw.spaceVertical : 16.pw.spaceVertical,
+            Constants.isTablet ? 6.ph.spaceVertical : 16.ph.spaceVertical,
 
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: Constants.horizontalPadding,
-                vertical: 9.pw,
+                vertical: 9.ph,
               ),
               child: Text(
                 context.l10n?.accountSetting ?? "",
@@ -126,12 +126,13 @@ class SettingsScreen extends StatelessWidget {
             ),
 
             /// Vertical space
-            Constants.isTablet ? 8.pw.spaceVertical : 16.pw.spaceVertical,
+            Constants.isTablet ? 8.ph.spaceVertical : 16.ph.spaceVertical,
+
 
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: Constants.horizontalPadding,
-                vertical: 9.pw,
+                vertical: 9.ph,
               ),
               child: Text(
                 context.l10n?.legal ?? "",
@@ -155,7 +156,7 @@ class SettingsScreen extends StatelessWidget {
             ),
 
             ///Space
-            32.pw.spaceVertical,
+            32.ph.spaceVertical,
 
             Padding(
               padding: EdgeInsets.symmetric(

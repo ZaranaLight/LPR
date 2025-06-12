@@ -11,22 +11,22 @@ class OnboardingPageWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         ///Space
-        100.pw.spaceVertical,
+        100.ph.spaceVertical,
 
         ///Space
         AssetsImg(
           imagePath: model.image,
-          width: Constants.isTablet ? 150.pw : 220.pw,
+          height: Constants.isTablet ? 150.pw : 288.pw,
         ),
 
         ///Space
-        Constants.isTablet ? 30.pw.spaceVertical : 80.pw.spaceVertical,
+        Constants.isTablet ? 30.ph.spaceVertical : 80.ph.spaceVertical,
 
         ///Title
         Text(model.title, style: styleW600S32.copyWith(color: ColorRes.black2)),
 
         ///Space
-        30.pw.spaceVertical,
+        30.ph.spaceVertical,
 
         ///Description
         Padding(

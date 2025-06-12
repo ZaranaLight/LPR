@@ -29,7 +29,7 @@ class TripCell extends StatelessWidget {
           borderRadius: BorderRadius.circular(12.pw),
           onTap: onTap,
           child: Padding(
-            padding: EdgeInsets.all(  Constants.isTablet ? 10.pw:16.pw),
+            padding: EdgeInsets.all(Constants.isTablet ? 10.pw : 16.pw),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -72,7 +72,7 @@ class TripCell extends StatelessWidget {
                 ),
 
                 /// space
-                Constants.isTablet ? 8.pw.spaceVertical : 16.ph.spaceVertical,
+                Constants.isTablet ? 8.ph.spaceVertical : 16.ph.spaceVertical,
 
                 /// Clock Icon & Time Text
                 Row(
@@ -80,7 +80,7 @@ class TripCell extends StatelessWidget {
                     /// Clock Icon
                     SvgAsset(
                       imagePath: AssetRes.clockIcon,
-                      width: Constants.isTablet ? 10.pw : 14.pw,
+                      height: Constants.isTablet ? 10.pw : 14.pw,
                     ),
 
                     /// space
@@ -139,7 +139,7 @@ class TripCell extends StatelessWidget {
                 ),
 
                 /// space
-                Constants.isTablet ? 8.pw.spaceVertical : 15.ph.spaceVertical,
+                Constants.isTablet ? 10.ph.spaceVertical : 15.ph.spaceVertical,
 
                 /// Peoples Icon & Text
                 Row(
@@ -167,7 +167,7 @@ class TripCell extends StatelessWidget {
                 ),
 
                 /// space
-                Constants.isTablet ? 8.pw.spaceVertical : 12.ph.spaceVertical,
+                12.ph.spaceVertical,
 
                 /// View Text with icon
                 Row(

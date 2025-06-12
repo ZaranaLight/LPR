@@ -143,7 +143,7 @@ class NewPasswordScreen extends StatelessWidget {
                         ),
 
                         /// Space
-                        50.pw.spaceVertical,
+                        50.ph.spaceVertical,
 
                         /// Submit Button
                         SubmitButton(
