@@ -9,7 +9,9 @@ class UnKnownScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorRes.white,
-      body: Center(child: Text("Page Not Found", style: styleW700S22)),
+      body: Center(
+        child: Text(context.l10n?.pageNotFound ?? "", style: styleW700S22),
+      ),
     );
   }
 }

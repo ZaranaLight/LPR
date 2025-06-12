@@ -306,5 +306,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get youShouldWaitForMoreMinutesBeforePick => 'You should wait for more minutes before Pick Up.';
 
   @override
+  String get pageNotFound => 'Page Not Found';
+
+  @override
   String get success => 'Success';
 }

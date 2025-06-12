@@ -90,7 +90,7 @@ class TermsOfUseScreen extends StatelessWidget {
                     ),
 
                     /// Space
-                    Constants.horizontalPadding.spaceVertical,
+                    24.ph.spaceVertical,
 
                     /// Title
                     Text(

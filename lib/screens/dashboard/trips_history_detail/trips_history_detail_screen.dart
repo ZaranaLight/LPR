@@ -149,7 +149,7 @@ class TripsHistoryDetailScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   /// Space
-                  Constants.horizontalPadding.spaceVertical,
+                  24.ph.spaceVertical,
 
                   /// Trip Summary Card
                   Container(
@@ -222,7 +222,7 @@ class TripsHistoryDetailScreen extends StatelessWidget {
                   ),
 
                   /// Space
-                  Constants.horizontalPadding.spaceVertical,
+                  24.ph.spaceVertical,
 
                   /// Students Title
                   Padding(

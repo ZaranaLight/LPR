@@ -687,6 +687,12 @@ abstract class AppLocalizations {
   /// **'You should wait for more minutes before Pick Up.'**
   String get youShouldWaitForMoreMinutesBeforePick;
 
+  /// No description provided for @pageNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Page Not Found'**
+  String get pageNotFound;
+
   /// No description provided for @success.
   ///
   /// In en, this message translates to:

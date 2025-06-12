@@ -2,6 +2,7 @@ import 'package:lpr_driver/lpr_driver.dart';
 
 class NoShowPopup extends StatelessWidget {
   final VoidCallback onYes;
+
   const NoShowPopup({super.key, required this.onYes});
 
   static void show({
@@ -30,7 +31,7 @@ class NoShowPopup extends StatelessWidget {
           Text(context.l10n?.noShow ?? "", style: styleW500S24),
 
           /// Space
-        Constants.horizontalPadding.spaceVertical,
+          24.ph.spaceVertical,
 
           Text(
             context.l10n?.areYouSureYouWantToMarkThisStudentAsNoShow ?? "",

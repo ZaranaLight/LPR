@@ -98,5 +98,6 @@
   "userIdIsInvalid": "User ID is invalid",
   "notifications": "Notifications",
   "youShouldWaitForMoreMinutesBeforePick": "You should wait for more minutes before Pick Up.",
+  "pageNotFound": "Page Not Found",
   "success": "Success"
 }

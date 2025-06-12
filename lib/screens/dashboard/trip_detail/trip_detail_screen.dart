@@ -93,7 +93,7 @@ class TripDetailScreen extends StatelessWidget {
                     ),
 
                     /// Space
-                    Constants.horizontalPadding.spaceVertical,
+                    24.ph.spaceVertical,
 
                     /// Trip Detail Card
                     Expanded(
