@@ -20,7 +20,7 @@ class ChangePasswordScreen extends StatelessWidget {
           body: Column(
             children: [
               /// Space
-              10.pw.spaceVertical,
+              5.pw.spaceVertical,
 
               /// Appbar
               CommonAppbar(title: context.l10n?.changePassword ?? ""),

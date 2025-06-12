@@ -20,13 +20,13 @@ class PrivacyPolicyScreen extends StatelessWidget {
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              /// Space
-              10.pw.spaceVertical,
               /// Appbar
               Container(
                 decoration: BoxDecoration(
                   color: ColorRes.white,
-                  border: Border.all(color: ColorRes.borderColor),
+                  border: Border(
+                    bottom: BorderSide(color: ColorRes.borderColor, width: 2.0),
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: ColorRes.black.withValues(alpha: 0.05),
@@ -66,7 +66,9 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 padding: EdgeInsets.only(
                   left: Constants.horizontalPadding + 5.pw,
                   right: Constants.horizontalPadding + 5.pw,
-                  bottom: Constants.safeAreaPadding.bottom + Constants.horizontalPadding,
+                  bottom:
+                      Constants.safeAreaPadding.bottom +
+                      Constants.horizontalPadding,
                   top: Constants.horizontalPadding,
                 ),
                 child: Column(
