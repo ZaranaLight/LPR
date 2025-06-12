@@ -93,7 +93,6 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
 
               ///Space
               20.ph.spaceVertical,
-
             ],
           ),
         ),

@@ -70,7 +70,8 @@ export 'package:lpr_driver/utils/enum.dart';
 export 'package:lpr_driver/screens/dashboard/trip_detail/cubit/trip_detail_cubit.dart';
 export 'package:lpr_driver/screens/dashboard/trip_detail/trip_detail_screen.dart';
 export 'package:lpr_driver/screens/dashboard/trip_detail/widget/custom_dashed_line_widget.dart';
-export 'package:google_maps_flutter/google_maps_flutter.dart';
+
+// export 'package:google_maps_flutter/google_maps_flutter.dart';
 export 'package:lpr_driver/screens/dashboard/trip_detail/widget/bottom_button_widget.dart';
 export 'package:lpr_driver/screens/dashboard/trip_detail/widget/trip_detail_bottom_sheet_widget.dart';
 export 'package:lpr_driver/screens/dashboard/trip_tracking/widget/no_show_popup.dart';
@@ -98,5 +99,8 @@ export 'package:lpr_driver/apis/app_response.dart';
 export 'package:lpr_driver/common/helpers.dart';
 export 'package:lpr_driver/apis/authentication_api.dart';
 export 'package:lpr_driver/screens/dashboard/notification/cubit/notification_cubit.dart';
-
+export 'package:google_navigation_flutter/google_navigation_flutter.dart';
 export 'package:lpr_driver/screens/dashboard/notification/model/notification_model_class.dart';
+export 'package:lpr_driver/screens/dashboard/trip_tracking/google_nevigation_screen.dart';
+export 'package:lpr_driver/screens/dashboard/trip_tracking/tracking_screen.dart';
+export 'package:page_flip_builder/page_flip_builder.dart';

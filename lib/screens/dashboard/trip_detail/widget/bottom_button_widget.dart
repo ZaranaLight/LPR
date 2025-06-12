@@ -1,4 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:lpr_driver/screens/dashboard/trip_tracking/google_nevigation_screen.dart';
 
 class BottomButtonWidget extends StatelessWidget {
   final bool isScheduleScreen;
@@ -49,7 +50,14 @@ class BottomButtonWidget extends StatelessWidget {
                   child: SubmitButton(
                     height: 48.pw,
                     onTap: () {
-                      context.navigator.pushNamed(TripTrackingScreen.routeName);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => TurnByTurnPage(),
+                        ),
+                      );
+
+                      // context.navigator.pushNamed(TripTrackingScreen.routeName);
                     },
                     title: context.l10n?.startTip ?? "",
                   ),

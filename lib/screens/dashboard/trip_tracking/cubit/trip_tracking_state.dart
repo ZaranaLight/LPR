@@ -5,12 +5,14 @@ class TripTrackingState extends Equatable {
   final List<TripStop> statusList;
   final int? showWaitPopupIndex;
   final bool loader;
+  final bool isMapScreen;
 
   TripTrackingState({
     this.isTimeStart = false,
     List<TripStop>? statusList,
     this.showWaitPopupIndex,
     this.loader = false,
+    this.isMapScreen = false,
   }) : statusList =
            statusList ??
            [
@@ -54,18 +56,21 @@ class TripTrackingState extends Equatable {
     List<TripStop>? statusList,
     int? showWaitPopupIndex,
     bool? loader,
+    bool? isMapScreen,
   }) {
     return TripTrackingState(
       isTimeStart: isTimeStart ?? this.isTimeStart,
       statusList: statusList ?? this.statusList,
       showWaitPopupIndex: showWaitPopupIndex,
       loader: loader ?? this.loader,
+      isMapScreen: isMapScreen ?? this.isMapScreen,
     );
   }
 
   @override
   List<Object?> get props => [
     loader,
+    isMapScreen,
     isTimeStart,
     statusList,
     showWaitPopupIndex,

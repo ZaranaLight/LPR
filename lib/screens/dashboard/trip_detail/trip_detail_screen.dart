@@ -1,3 +1,4 @@
+
 import 'package:lpr_driver/lpr_driver.dart';
 
 class TripDetailScreen extends StatelessWidget {
@@ -28,20 +29,25 @@ class TripDetailScreen extends StatelessWidget {
             child: Stack(
               children: [
                 // AssetsImg(imagePath: AssetRes.mapImg),
-                GoogleMap(
-                  initialCameraPosition: CameraPosition(
-                    target: LatLng(37.42796133580664, -122.085749655962),
-                    zoom: 14.4746,
-                  ),
-                  mapType: MapType.normal,
-                  zoomControlsEnabled: false,
-                  myLocationEnabled: true,
-                  myLocationButtonEnabled: false,
-                  onMapCreated: (controller) {
-                    // Optional: save controller in Cubit or elsewhere
-                  },
+                GoogleMapsNavigationView(
+                  initialNavigationUIEnabledPreference:
+                      NavigationUIEnabledPreference.disabled,
+                  onViewCreated: (GoogleNavigationViewController controller) {},
                 ),
 
+                // GoogleMap(
+                //   initialCameraPosition: CameraPosition(
+                //     target: LatLng(37.42796133580664, -122.085749655962),
+                //     zoom: 14.4746,
+                //   ),
+                //   mapType: MapType.normal,
+                //   zoomControlsEnabled: false,
+                //   myLocationEnabled: true,
+                //   myLocationButtonEnabled: false,
+                //   onMapCreated: (controller) {
+                // Optional: save controller in Cubit or elsewhere
+                // },
+                // ),
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,5 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/dashboard/notification/model/notification_model_class.dart';
 
 part 'notification_state.dart';
 

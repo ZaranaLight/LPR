@@ -69,6 +69,13 @@ class RouteManager {
           settings: settings,
         );
 
+      // /// Tracking Screen
+      // case TrackingScreen.routeName:
+      //   return MaterialPageRoute(
+      //     builder: TrackingScreen.builder,
+      //     settings: settings,
+      //   );
+
       ///Settings Screen
       case SettingsScreen.routeName:
         return MaterialPageRoute(
@@ -125,7 +132,7 @@ class RouteManager {
           settings: settings,
         );
 
-       ///Notification Screen
+      ///Notification Screen
       case NotificationScreen.routeName:
         return MaterialPageRoute(
           builder: NotificationScreen.builder,

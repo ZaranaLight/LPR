@@ -31,7 +31,9 @@ class SplashScreen extends StatelessWidget {
       if (token) {
         context.navigator.pushReplacementNamed(DashboardScreen.routeName);
       } else {
-        context.navigator.pushReplacementNamed(OnboardingScreen.routeName);
+        // context.navigator.pushReplacementNamed(OnboardingScreen.routeName);
+        context.navigator.pushReplacementNamed(DashboardScreen.routeName);
+
       }
     });
   }
