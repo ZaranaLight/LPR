@@ -1,8 +1,8 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
 Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   try {
-    WidgetsFlutterBinding.ensureInitialized();
     await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
     await PrefService.init();
   } catch (e) {

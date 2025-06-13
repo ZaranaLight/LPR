@@ -22,7 +22,6 @@ class TripTrackingScreen extends StatelessWidget {
                   child: Container(
                     margin: EdgeInsets.symmetric(
                       horizontal: Constants.horizontalPadding,
-                      vertical: 0.pw,
                     ),
                     height: 48.ph,
                     child: SubmitButton(
@@ -143,7 +142,7 @@ class TripTrackingScreen extends StatelessWidget {
                                           ?.flip();
                                       context
                                           .read<TripTrackingCubit>()
-                                          .clickOnSwipeTap();
+                                          .flipView();
                                     },
                                     child: Padding(
                                       padding: EdgeInsets.only(
@@ -177,7 +176,17 @@ class TripTrackingScreen extends StatelessWidget {
                   child: PageFlipBuilder(
                     key: context.read<TripTrackingCubit>().pageFlipKey,
                     interactiveFlipEnabled: false,
-                    frontBuilder: (_) => TurnByTurnPage(),
+                    flipAxis: Axis.horizontal,
+                    nonInteractiveAnimationDuration: Duration(
+                      milliseconds: 2000,
+                    ),
+                    frontBuilder: (_) => GoogleMapsNavigationView(
+                      onViewCreated: context
+                          .read<TripTrackingCubit>()
+                          .onNavigationViewCreated,
+                      initialNavigationUIEnabledPreference:
+                          NavigationUIEnabledPreference.disabled,
+                    ),
                     backBuilder: (_) => TrackingScreen(),
                     maxTilt: 0.003,
                     maxScale: 0.2,

@@ -26,14 +26,12 @@ class SplashScreen extends StatelessWidget {
     if (_splashInit) return;
     _splashInit = true;
     bool token = PrefService.getBool(PrefKeys.isLogin);
-    
+
     Timer(1000.milliseconds, () {
       if (token) {
         context.navigator.pushReplacementNamed(DashboardScreen.routeName);
       } else {
-        // context.navigator.pushReplacementNamed(OnboardingScreen.routeName);
-        context.navigator.pushReplacementNamed(DashboardScreen.routeName);
-
+        context.navigator.pushReplacementNamed(OnboardingScreen.routeName);
       }
     });
   }

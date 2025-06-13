@@ -1,11 +1,10 @@
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:geolocator/geolocator.dart';
 
 part 'trip_tracking_state.dart';
 
 class TripTrackingCubit extends Cubit<TripTrackingState> {
-  TripTrackingCubit() : super(TripTrackingState()) {
-    startNavigation();
-  }
+  TripTrackingCubit() : super(TripTrackingState());
 
   final ScrollController scrollController = ScrollController();
   final pageFlipKey = GlobalKey<PageFlipBuilderState>();
@@ -20,10 +19,6 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
 
   void toggleTimeStart() {
     refresh(state.copyWith(isTimeStart: !state.isTimeStart));
-  }
-
-  clickOnSwipeTap() {
-    refresh(state.copyWith(isMapScreen: !state.isMapScreen));
   }
 
   void updateStatus(int index, int newStatus) {
@@ -69,12 +64,6 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
     return '${minutes.toString().padLeft(2, '0')}:${secs.toString().padLeft(2, '0')}';
   }
 
-  @override
-  Future<void> close() {
-    _timers.forEach((_, timer) => timer.cancel());
-    return super.close();
-  }
-
   void toggleNoShowPopup(int index) {
     final current = state.showWaitPopupIndex;
     refresh(
@@ -82,14 +71,135 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
     );
   }
 
-  // ======map=========
-  late final GoogleNavigationViewController _navigationViewController;
-  StreamSubscription<NavInfoEvent>? _navInfoSubscription;
-  NavInfo? _navInfo;
+  ///---------------------------map navigation---------------------------///
 
-  // ignore: use_setters_to_change_properties
-  Future<void> onViewCreated(GoogleNavigationViewController controller) async {
+  flipView() {
+    refresh(state.copyWith(isMapScreen: !state.isMapScreen));
+  }
+
+  ///
+  GoogleNavigationViewController? _navigationViewController;
+  StreamSubscription<NavInfoEvent>? _navInfoSubscription;
+
+  NavInfo? navInfo;
+
+  void onNavigationViewCreated(GoogleNavigationViewController controller) {
     _navigationViewController = controller;
+
+    /// Automatically start navigation once the view is ready
+    startNavigation();
+  }
+
+  Future<LatLng> getCurrentLocation() async {
+    LocationPermission permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied ||
+        permission == LocationPermission.deniedForever) {
+      permission = await Geolocator.requestPermission();
+    }
+
+    Position position = await Geolocator.getCurrentPosition(
+      locationSettings: LocationSettings(accuracy: LocationAccuracy.high),
+    );
+
+    return LatLng(latitude: position.latitude, longitude: position.longitude);
+  }
+
+  Future<void> startNavigation() async {
+    try {
+      refresh(state.copyWith(loader: true, navError: null));
+
+      final termsAccepted = await GoogleMapsNavigator.areTermsAccepted();
+      if (!termsAccepted) {
+        await GoogleMapsNavigator.showTermsAndConditionsDialog(
+          'test_title',
+          'test_company_name',
+        );
+      }
+
+      await GoogleMapsNavigator.initializeNavigationSession();
+      _setupListeners();
+      final userLocation = await getCurrentLocation();
+
+      /// Simulate current location (optional for debug)
+      await GoogleMapsNavigator.simulator.setUserLocation(userLocation);
+
+      final waypoints = [
+        NavigationWaypoint.withLatLngTarget(title: '1', target: userLocation),
+        NavigationWaypoint.withLatLngTarget(
+          title: '2',
+          target: LatLng(latitude: 21.2084, longitude: 72.8758),
+        ),
+        NavigationWaypoint.withLatLngTarget(
+          title: '3',
+          target: LatLng(latitude: 21.2515, longitude: 72.9996),
+        ),
+        NavigationWaypoint.withLatLngTarget(
+          title: '4',
+          target: LatLng(latitude: 21.1954, longitude: 72.8669),
+        ),
+      ];
+
+      final destinations = Destinations(
+        routingOptions: RoutingOptions(),
+        waypoints: waypoints,
+        displayOptions: NavigationDisplayOptions(
+          showDestinationMarkers: true,
+          showStopSigns: true,
+          showTrafficLights: true,
+        ),
+      );
+
+      final status = await GoogleMapsNavigator.setDestinations(destinations);
+
+      if (status == NavigationRouteStatus.statusOk) {
+        await GoogleMapsNavigator.startGuidance();
+        _setupListeners();
+        refresh(
+          state.copyWith(
+            loader: false,
+            isNavigationRunning: true,
+            waypoints: waypoints,
+          ),
+        );
+
+        // await GoogleMapsNavigator.simulator
+        //     .simulateLocationsAlongExistingRoute();
+        await _navigationViewController?.followMyLocation(
+          CameraPerspective.tilted,
+        );
+
+        refresh(state.copyWith(isNavigationRunning: false, loader: false));
+      } else {
+        refresh(
+          state.copyWith(
+            loader: false,
+            navError: 'Failed to start navigation: Route Status is not OK.',
+          ),
+        );
+      }
+    } catch (e) {
+      refresh(
+        state.copyWith(
+          loader: false,
+          navError: 'Navigation Error: ${e.toString()}',
+        ),
+      );
+    }
+  }
+
+  Future<void> stopNavigation() async {
+    _clearListeners();
+    await GoogleMapsNavigator.cleanup();
+    refresh(state.copyWith(isNavigationRunning: false, navInfo: null));
+  }
+
+  void _setupListeners() {
+    _clearListeners();
+    _navInfoSubscription = GoogleMapsNavigator.setNavInfoListener((
+      NavInfoEvent event,
+    ) {
+      refresh(state.copyWith(navInfo: event.navInfo));
+    }, numNextStepsToPreview: 100);
   }
 
   void _clearListeners() {
@@ -97,69 +207,13 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
     _navInfoSubscription = null;
   }
 
-  void _onNavInfoEvent(NavInfoEvent event) {
-    _navInfo = event.navInfo;
-
-    ///create variable in  state to hold navInfo
-    refresh(state);
-  }
-
-  Future<void> _setupListeners() async {
-    // Clear old listeners to make sure we subscribe to each event only once.
+  @override
+  Future<void> close() {
+    _timers.forEach((_, timer) => timer.cancel());
     _clearListeners();
-
-    // Initialize the Turn-by-turn nav info listener with max number of steps
-    // to preview.
-    _navInfoSubscription = GoogleMapsNavigator.setNavInfoListener(
-      _onNavInfoEvent,
-      numNextStepsToPreview: 100,
-    );
-  }
-
-  Future<void> startNavigation() async {
-    // _showMessage('Starting navigation.');
-    if (!await GoogleMapsNavigator.areTermsAccepted()) {
-      await GoogleMapsNavigator.showTermsAndConditionsDialog(
-        'test_title',
-        'test_company_name',
-      );
+    if (state.isNavigationRunning) {
+      GoogleMapsNavigator.cleanup();
     }
-
-    await GoogleMapsNavigator.initializeNavigationSession();
-    await _setupListeners();
-
-    /// Simulate location.
-    await GoogleMapsNavigator.simulator.setUserLocation(
-      const LatLng(latitude: 37.528560, longitude: -122.361996),
-    );
-
-    final Destinations msg = Destinations(
-      waypoints: <NavigationWaypoint>[
-        NavigationWaypoint.withLatLngTarget(
-          title: 'Grace Cathedral',
-          target: const LatLng(latitude: 37.791957, longitude: -122.412529),
-        ),
-      ],
-      displayOptions: NavigationDisplayOptions(showDestinationMarkers: false),
-    );
-
-    final NavigationRouteStatus status =
-        await GoogleMapsNavigator.setDestinations(msg);
-
-    if (status == NavigationRouteStatus.statusOk) {
-      await GoogleMapsNavigator.startGuidance();
-      await GoogleMapsNavigator.simulator.simulateLocationsAlongExistingRoute();
-      await _navigationViewController.followMyLocation(
-        CameraPerspective.tilted,
-      );
-
-      // _hideMessage();
-      // setState(() {
-      //   _navigationRunning = true;
-      // });
-    } else {
-      // _showMessage('Starting navigation failed.');
-      // setState(() {});
-    }
+    return super.close();
   }
 }
