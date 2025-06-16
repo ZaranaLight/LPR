@@ -3,7 +3,9 @@ import 'package:lpr_driver/lpr_driver.dart';
 part 'new_password_state.dart';
 
 class NewPasswordCubit extends Cubit<NewPasswordState> {
-  NewPasswordCubit() : super(NewPasswordState());
+  NewPasswordCubit({String? email, String? otp}) : super(NewPasswordState()) {
+    refresh(state.copyWith(email: email, otp: otp));
+  }
 
   void refresh(NewPasswordState state) {
     if (!isClosed) {
@@ -29,24 +31,26 @@ class NewPasswordCubit extends Cubit<NewPasswordState> {
 
   Future<void> onSaveTap(BuildContext context) async {
     if (validation(context)) {
-      context.navigator.pushNamedAndRemoveUntil(
-        LoginScreen.routeName,
-        (value) => false,
-      );
+      await changePasswordApi(context);
     }
   }
 
   Future<void> changePasswordApi(BuildContext context) async {
     try {
       refresh(state.copyWith(loader: true));
-      // final model = await AuthenticationApi.changePasswordAPI(
-      //   email: state.userIdController.text,otp: otp,password: passordController.text,
-      // );
-      // if (model != null) {
-      if (context.mounted) {
-        context.navigator.pushNamed(NewPasswordScreen.routeName);
+      final model = await AuthenticationApi.changePasswordAPI(
+        email: state.email,
+        otp: state.otp,
+        password: state.newPasswordController.text,
+      );
+
+      if (model != null && model.success == true && context.mounted) {
+        context.navigator.pushNamedAndRemoveUntil(
+          LoginScreen.routeName,
+          (value) => false,
+        );
+        showSuccessToast(model.message ?? "");
       }
-      // }
     } catch (e, stack) {
       showCatchToast(e.toString(), e, stack);
     }

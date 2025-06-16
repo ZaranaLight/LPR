@@ -4,8 +4,9 @@ class EndPoints {
   static const baseUrl = "${domain}api/v2/";
 
   /// ------------------------------------ Authentications ----------------------------------------
-  static const loginEmail = "${baseUrl}auth/login-otp";
+  static const login = "${baseUrl}auth/login";
   static const verifyLoginOtp = "${baseUrl}auth/verify-login-otp";
   static const changePasswordRequest = "${baseUrl}auth/change-password-request";
+  static const verifyPasswordOTP = "${baseUrl}auth/verify-password-otp";
   static const changePassword = "${baseUrl}auth/change-password";
 }

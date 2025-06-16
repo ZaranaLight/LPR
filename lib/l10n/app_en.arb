@@ -99,5 +99,6 @@
   "notifications": "Notifications",
   "youShouldWaitForMoreMinutesBeforePick": "You should wait for more minutes before Pick Up.",
   "pageNotFound": "Page Not Found",
+  "estimatesArrivalAtSchool": "Estimated arrival at school: 8:45 AM",
   "success": "Success"
 }

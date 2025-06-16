@@ -49,6 +49,7 @@ void showCustomToast(String msg, {bool? error}) {
                         /// Space
                         SizedBox(width: 16.pw),
 
+                        /// Icon
                         Container(
                           decoration: const BoxDecoration(
                             shape: BoxShape.circle,
@@ -60,12 +61,14 @@ void showCustomToast(String msg, {bool? error}) {
                                 ? AssetRes.closeIcon
                                 : AssetRes.checkIcon,
                             height: Constants.horizontalPadding,
+                            color: ColorRes.white,
                           ),
                         ),
 
                         /// Space
                         SizedBox(width: 15.pw),
 
+                        /// Message
                         Expanded(
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
@@ -81,6 +84,7 @@ void showCustomToast(String msg, {bool? error}) {
                               /// Space
                               const SizedBox(height: 2),
 
+                              /// Message Text
                               Text(
                                 msg,
                                 style: styleW400S13.copyWith(

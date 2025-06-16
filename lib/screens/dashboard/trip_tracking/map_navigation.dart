@@ -11,7 +11,7 @@ class FlipTripViewScreen extends StatefulWidget {
 class _FlipTripViewScreenState extends State<FlipTripViewScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
-  bool _isFront = true;
+
 
   @override
   void initState() {
@@ -22,14 +22,14 @@ class _FlipTripViewScreenState extends State<FlipTripViewScreen>
     );
   }
 
-  void _flip() {
-    if (_isFront) {
-      _controller.forward();
-    } else {
-      _controller.reverse();
-    }
-    _isFront = !_isFront;
-  }
+  // void _flip() {
+  //   if (_isFront) {
+  //     _controller.forward();
+  //   } else {
+  //     _controller.reverse();
+  //   }
+  //   _isFront = !_isFront;
+  // }
 
   @override
   Widget build(BuildContext context) {

@@ -11,6 +11,7 @@ void hideKeyboard({BuildContext? context}) {
     FocusScope.of(context).requestFocus(FocusNode());
   }
 }
+
 String formatRemainingDistance(int meters) {
   if (meters >= 1000) {
     final double kilometers = meters / 1000;
@@ -62,7 +63,7 @@ String formatDateRange(DateTime start, DateTime end) {
 Future<void> logoutUser() async {
   await PrefService.removeKey(PrefKeys.tokens);
   await PrefService.removeKey(PrefKeys.tokenType);
-  await PrefService.removeKey(PrefKeys.userData);
+  await PrefService.removeKey(PrefKeys.isOnBoarding);
 }
 
 Future<bool> checkLocationPermission(BuildContext context) async {

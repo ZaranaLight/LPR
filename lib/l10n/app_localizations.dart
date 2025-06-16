@@ -693,6 +693,12 @@ abstract class AppLocalizations {
   /// **'Page Not Found'**
   String get pageNotFound;
 
+  /// No description provided for @estimatesArrivalAtSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated arrival at school: 8:45 AM'**
+  String get estimatesArrivalAtSchool;
+
   /// No description provided for @success.
   ///
   /// In en, this message translates to:

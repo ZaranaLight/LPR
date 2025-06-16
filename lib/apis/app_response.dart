@@ -101,10 +101,10 @@ class RequestInformation {
 }
 
 class RequestData {
-  String email;
-  String password;
+  String? email;
+  String? password;
 
-  RequestData({required this.email, required this.password});
+  RequestData({this.email, this.password});
 
   factory RequestData.fromJson(Map<String, dynamic> json) =>
       RequestData(email: json["email"], password: json["password"]);

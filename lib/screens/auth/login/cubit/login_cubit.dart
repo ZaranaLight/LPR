@@ -29,13 +29,19 @@ class LoginCubit extends Cubit<LoginState> {
         password: state.passwordController.text,
       );
 
-      if (model != null) {
-        await PrefService.set(PrefKeys.tokens, model.data?.token);
-        await PrefService.set(PrefKeys.tokenType, model.data?.tokenType);
+      if (model != null && model.success == true) {
+        await PrefService.set(
+          PrefKeys.tokens,
+          model.data?.securityInformation?.token,
+        );
+        await PrefService.set(
+          PrefKeys.tokenType,
+          model.data?.securityInformation?.tokenType,
+        );
 
+        showSuccessToast(model.message ?? "");
         if (context.mounted) {
           context.navigator.pushReplacementNamed(DashboardScreen.routeName);
-          showSuccessToast(model.message ?? "");
         }
       }
     } catch (e, stack) {

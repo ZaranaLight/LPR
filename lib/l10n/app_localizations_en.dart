@@ -309,5 +309,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pageNotFound => 'Page Not Found';
 
   @override
+  String get estimatesArrivalAtSchool => 'Estimated arrival at school: 8:45 AM';
+
+  @override
   String get success => 'Success';
 }

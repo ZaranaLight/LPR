@@ -35,6 +35,7 @@ class AssetRes {
   static const beigeSquareExclamation = "${_icons}beige_square_exclamation.svg";
   static const editIcon = "${_icons}edit.svg";
   static const checkIcon = "${_icons}check_icon.svg";
+  static const flipIcon = "${_icons}flip_icon.svg";
 
   ///__________________________________ images __________________________________///
   static const appLogo = "${_images}app_logo.png";

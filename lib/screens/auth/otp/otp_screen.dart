@@ -6,8 +6,9 @@ class OtpScreen extends StatelessWidget {
   static const routeName = "otp";
 
   static Widget builder(BuildContext context) {
+    final String userEmailID = context.args.toString();
     return BlocProvider<OtpCubit>(
-      create: (c) => OtpCubit(),
+      create: (c) => OtpCubit(userEmailID),
       child: OtpScreen(),
     );
   }
@@ -99,11 +100,12 @@ class OtpScreen extends StatelessWidget {
                         /// Space
                         10.ph.spaceVertical,
 
+                        /// Resend Code Text
                         Material(
                           color: Colors.transparent,
                           child: InkWell(
                             onTap: () {
-                              context.read<OtpCubit>().onVerifyTap(context);
+                              context.read<OtpCubit>().onResendCodeTap(context);
                             },
                             borderRadius: BorderRadius.circular(5),
                             child: Padding(
@@ -160,7 +162,7 @@ class OtpScreen extends StatelessWidget {
     return PinTheme(
       width: Constants.isTablet ? 35.pw : 48.pw,
       height: Constants.isTablet ? 30.pw : 48.pw,
-      textStyle:  styleW400S16,
+      textStyle: styleW400S16,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(6.pw),
         color: ColorRes.white,

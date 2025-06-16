@@ -6,8 +6,13 @@ class NewPasswordScreen extends StatelessWidget {
   static const routeName = "new_password";
 
   static Widget builder(BuildContext context) {
+    final args =
+        ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
     return BlocProvider<NewPasswordCubit>(
-      create: (c) => NewPasswordCubit(),
+      create: (c) => NewPasswordCubit(
+        email: args?['email'] ?? '',
+        otp: args?['otp'] ?? '',
+      ),
       child: NewPasswordScreen(),
     );
   }

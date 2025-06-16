@@ -22,7 +22,6 @@ class SettingsCubit extends Cubit<SettingsState> {
   Future<void> clearLocalData() async {
     await PrefService.removeKey(PrefKeys.tokens);
     await PrefService.removeKey(PrefKeys.tokenType);
-    await PrefService.removeKey(PrefKeys.userData);
     await PrefService.removeKey(PrefKeys.localLanguage);
   }
 }

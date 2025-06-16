@@ -135,6 +135,14 @@ class TrackingScreen extends StatelessWidget {
           ),
         ),
         WaitingTimeListview(),
+
+        /// space
+        20.ph.spaceVertical,
+
+        Container(
+          margin: EdgeInsets.symmetric(horizontal: Constants.horizontalPadding),
+          child: Divider(color: ColorRes.borderColor),
+        ),
       ],
     );
   }

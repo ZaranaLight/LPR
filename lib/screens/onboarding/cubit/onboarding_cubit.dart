@@ -34,7 +34,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   }
 
   void goToNextPage(BuildContext context) async {
-    await PrefService.set(PrefKeys.userData, false);
+    await PrefService.set(PrefKeys.isOnBoarding, false);
     final nextPage = state.currentPage + 1;
     if (nextPage < state.onboardingPages.length) {
       pageController?.animateToPage(
@@ -47,7 +47,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       final hasPermission = await checkLocationPermission(context);
 
       if (hasPermission) {
-        await PrefService.set(PrefKeys.userData, true);
+        await PrefService.set(PrefKeys.isOnBoarding, true);
         navigatorKey.currentState?.context.navigator.pushNamedAndRemoveUntil(
           LoginScreen.routeName,
           (value) => false,

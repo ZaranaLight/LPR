@@ -17,22 +17,63 @@ class TripTrackingScreen extends StatelessWidget {
     return Scaffold(
       bottomNavigationBar: BlocBuilder<TripTrackingCubit, TripTrackingState>(
         builder: (context, state) {
-          return state.statusList.every((stop) => stop.status == 3)
-              ? SafeArea(
+          return Visibility(
+            visible: state.statusList.every(
+              (stop) => stop.status == 3 || stop.status == 4,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                /// Space
+                14.ph.spaceVertical,
+
+                /// Estimates Arrival At School Row
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    /// space
+                    SvgAsset(imagePath: AssetRes.clockIcon, height: 14.ph),
+
+                    /// space
+                    8.pw.spaceHorizontal,
+
+                    /// Estimates Arrival At School Text
+                    Text(
+                      context.l10n?.estimatesArrivalAtSchool ?? "",
+                      style: styleW400S16.copyWith(
+                        color: ColorRes.gray,
+                        height: 0,
+                      ),
+                    ),
+                  ],
+                ),
+
+                /// Space
+                14.ph.spaceVertical,
+
+                /// End Trip Button
+                SafeArea(
                   child: Container(
                     margin: EdgeInsets.symmetric(
                       horizontal: Constants.horizontalPadding,
+
+                      vertical: 10.ph,
                     ),
                     height: 48.ph,
-                    child: SubmitButton(
+                    child: ColorButton(
+                      bgColor: ColorRes.borderColor,
+                      textColor: ColorRes.greyShade6,
                       onTap: () {
                         context.navigator.pop();
                       },
-                      title: context.l10n?.endTrip ?? "",
+                      title: context.l10n?.success ?? "",
                     ),
                   ),
-                )
-              : SizedBox.shrink();
+                ),
+              ],
+            ),
+          );
         },
       ),
       body: BlocBuilder<TripTrackingCubit, TripTrackingState>(
@@ -151,8 +192,8 @@ class TripTrackingScreen extends StatelessWidget {
                                         left: 6.pw,
                                         bottom: 6.ph,
                                       ),
-                                      child: AssetsImg(
-                                        imagePath: AssetRes.swipeImg,
+                                      child: SvgAsset(
+                                        imagePath: AssetRes.flipIcon,
                                         height: 17.pw,
                                         color: ColorRes.black5,
                                       ),
