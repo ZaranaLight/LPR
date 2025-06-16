@@ -11,7 +11,7 @@ class TripTrackingState extends Equatable {
   final NavInfo? navInfo;
   final String? navError;
 
-  TripTrackingState(  {
+  TripTrackingState({
     this.isTimeStart = false,
     List<TripStop>? statusList,
     List<NavigationWaypoint>? waypoints,
@@ -21,7 +21,8 @@ class TripTrackingState extends Equatable {
     this.isNavigationRunning = false,
     this.navInfo,
     this.navError,
-  }) : statusList = statusList ?? _defaultStops,waypoints = waypoints ?? [];
+  }) : statusList = statusList ?? _defaultStops,
+       waypoints = waypoints ?? [];
 
   static final List<TripStop> _defaultStops = [
     TripStop(
@@ -94,4 +95,8 @@ class TripTrackingState extends Equatable {
     navInfo,
     navError,
   ];
+
+  bool get isSuccessBtnEnable {
+    return statusList.every((stop) => stop.status == 3 || stop.status == 4);
+  }
 }

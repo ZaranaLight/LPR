@@ -111,8 +111,8 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
       final termsAccepted = await GoogleMapsNavigator.areTermsAccepted();
       if (!termsAccepted) {
         await GoogleMapsNavigator.showTermsAndConditionsDialog(
-          'test_title',
-          'test_company_name',
+          'Impotent Note!',
+          'LPR Driver',
         );
       }
 
