@@ -17,7 +17,7 @@ class SplashScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: ColorRes.primary,
       body: Center(
-        child: AssetsImg(imagePath: AssetRes.appLogo, width: 218.pw),
+        child: AssetsImg(imagePath: AssetRes.splashLogo, width: 218.pw),
       ),
     );
   }
@@ -37,6 +37,7 @@ class SplashScreen extends StatelessWidget {
       } else {
         context.navigator.pushReplacementNamed(OnboardingScreen.routeName);
       }
+      FlutterNativeSplash.remove();
     });
   }
 }

@@ -102,4 +102,4 @@ export 'package:lpr_driver/screens/dashboard/notification/model/notification_mod
 export 'package:lpr_driver/screens/dashboard/trip_tracking/tracking_screen.dart';
 export 'package:page_flip_builder/page_flip_builder.dart';
 export 'dart:math';
-
+export 'package:flutter_native_splash/flutter_native_splash.dart';

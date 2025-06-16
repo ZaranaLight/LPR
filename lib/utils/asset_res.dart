@@ -39,6 +39,7 @@ class AssetRes {
 
   ///__________________________________ images __________________________________///
   static const appLogo = "${_images}app_logo.png";
+  static const splashLogo = "${_images}splash_logo.png";
   static const artworkImg = "${_images}artwork_img.png";
   static const mapImg = "${_images}map_img.png";
   static const onboardingImg = "${_images}onboarding_img.png";
@@ -53,7 +54,6 @@ class AssetRes {
   static const phoneImg = "${_images}phone_img.png";
   static const notificationImg = "${_images}notification_img.png";
   static const swipeImg = "${_images}swipe_img.png";
-
 
   ///__________________________________ temp __________________________________///
   // static const productImg1 = "${_temp}product_img_1.png";
