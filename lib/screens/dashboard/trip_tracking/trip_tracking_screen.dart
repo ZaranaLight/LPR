@@ -1,4 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:lpr_driver/screens/dashboard/trip_tracking/map_navigation_screen.dart';
 
 class TripTrackingScreen extends StatelessWidget {
   const TripTrackingScreen({super.key});
@@ -43,7 +44,9 @@ class TripTrackingScreen extends StatelessWidget {
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.1),
+                                    color: Colors.black.withValues(
+                                      alpha: 0.1,
+                                    ),
                                     // subtle shadow
                                     offset: Offset(0, 4),
                                     // horizontal, vertical
@@ -93,7 +96,9 @@ class TripTrackingScreen extends StatelessWidget {
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.1),
+                                    color: Colors.black.withValues(
+                                      alpha: 0.1,
+                                    ),
                                     // subtle shadow
                                     offset: Offset(0, 4),
                                     // horizontal, vertical
@@ -160,23 +165,7 @@ class TripTrackingScreen extends StatelessWidget {
                     nonInteractiveAnimationDuration: Duration(
                       milliseconds: 2000,
                     ),
-                    frontBuilder: (_) =>
-                        GoogleMapsNavigationView(
-                          onViewCreated: context
-                              .read<TripTrackingCubit>()
-                              .onNavigationViewCreated,
-                          initialNavigationUIEnabledPreference:
-                             NavigationUIEnabledPreference
-                                  .disabled,
-                          initialCameraPosition: CameraPosition(
-                            target: LatLng(
-                              latitude: GlobalData.latitude,
-                              longitude: GlobalData.longitude,
-                            ),
-                            zoom: 14,
-                          ),
-
-                        ),
+                    frontBuilder: (_) => MapNavigationScreen(),
                     backBuilder: (_) => TrackingScreen(),
                     maxTilt: 0.003,
                     maxScale: 0.2,

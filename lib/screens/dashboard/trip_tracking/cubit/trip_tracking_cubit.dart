@@ -3,15 +3,14 @@ import 'package:lpr_driver/lpr_driver.dart';
 part 'trip_tracking_state.dart';
 
 class TripTrackingCubit extends Cubit<TripTrackingState> {
-  TripTrackingCubit() : super(TripTrackingState());
+  TripTrackingCubit() : super(TripTrackingState()){
+    GoogleMapsNavigator.cleanup();
+  }
 
   final ScrollController scrollController = ScrollController();
   final pageFlipKey = GlobalKey<PageFlipBuilderState>();
 
   final Map<int, Timer> _timers = {};
-  GoogleNavigationViewController? _navigationViewController;
-  StreamSubscription<NavInfoEvent>? _navInfoSubscription;
-  NavInfo? navInfo;
 
   void refresh(TripTrackingState state) {
     if (!isClosed) {
@@ -77,189 +76,5 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
 
   flipView() {
     refresh(state.copyWith(isMapScreen: !state.isMapScreen));
-  }
-
-  void onNavigationViewCreated(GoogleNavigationViewController controller) {
-    _navigationViewController = controller;
-
-    /// Automatically start navigation once the view is ready
-    startNavigation();
-  }
-
-  Future<void> startNavigation() async {
-    try {
-      refresh(state.copyWith(loader: true, navError: null));
-      final termsAccepted = await GoogleMapsNavigator.areTermsAccepted();
-      if (!termsAccepted) {
-        await GoogleMapsNavigator.showTermsAndConditionsDialog(
-          'Impotent Note!',
-          'LPR Driver',
-        );
-      }
-      await GoogleMapsNavigator.initializeNavigationSession();
-      _setupListeners();
-      final userLocation = await getCurrentLocation();
-
-      /// Simulate current location (optional for debug)
-      await GoogleMapsNavigator.simulator.setUserLocation(userLocation);
-
-      final waypoints = [
-        NavigationWaypoint.withLatLngTarget(
-          title: 'Start Location',
-          target: userLocation,
-        ),
-        NavigationWaypoint.withLatLngTarget(
-          title: 'Simada Gam',
-          target: LatLng(latitude: 21.2215, longitude: 72.9022),
-        ),
-        NavigationWaypoint.withLatLngTarget(
-          title: 'Punagam',
-          target: LatLng(latitude: 21.2099, longitude: 72.8795),
-        ),
-        NavigationWaypoint.withLatLngTarget(
-          title: 'Puna Gam',
-          target: LatLng(latitude: 21.2100, longitude: 72.8720),
-        ),
-        NavigationWaypoint.withLatLngTarget(
-          title: 'Varachha',
-          target: LatLng(latitude: 21.2160, longitude: 72.8500),
-        ),
-        NavigationWaypoint.withLatLngTarget(
-          title: 'Katargam',
-          target: LatLng(latitude: 21.2364, longitude: 72.8641),
-        ),
-      ];
-
-      final destinations = Destinations(
-        routingOptions: RoutingOptions(
-          routingStrategy: NavigationRoutingStrategy.defaultBest,
-          targetDistanceMeters: [
-            100,
-            100,
-            100,
-          ], // Distance threshold for each waypoint
-        ),
-        waypoints: waypoints,
-        displayOptions: NavigationDisplayOptions(
-          showDestinationMarkers: true,
-          showStopSigns: true,
-          showTrafficLights: true,
-        ),
-      );
-
-      final status = await GoogleMapsNavigator.setDestinations(destinations);
-
-      if (status == NavigationRouteStatus.statusOk) {
-        await GoogleMapsNavigator.startGuidance();
-
-        _setupListeners();
-
-        // Add custom markers if needed (optional)
-        await _addCustomMarkers(waypoints);
-
-        refresh(
-          state.copyWith(
-            loader: false,
-            isNavigationRunning: true,
-            waypoints: waypoints,
-          ),
-        );
-
-        // await GoogleMapsNavigator.simulator
-        //     .simulateLocationsAlongExistingRoute();
-        await _navigationViewController?.followMyLocation(
-          CameraPerspective.tilted,
-        );
-        // Set appropriate zoom level to show markers
-
-        refresh(state.copyWith(isNavigationRunning: false, loader: false));
-      } else {
-        refresh(
-          state.copyWith(
-            loader: false,
-            navError: 'Failed to start navigation: Route Status is not OK.',
-          ),
-        );
-      }
-    } catch (e) {
-      refresh(
-        state.copyWith(
-          loader: false,
-          navError: 'Navigation Error: ${e.toString()}',
-        ),
-      );
-    }
-  }
-
-  // Optional: Add custom markers with more control
-  Future<void> _addCustomMarkers(List<NavigationWaypoint> waypoints) async {
-    try {
-      for (int i = 0; i < waypoints.length; i++) {
-        final waypoint = waypoints[i];
-
-        // You can add custom markers here if the default ones aren't sufficient
-        // Note: This depends on the specific API methods available in your version
-        // Check the package documentation for marker customization options
-
-        await _navigationViewController?.addMarkers([
-          MarkerOptions(
-            zIndex: i + 1,
-            position: waypoint.target!,
-            infoWindow: InfoWindow(
-              title: waypoint.title,
-              snippet:
-                  'Lat: ${waypoint.target!.latitude.toStringAsFixed(4)}, '
-                  'Lng: ${waypoint.target!.longitude.toStringAsFixed(4)}',
-            ),
-          ),
-        ]);
-      }
-    } catch (e) {
-      // Handle marker addition errors
-      print('Error adding custom markers: $e');
-    }
-  }
-
-  // Method to clear custom markers if needed
-  Future<void> clearCustomMarkers() async {
-    try {
-      await _navigationViewController?.clearMarkers();
-    } catch (e) {
-      print('Error clearing markers: $e');
-    }
-  }
-
-  Future<void> stopNavigation() async {
-    _clearListeners();
-    _navInfoSubscription = GoogleMapsNavigator.setNavInfoListener((
-      NavInfoEvent event,
-    ) {
-      refresh(state.copyWith(navInfo: event.navInfo));
-    }, numNextStepsToPreview: 100);
-    await GoogleMapsNavigator.cleanup();
-    refresh(state.copyWith(isNavigationRunning: false, navInfo: null));
-  }
-
-  void _setupListeners() {
-    _clearListeners();
-    _navInfoSubscription = GoogleMapsNavigator.setNavInfoListener((
-      NavInfoEvent event,
-    ) {
-      refresh(state.copyWith(navInfo: event.navInfo));
-    }, numNextStepsToPreview: 100);
-  }
-
-  void _clearListeners() {
-    GoogleMapsNavigator.cleanup();
-    _navigationViewController?.clear();
-    _navInfoSubscription?.cancel();
-    _navInfoSubscription = null;
-  }
-
-  @override
-  Future<void> close() {
-    _timers.forEach((_, timer) => timer.cancel());
-    _clearListeners();
-    return super.close();
   }
 }

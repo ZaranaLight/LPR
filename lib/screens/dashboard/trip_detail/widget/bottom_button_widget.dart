@@ -49,7 +49,7 @@ class BottomButtonWidget extends StatelessWidget {
                   child: SubmitButton(
                     height: 48.pw,
                     onTap: () {
-                      context.navigator.pushNamed(TripTrackingScreen.routeName);
+                      context.navigator.pushReplacementNamed(TripTrackingScreen.routeName);
                     },
                     title: context.l10n?.startTip ?? "",
                   ),

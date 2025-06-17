@@ -1,0 +1,179 @@
+import 'package:lpr_driver/lpr_driver.dart';
+
+class MapNavigationScreen extends StatefulWidget {
+  const MapNavigationScreen({super.key});
+
+  @override
+  State<MapNavigationScreen> createState() => _MapNavigationScreenState();
+}
+
+class _MapNavigationScreenState extends State<MapNavigationScreen> {
+  GoogleNavigationViewController? _navigationViewController;
+  bool _navigationSessionInitialized = false;
+
+  @override
+  void dispose() {
+    super.dispose();
+    if(_navigationSessionInitialized){
+      GoogleMapsNavigator.cleanup();
+    }
+    _navigationViewController?.clear();
+  }
+
+  @override
+  void initState() {
+    startNavigation();
+    super.initState();
+  }
+
+  // Add all markers to the map
+  Future<void> _addCustomMarkers(List<NavigationWaypoint> waypoints) async {
+    try {
+      for (int i = 0; i < waypoints.length; i++) {
+        final waypoint = waypoints[i];
+
+        // You can add custom markers here if the default ones aren't sufficient
+        // Note: This depends on the specific API methods available in your version
+        // Check the package documentation for marker customization options
+
+        await _navigationViewController?.addMarkers([
+          MarkerOptions(
+            zIndex: i + 1,
+            position: waypoint.target!,
+            infoWindow: InfoWindow(
+              title: waypoint.title,
+              snippet:
+              'Lat: ${waypoint.target!.latitude.toStringAsFixed(4)}, '
+                  'Lng: ${waypoint.target!.longitude.toStringAsFixed(4)}',
+            ),
+          ),
+        ]);
+      }
+    } catch (e) {
+      // Handle marker addition errors
+      print('Error adding custom markers: $e');
+    }
+  }
+
+  Future<void> startNavigation() async {
+    try {
+      final termsAccepted = await GoogleMapsNavigator.areTermsAccepted();
+      if (!termsAccepted) {
+        await GoogleMapsNavigator.showTermsAndConditionsDialog(
+          'Impotent Note!',
+          'LPR Driver',
+        );
+      }
+
+      await GoogleMapsNavigator.initializeNavigationSession();
+      final userLocation = await getCurrentLocation();
+
+      /// Simulate current location (optional for debug)
+      await GoogleMapsNavigator.simulator.setUserLocation(userLocation);
+
+      final waypoints = [
+        NavigationWaypoint.withLatLngTarget(
+          title: 'Start Location',
+          target: userLocation,
+        ),
+        NavigationWaypoint.withLatLngTarget(
+          title: 'Simada Gam',
+          target: LatLng(latitude: 21.2215, longitude: 72.9022),
+        ),
+        NavigationWaypoint.withLatLngTarget(
+          title: 'Punagam',
+          target: LatLng(latitude: 21.2099, longitude: 72.8795),
+        ),
+        NavigationWaypoint.withLatLngTarget(
+          title: 'Puna Gam',
+          target: LatLng(latitude: 21.2100, longitude: 72.8720),
+        ),
+        NavigationWaypoint.withLatLngTarget(
+          title: 'Varachha',
+          target: LatLng(latitude: 21.2160, longitude: 72.8500),
+        ),
+        NavigationWaypoint.withLatLngTarget(
+          title: 'Katargam',
+          target: LatLng(latitude: 21.2364, longitude: 72.8641),
+        ),
+      ];
+
+      final destinations = Destinations(
+        routingOptions: RoutingOptions(
+          routingStrategy: NavigationRoutingStrategy.defaultBest,
+          targetDistanceMeters: [
+            100,
+            100,
+            100,
+          ], // Distance threshold for each waypoint
+        ),
+        waypoints: waypoints,
+        displayOptions: NavigationDisplayOptions(
+          showDestinationMarkers: true,
+          showStopSigns: true,
+          showTrafficLights: true,
+        ),
+      );
+
+      final status = await GoogleMapsNavigator.setDestinations(destinations);
+
+      if (status == NavigationRouteStatus.statusOk) {
+        await GoogleMapsNavigator.startGuidance();
+
+
+        // Add custom markers if needed (optional)
+        await _addCustomMarkers(waypoints);
+
+        // await GoogleMapsNavigator.simulator
+        //     .simulateLocationsAlongExistingRoute();
+        await _navigationViewController?.followMyLocation(
+          CameraPerspective.tilted,
+        );
+        // Set appropriate zoom level to show markers
+
+      } else {
+        showErrorMsg("Failed to start navigation: Route Status is not OK.");
+      }
+    } catch (exception, stack) {
+      showCatchToast(exception.toString(), exception, stack);
+    }
+    _navigationSessionInitialized = true;
+    refreshPage();
+  }
+
+  Future<void> _onViewCreated(GoogleNavigationViewController controller) async {
+    _navigationViewController = controller;
+    controller.setMyLocationEnabled(true);
+  }
+
+  void refreshPage() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: StackedLoader(
+        loading: !_navigationSessionInitialized,
+        child: BlocBuilder<TripTrackingCubit, TripTrackingState>(
+          builder: (context, state) {
+            return GoogleMapsNavigationView(
+              onViewCreated: _onViewCreated,
+              initialNavigationUIEnabledPreference:
+              NavigationUIEnabledPreference.disabled,
+              initialCameraPosition: CameraPosition(
+                target: LatLng(
+                  latitude: GlobalData.latitude,
+                  longitude: GlobalData.longitude,
+                ),
+                zoom: 14,
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}

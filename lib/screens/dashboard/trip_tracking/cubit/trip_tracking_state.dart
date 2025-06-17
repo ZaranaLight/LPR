@@ -6,10 +6,7 @@ class TripTrackingState extends Equatable {
   final int? showWaitPopupIndex;
   final bool loader;
   final bool isMapScreen;
-  final List<NavigationWaypoint> waypoints;
   final bool isNavigationRunning;
-  final NavInfo? navInfo;
-  final String? navError;
 
   TripTrackingState({
     this.isTimeStart = false,
@@ -19,10 +16,7 @@ class TripTrackingState extends Equatable {
     this.loader = false,
     this.isMapScreen = false,
     this.isNavigationRunning = false,
-    this.navInfo,
-    this.navError,
-  }) : statusList = statusList ?? _defaultStops,
-       waypoints = waypoints ?? [];
+  }) : statusList = statusList ?? _defaultStops;
 
   static final List<TripStop> _defaultStops = [
     TripStop(
@@ -62,24 +56,18 @@ class TripTrackingState extends Equatable {
   TripTrackingState copyWith({
     bool? isTimeStart,
     List<TripStop>? statusList,
-    List<NavigationWaypoint>? waypoints,
     int? showWaitPopupIndex,
     bool? loader,
     bool? isMapScreen,
     bool? isNavigationRunning,
-    NavInfo? navInfo,
-    String? navError,
   }) {
     return TripTrackingState(
       isTimeStart: isTimeStart ?? this.isTimeStart,
       statusList: statusList ?? this.statusList,
-      waypoints: waypoints ?? this.waypoints,
       showWaitPopupIndex: showWaitPopupIndex,
       loader: loader ?? this.loader,
       isMapScreen: isMapScreen ?? this.isMapScreen,
       isNavigationRunning: isNavigationRunning ?? this.isNavigationRunning,
-      navInfo: navInfo ?? this.navInfo,
-      navError: navError??this.navError,
 
     );
   }
@@ -88,13 +76,10 @@ class TripTrackingState extends Equatable {
   List<Object?> get props => [
     loader,
     isMapScreen,
-    waypoints,
     isTimeStart,
     statusList,
     showWaitPopupIndex,
     isNavigationRunning,
-    navInfo,
-    navError,
   ];
 
   bool get isSuccessBtnEnable {
