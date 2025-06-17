@@ -45,7 +45,6 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       changePage(nextPage);
     } else if (context.mounted) {
       final hasPermission = await checkLocationPermission(context);
-
       if (hasPermission) {
         await PrefService.set(PrefKeys.isOnBoarding, true);
         navigatorKey.currentState?.context.navigator.pushNamedAndRemoveUntil(

@@ -41,6 +41,7 @@ android {
     configurations.all {
         resolutionStrategy {
             force("com.google.android.gms:play-services-maps:18.2.0")
+            force("com.google.android.libraries.navigation:navigation:6.2.0")
         }
     }
 

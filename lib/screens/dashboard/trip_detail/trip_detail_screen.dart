@@ -1,4 +1,6 @@
+import 'package:google_navigation_flutter/google_navigation_flutter.dart';
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:lpr_driver/screens/dashboard/trip_detail/marker_screen.dart';
 
 class TripDetailScreen extends StatelessWidget {
   const TripDetailScreen({super.key});
@@ -28,11 +30,29 @@ class TripDetailScreen extends StatelessWidget {
             child: Stack(
               children: [
                 GoogleMapsNavigationView(
-                  initialNavigationUIEnabledPreference:
-                      NavigationUIEnabledPreference.disabled,
-                  onViewCreated: (GoogleNavigationViewController controller) {},
+                  initialCameraPosition: CameraPosition(
+                    target: LatLng(latitude: 21.2215, longitude: 72.9022),
+                    zoom: 18.0,
+                  ),
+                  onViewCreated: context.read<TripDetailCubit>().onViewCreated,
                 ),
-                 Column(
+                // NavigationViewWithMarkers(),
+                // GoogleMapsNavigationView(
+                //   onViewCreated: (controller) {
+                //     context.read<TripDetailCubit>().setController(controller);
+                //   },
+                //
+                //   initialNavigationUIEnabledPreference:
+                //       NavigationUIEnabledPreference.disabled,
+                //   onMarkerClicked: (markerId) {
+                //     // context.read<TripDetailCubit>().selectMarker(markerId);
+                //   },
+                //   onMarkerDrag: (markerId, position) {},
+                //   onMarkerDragEnd: (markerId, position) {},
+                //   onMarkerInfoWindowClicked: (markerId) {},
+                // ),
+                // NavigationViewWithMarkers(),
+                Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
