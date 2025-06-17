@@ -47,11 +47,11 @@ class TripsScreen extends StatelessWidget {
   Widget _buildTabBarContainer(BuildContext context, TripsCubit provider) {
     final tabCount = 3;
 
-    final tabWidth = Constants.isTablet
-        ? (Constants.horizontalPadding - 5.6 * Constants.horizontalPadding) /
-              tabCount
-        : (Constants.figmaPageWidth - 4.5 * Constants.horizontalPadding) /
-              tabCount;
+    final List<double> tabWidth = [
+      Constants.isTablet ? 93 : 73,
+      Constants.isTablet ? 106 : 86,
+      Constants.isTablet ? 106 : 86,
+    ];
 
     return Stack(
       children: [
@@ -59,12 +59,15 @@ class TripsScreen extends StatelessWidget {
         AnimatedPositioned(
           duration: const Duration(milliseconds: 250),
           curve: Curves.easeIn,
-          left: tabWidth * provider.state.selectedIndex,
+          left: provider.state.selectedIndex == 0
+              ? 0
+              : provider.state.selectedIndex == 1
+              ? (tabWidth[0] + 8.pw)
+              : (tabWidth[0] + 8.pw + tabWidth[1] + 8.pw),
           top: 0,
           bottom: 0,
-          width: tabWidth,
           child: Container(
-            margin: EdgeInsets.symmetric(horizontal: 15.pw),
+            width: tabWidth[provider.state.selectedIndex],
             decoration: BoxDecoration(
               color: ColorRes.primary2,
               borderRadius: BorderRadius.circular(30),
@@ -90,7 +93,7 @@ class TripsScreen extends StatelessWidget {
                     ).animateTo(index); // optional sync
                     provider.changeTab(index);
                   },
-                  child: _tabWidget(text, isSelected, context),
+                  child: _tabWidget(text, isSelected, context, tabWidth[index]),
                 );
               },
             );
@@ -133,13 +136,18 @@ class TripsScreen extends StatelessWidget {
     );
   }
 
-  Widget _tabWidget(String? text, bool isSelected, BuildContext context) {
+  Widget _tabWidget(
+    String? text,
+    bool isSelected,
+    BuildContext context,
+    double width,
+  ) {
     return BlocBuilder<TripsCubit, TripsState>(
       builder: (context, state) {
         return Container(
+          width: width,
           padding: EdgeInsets.symmetric(
             vertical: Constants.isTablet ? 5.ph : 7.ph,
-            horizontal: 16.pw,
           ),
           margin: EdgeInsets.only(right: 8.pw),
           decoration: BoxDecoration(

@@ -13,7 +13,6 @@ class TripListWidget extends StatelessWidget {
         top: Constants.isTablet ? 5.pw : 8.pw,
         bottom: Constants.safeAreaPadding.bottom + 20.pw,
       ),
-
       itemBuilder: (ctx, ind) {
         return TripCell(
           status: ind == 0
@@ -21,9 +20,11 @@ class TripListWidget extends StatelessWidget {
               : ind % 2 == 0
               ? TripStatus.upcoming
               : TripStatus.active,
-          onTap: () {
-            checkLocationPermission(context);
-            context.navigator.pushNamed(TripDetailScreen.routeName);
+          onTap: () async {
+            await checkLocationPermission(context);
+            navigatorKey.currentState?.context.navigator.pushNamed(
+              TripDetailScreen.routeName,
+            );
           },
         );
       },

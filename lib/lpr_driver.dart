@@ -104,5 +104,5 @@ export 'package:page_flip_builder/page_flip_builder.dart';
 export 'dart:math';
 export 'package:flutter_native_splash/flutter_native_splash.dart';
 export 'package:lpr_driver/common/widget/app_bottom_sheet.dart';
+export 'package:lpr_driver/common/global_data.dart';
 export 'package:lpr_driver/screens/dashboard/trip_detail/marker_screen.dart';
-

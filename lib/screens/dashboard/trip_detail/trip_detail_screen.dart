@@ -26,8 +26,20 @@ class TripDetailScreen extends StatelessWidget {
             loading: state.loader,
             child: Stack(
               children: [
-                /// Map Screen Back Side
-                MarkerScreen(),
+                /// Map Screen
+                GoogleMapsNavigationView(
+                  onViewCreated: context.read<TripDetailCubit>().onViewCreated,
+                  initialCameraPosition: CameraPosition(
+                    target: LatLng(
+                      latitude: GlobalData.latitude,
+                      longitude: GlobalData.longitude,
+                    ),
+                  ),
+                  initialNavigationUIEnabledPreference:
+                      NavigationUIEnabledPreference.disabled,
+                  initialCompassEnabled: false,
+                  initialMapToolbarEnabled: false,
+                ),
 
                 ///Front Layer
                 Column(

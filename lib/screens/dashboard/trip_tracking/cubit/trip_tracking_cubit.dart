@@ -1,5 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:geolocator/geolocator.dart';
 
 part 'trip_tracking_state.dart';
 
@@ -10,6 +9,9 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
   final pageFlipKey = GlobalKey<PageFlipBuilderState>();
 
   final Map<int, Timer> _timers = {};
+  GoogleNavigationViewController? _navigationViewController;
+  StreamSubscription<NavInfoEvent>? _navInfoSubscription;
+  NavInfo? navInfo;
 
   void refresh(TripTrackingState state) {
     if (!isClosed) {
@@ -73,15 +75,9 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
 
   ///---------------------------map navigation---------------------------///
 
-  //==========================
   flipView() {
     refresh(state.copyWith(isMapScreen: !state.isMapScreen));
   }
-
-  GoogleNavigationViewController? _navigationViewController;
-  StreamSubscription<NavInfoEvent>? _navInfoSubscription;
-
-  NavInfo? navInfo;
 
   void onNavigationViewCreated(GoogleNavigationViewController controller) {
     _navigationViewController = controller;
@@ -90,20 +86,9 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
     startNavigation();
   }
 
-  Future<LatLng> getCurrentLocation() async {
-    await checkLocationPermission(navigatorKey.currentState!.context);
-
-    Position position = await Geolocator.getCurrentPosition(
-      locationSettings: LocationSettings(accuracy: LocationAccuracy.high),
-    );
-
-    return LatLng(latitude: position.latitude, longitude: position.longitude);
-  }
-
   Future<void> startNavigation() async {
     try {
       refresh(state.copyWith(loader: true, navError: null));
-
       final termsAccepted = await GoogleMapsNavigator.areTermsAccepted();
       if (!termsAccepted) {
         await GoogleMapsNavigator.showTermsAndConditionsDialog(
@@ -111,7 +96,6 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
           'LPR Driver',
         );
       }
-
       await GoogleMapsNavigator.initializeNavigationSession();
       _setupListeners();
       final userLocation = await getCurrentLocation();
@@ -266,6 +250,8 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
   }
 
   void _clearListeners() {
+    GoogleMapsNavigator.cleanup();
+    _navigationViewController?.clear();
     _navInfoSubscription?.cancel();
     _navInfoSubscription = null;
   }
@@ -274,9 +260,6 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
   Future<void> close() {
     _timers.forEach((_, timer) => timer.cancel());
     _clearListeners();
-    if (state.isNavigationRunning) {
-      GoogleMapsNavigator.cleanup();
-    }
     return super.close();
   }
 }

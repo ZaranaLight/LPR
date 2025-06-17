@@ -6,8 +6,10 @@ class TripDetailCubit extends Cubit<TripDetailState> {
   TripDetailCubit(bool isScheduleScreen) : super(TripDetailState()) {
     refresh(state.copyWith(isScheduleScreen: isScheduleScreen));
     addAllMarkers();
-    _setupInitialCamera();
+    setupInitialCamera();
   }
+
+  GoogleNavigationViewController? _navigationViewController;
 
   void refresh(TripDetailState state) {
     if (!isClosed) {
@@ -19,8 +21,6 @@ class TripDetailCubit extends Cubit<TripDetailState> {
     refresh(state.copyWith(selectedIndex: index));
   }
 
-  ///================ MAP Route ====================
-  GoogleNavigationViewController? _navigationViewController;
 
   final List<MarkerData> _markerDataList = [
     MarkerData(
@@ -50,9 +50,10 @@ class TripDetailCubit extends Cubit<TripDetailState> {
   ];
 
   void onViewCreated(GoogleNavigationViewController controller) {
-    refresh(state.copyWith(markers: _markerDataList));
+    _navigationViewController = controller;
     addAllMarkers();
-    _setupInitialCamera();
+    setupInitialCamera();
+    refresh(state.copyWith(markers: _markerDataList));
   }
 
   Future<void> addAllMarkers() async {
@@ -73,14 +74,14 @@ class TripDetailCubit extends Cubit<TripDetailState> {
             zIndex: 10.0,
           ),
         ]);
-        print('Added ${_markerDataList.length} markers to the map');
+        print('trip detail Added ${_markerDataList.length} markers to the map');
       }
     } catch (e) {
       print('Error adding markers: $e');
     }
   }
 
-  void _setupInitialCamera() async {
+  void setupInitialCamera() async {
     if (_navigationViewController == null || _markerDataList.isEmpty) return;
 
     try {
@@ -97,5 +98,16 @@ class TripDetailCubit extends Cubit<TripDetailState> {
     } catch (e) {
       print('Error setting camera position: $e');
     }
+  }
+
+  void _clearListeners() {
+    GoogleMapsNavigator.cleanup();
+    _navigationViewController?.clear();
+  }
+
+  @override
+  Future<void> close() {
+    _clearListeners();
+    return super.close();
   }
 }
