@@ -1,3 +1,4 @@
+import 'package:lpr_driver/common/global_data.dart';
 import 'package:lpr_driver/lpr_driver.dart';
 import 'package:google_navigation_flutter/google_navigation_flutter.dart'
     as googleMapsNavigator;
@@ -171,6 +172,13 @@ class TripTrackingScreen extends StatelessWidget {
                               googleMapsNavigator
                                   .NavigationUIEnabledPreference
                                   .disabled,
+                          initialCameraPosition: CameraPosition(
+                            target: LatLng(
+                              latitude: GlobalData.latitude,
+                              longitude: GlobalData.longitude,
+                            ),
+                            zoom: 14,
+                          ),
                           initialRotateGesturesEnabled: true,
                         ),
                     backBuilder: (_) => TrackingScreen(),

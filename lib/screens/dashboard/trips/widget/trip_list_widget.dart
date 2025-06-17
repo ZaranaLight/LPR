@@ -10,7 +10,7 @@ class TripListWidget extends StatelessWidget {
       padding: EdgeInsets.only(
         left: Constants.horizontalPadding,
         right: Constants.horizontalPadding,
-        top:Constants.isTablet?5.pw: 8.pw,
+        top: Constants.isTablet ? 5.pw : 8.pw,
         bottom: Constants.safeAreaPadding.bottom + 20.pw,
       ),
 
@@ -22,6 +22,7 @@ class TripListWidget extends StatelessWidget {
               ? TripStatus.upcoming
               : TripStatus.active,
           onTap: () {
+            checkLocationPermission(context);
             context.navigator.pushNamed(TripDetailScreen.routeName);
           },
         );

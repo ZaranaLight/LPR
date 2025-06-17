@@ -1,6 +1,4 @@
-import 'package:google_navigation_flutter/google_navigation_flutter.dart';
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/dashboard/trip_detail/marker_screen.dart';
 
 class TripDetailScreen extends StatelessWidget {
   const TripDetailScreen({super.key});
@@ -26,32 +24,12 @@ class TripDetailScreen extends StatelessWidget {
           backgroundColor: ColorRes.white,
           body: StackedLoader(
             loading: state.loader,
-
             child: Stack(
               children: [
-                GoogleMapsNavigationView(
-                  initialCameraPosition: CameraPosition(
-                    target: LatLng(latitude: 21.2215, longitude: 72.9022),
-                    zoom: 18.0,
-                  ),
-                  onViewCreated: context.read<TripDetailCubit>().onViewCreated,
-                ),
-                // NavigationViewWithMarkers(),
-                // GoogleMapsNavigationView(
-                //   onViewCreated: (controller) {
-                //     context.read<TripDetailCubit>().setController(controller);
-                //   },
-                //
-                //   initialNavigationUIEnabledPreference:
-                //       NavigationUIEnabledPreference.disabled,
-                //   onMarkerClicked: (markerId) {
-                //     // context.read<TripDetailCubit>().selectMarker(markerId);
-                //   },
-                //   onMarkerDrag: (markerId, position) {},
-                //   onMarkerDragEnd: (markerId, position) {},
-                //   onMarkerInfoWindowClicked: (markerId) {},
-                // ),
-                // NavigationViewWithMarkers(),
+                /// Map Screen Back Side
+                MarkerScreen(),
+
+                ///Front Layer
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,7 +69,7 @@ class TripDetailScreen extends StatelessWidget {
 
                         /// Title
                         SizedBox(
-                          width: Constants.isTablet ? 60.h : 30.h,
+                          width: Constants.isTablet ? 60.h : 35.h,
                           child: Center(
                             child: Text(
                               context.l10n?.tripDetails ?? "",

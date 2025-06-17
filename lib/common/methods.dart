@@ -1,4 +1,6 @@
+import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart';
+import 'package:lpr_driver/common/global_data.dart';
 import 'package:lpr_driver/lpr_driver.dart';
 
 void hideKeyboard({BuildContext? context}) {
@@ -65,10 +67,23 @@ Future<void> logoutUser() async {
   await PrefService.removeKey(PrefKeys.isOnBoarding);
 }
 
+Future<LatLng> getCurrentLocation() async {
+  await checkLocationPermission(navigatorKey.currentState!.context);
+
+  Position position = await Geolocator.getCurrentPosition(
+    locationSettings: LocationSettings(accuracy: LocationAccuracy.high),
+  );
+  GlobalData.latitude = position.latitude;
+  GlobalData.longitude = position.longitude;
+
+  return LatLng(latitude: GlobalData.latitude, longitude: GlobalData.longitude);
+}
+
 Future<bool> checkLocationPermission(BuildContext context) async {
   final permission = await Permission.location.request();
   if (!context.mounted) return false;
   if (permission.isGranted || permission.isLimited) {
+    getCurrentLocation();
     return true;
   } else if (permission.isDenied ||
       permission.isPermanentlyDenied ||

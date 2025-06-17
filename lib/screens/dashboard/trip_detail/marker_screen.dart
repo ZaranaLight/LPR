@@ -1,3 +1,4 @@
+import 'package:lpr_driver/common/global_data.dart';
 import 'package:lpr_driver/lpr_driver.dart';
 
 // Copyright 2023 Google LLC
@@ -16,20 +17,16 @@ import 'package:lpr_driver/lpr_driver.dart';
 
 // ignore_for_file: public_member_api_docs
 
-class NavigationViewWithMarkers extends StatefulWidget {
-  const NavigationViewWithMarkers({super.key});
+class MarkerScreen extends StatefulWidget {
+  const MarkerScreen({super.key});
 
   @override
-  _NavigationViewWithMarkersState createState() =>
-      _NavigationViewWithMarkersState();
+  _MarkerScreenState createState() =>
+      _MarkerScreenState();
 }
 
-class _NavigationViewWithMarkersState extends State<NavigationViewWithMarkers> {
+class _MarkerScreenState extends State<MarkerScreen> {
   GoogleNavigationViewController? _controller;
-
-  void zoomToLocation(LatLng target, {double zoom = 14.0}) {
-    _controller?.animateCamera(CameraUpdate.newLatLngZoom(target, zoom));
-  }
 
   // Your list of markers data
   final List<MarkerData> _markerDataList = [
@@ -82,7 +79,7 @@ class _NavigationViewWithMarkersState extends State<NavigationViewWithMarkers> {
             // Customize marker appearance
             consumeTapEvents: false,
             draggable: true,
-            zIndex: 0.1,
+            zIndex: 12.5,
             // Set to true if you want draggable markers
             flat: false,
             visible: true,
@@ -104,7 +101,7 @@ class _NavigationViewWithMarkersState extends State<NavigationViewWithMarkers> {
       await _controller!.moveCamera(
         CameraUpdate.newCameraPosition(
           CameraPosition(
-            zoom: 14.5, // 👈 VERY CLOSE ZOOM
+            zoom: 12.5, // 👈 VERY CLOSE ZOOM
             target: _markerDataList.first.position,
             tilt: 45.0, // optional: for a 3D effect
             bearing: 0.0,
@@ -121,6 +118,12 @@ class _NavigationViewWithMarkersState extends State<NavigationViewWithMarkers> {
     return Scaffold(
       body: GoogleMapsNavigationView(
         onViewCreated: _onViewCreated,
+        initialCameraPosition: CameraPosition(
+          target: LatLng(
+            latitude: GlobalData.latitude,
+            longitude: GlobalData.longitude,
+          ),
+        ),
         initialNavigationUIEnabledPreference:
             NavigationUIEnabledPreference.disabled,
       ),

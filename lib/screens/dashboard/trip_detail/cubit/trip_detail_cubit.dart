@@ -1,16 +1,12 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/dashboard/trip_detail/marker_screen.dart';
 
 part 'trip_detail_state.dart';
 
 class TripDetailCubit extends Cubit<TripDetailState> {
   TripDetailCubit(bool isScheduleScreen) : super(TripDetailState()) {
-    loadMarkers();
     refresh(state.copyWith(isScheduleScreen: isScheduleScreen));
-  }
-
-  void loadMarkers() {
-    final markers = [];
+    addAllMarkers();
+    _setupInitialCamera();
   }
 
   void refresh(TripDetailState state) {
@@ -26,58 +22,58 @@ class TripDetailCubit extends Cubit<TripDetailState> {
   ///================ MAP Route ====================
   GoogleNavigationViewController? _navigationViewController;
 
-  //
-  // final List<MarkerData> _markerDataList = [
-  //   MarkerData(
-  //     id: 'marker1',
-  //     position: LatLng(latitude: 21.2215, longitude: 72.9022),
-  //     title: 'Start Location',
-  //     snippet: 'City by the Bay',
-  //   ),
-  //   MarkerData(
-  //     id: 'marker2',
-  //     position: LatLng(latitude: 21.2099, longitude: 72.8795),
-  //     title: 'Punagam',
-  //     snippet: 'Punagam',
-  //   ),
-  //   MarkerData(
-  //     id: 'marker3',
-  //     position: LatLng(latitude: 21.2100, longitude: 72.8720),
-  //     title: 'Varachha',
-  //     snippet: 'Varachha',
-  //   ),
-  //   MarkerData(
-  //     id: 'marker4',
-  //     position: LatLng(latitude: 21.2364, longitude: 72.8641),
-  //     title: 'Katargam',
-  //     snippet: 'Katargam',
-  //   ),
-  // ];
+  final List<MarkerData> _markerDataList = [
+    MarkerData(
+      id: 'marker1',
+      position: LatLng(latitude: 21.2215, longitude: 72.9022),
+      title: 'Start Location',
+      snippet: 'City by the Bay',
+    ),
+    MarkerData(
+      id: 'marker2',
+      position: LatLng(latitude: 21.2099, longitude: 72.8795),
+      title: 'Punagam',
+      snippet: 'Punagam',
+    ),
+    MarkerData(
+      id: 'marker3',
+      position: LatLng(latitude: 21.2100, longitude: 72.8720),
+      title: 'Varachha',
+      snippet: 'Varachha',
+    ),
+    MarkerData(
+      id: 'marker4',
+      position: LatLng(latitude: 21.2364, longitude: 72.8641),
+      title: 'Katargam',
+      snippet: 'Katargam',
+    ),
+  ];
 
   void onViewCreated(GoogleNavigationViewController controller) {
-    refresh(state.copyWith());
-    _addAllMarkers();
+    refresh(state.copyWith(markers: _markerDataList));
+    addAllMarkers();
     _setupInitialCamera();
   }
 
-  void _addAllMarkers() async {
+  Future<void> addAllMarkers() async {
     if (_navigationViewController == null) return;
 
     try {
-      for (var marker in state.markers) {
+      for (var marker in _markerDataList) {
         await _navigationViewController?.addMarkers([
           MarkerOptions(
-            position: marker.options.position,
+            position: marker.position,
             rotation: 2.0,
             infoWindow: InfoWindow(
-              title: marker.markerId,
-              snippet: marker.markerId,
+              title: marker.title,
+              snippet: marker.snippet,
             ),
             draggable: true,
             visible: true,
             zIndex: 10.0,
           ),
         ]);
+        print('Added ${_markerDataList.length} markers to the map');
       }
     } catch (e) {
       print('Error adding markers: $e');
@@ -85,20 +81,21 @@ class TripDetailCubit extends Cubit<TripDetailState> {
   }
 
   void _setupInitialCamera() async {
-    if (_navigationViewController == null || state.markers.isEmpty) return;
+    if (_navigationViewController == null || _markerDataList.isEmpty) return;
+
     try {
       await _navigationViewController!.moveCamera(
         CameraUpdate.newCameraPosition(
           CameraPosition(
             zoom: 15.5,
-            target: state.markers.first.options.position,
+            target: _markerDataList.first.position,
             tilt: 45.0,
             bearing: 0.0,
           ),
         ),
       );
     } catch (e) {
-      showErrorMsg(e.toString());
+      print('Error setting camera position: $e');
     }
   }
 }

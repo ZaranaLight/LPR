@@ -6,15 +6,15 @@ class TripTrackingState extends Equatable {
   final int? showWaitPopupIndex;
   final bool loader;
   final bool isMapScreen;
-  final List<googleMapsNavigator.NavigationWaypoint> waypoints;
+  final List<NavigationWaypoint> waypoints;
   final bool isNavigationRunning;
-  final googleMapsNavigator.NavInfo? navInfo;
+  final NavInfo? navInfo;
   final String? navError;
 
   TripTrackingState({
     this.isTimeStart = false,
     List<TripStop>? statusList,
-    List<googleMapsNavigator.NavigationWaypoint>? waypoints,
+    List<NavigationWaypoint>? waypoints,
     this.showWaitPopupIndex,
     this.loader = false,
     this.isMapScreen = false,
@@ -62,12 +62,12 @@ class TripTrackingState extends Equatable {
   TripTrackingState copyWith({
     bool? isTimeStart,
     List<TripStop>? statusList,
-    List<googleMapsNavigator.NavigationWaypoint>? waypoints,
+    List<NavigationWaypoint>? waypoints,
     int? showWaitPopupIndex,
     bool? loader,
     bool? isMapScreen,
     bool? isNavigationRunning,
-    googleMapsNavigator.NavInfo? navInfo,
+    NavInfo? navInfo,
     String? navError,
   }) {
     return TripTrackingState(
