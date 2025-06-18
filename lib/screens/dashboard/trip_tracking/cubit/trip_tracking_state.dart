@@ -1,20 +1,14 @@
 part of 'trip_tracking_cubit.dart';
 
 class TripTrackingState extends Equatable {
-  final bool isTimeStart;
   final List<TripStop> statusList;
-  final int? showWaitPopupIndex;
   final bool loader;
   final bool isMapScreen;
-  final bool isNavigationRunning;
 
   TripTrackingState({
-    this.isTimeStart = false,
     List<TripStop>? statusList,
-    this.showWaitPopupIndex,
     this.loader = false,
     this.isMapScreen = false,
-    this.isNavigationRunning = false,
   }) : statusList = statusList ?? _defaultStops;
 
   static final List<TripStop> _defaultStops = [
@@ -53,33 +47,19 @@ class TripTrackingState extends Equatable {
   ];
 
   TripTrackingState copyWith({
-    bool? isTimeStart,
     List<TripStop>? statusList,
-    int? showWaitPopupIndex,
     bool? loader,
     bool? isMapScreen,
-    bool? isNavigationRunning,
   }) {
     return TripTrackingState(
-      isTimeStart: isTimeStart ?? this.isTimeStart,
       statusList: statusList ?? this.statusList,
-      showWaitPopupIndex: showWaitPopupIndex,
       loader: loader ?? this.loader,
       isMapScreen: isMapScreen ?? this.isMapScreen,
-      isNavigationRunning: isNavigationRunning ?? this.isNavigationRunning,
-
     );
   }
 
   @override
-  List<Object?> get props => [
-    loader,
-    isMapScreen,
-    isTimeStart,
-    statusList,
-    showWaitPopupIndex,
-    isNavigationRunning,
-  ];
+  List<Object?> get props => [loader, isMapScreen, statusList];
 
   bool get isSuccessBtnEnable {
     return statusList.every((stop) => stop.status == 3 || stop.status == 4);

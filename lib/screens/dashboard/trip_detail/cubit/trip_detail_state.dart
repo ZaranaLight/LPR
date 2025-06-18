@@ -28,9 +28,5 @@ class TripDetailState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
-    loader,
-    isScheduleScreen,
-    navError,
-  ];
+  List<Object?> get props => [loader, isScheduleScreen, navError];
 }

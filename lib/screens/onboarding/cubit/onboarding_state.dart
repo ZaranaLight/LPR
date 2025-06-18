@@ -2,14 +2,12 @@ part of 'onboarding_cubit.dart';
 
 class OnboardingState extends Equatable {
   final int currentPage;
-
   final List<OnboardingModel> onboardingPages;
 
   static final List<OnboardingModel> defaultPages = [
     OnboardingModel(
       image: AssetRes.onboardingImg,
       title: navigatorKey.currentState?.context.l10n?.seamlessRides ?? "",
-
       description:
           navigatorKey.currentState?.context.l10n?.smartPickupsSaferDropOffs ??
           "",

@@ -5,7 +5,7 @@ class TripsHistoryDetailState extends Equatable {
 
   final bool loader;
 
-  TripsHistoryDetailState copyWith({bool? loader, int? selectedIndex}) {
+  TripsHistoryDetailState copyWith({bool? loader}) {
     return TripsHistoryDetailState(loader: loader ?? this.loader);
   }
 

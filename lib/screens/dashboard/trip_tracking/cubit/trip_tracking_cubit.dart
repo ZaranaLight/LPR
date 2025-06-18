@@ -20,7 +20,6 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
     final updatedList = List<TripStop>.from(state.statusList);
     updatedList[index] = updatedList[index].copyWith(status: newStatus);
     refresh(state.copyWith(statusList: updatedList));
-    refresh(state.copyWith(isTimeStart: true));
     startCountdown(index);
   }
 

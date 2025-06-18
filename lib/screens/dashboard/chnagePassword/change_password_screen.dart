@@ -44,6 +44,7 @@ class ChangePasswordScreen extends StatelessWidget {
                         /// Space
                         10.ph.spaceVertical,
 
+                        ///New Password
                         AppTextField(
                           controller: state.newPasswordController,
                           header: context.l10n?.enterNewPassword,

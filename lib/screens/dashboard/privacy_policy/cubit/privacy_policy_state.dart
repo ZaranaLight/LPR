@@ -5,7 +5,7 @@ class PrivacyPolicyState extends Equatable {
 
   final bool loader;
 
-  PrivacyPolicyState copyWith({bool? loader, int? selectedIndex}) {
+  PrivacyPolicyState copyWith({bool? loader }) {
     return PrivacyPolicyState(loader: loader ?? this.loader);
   }
 

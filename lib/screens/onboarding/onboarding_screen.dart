@@ -24,7 +24,6 @@ class OnboardingScreen extends StatelessWidget {
           final cubit = context.read<OnboardingCubit>();
           return Column(
             children: [
-
               ///Page Indicator
               Flexible(
                 child: PageView.builder(
@@ -53,8 +52,6 @@ class OnboardingScreen extends StatelessWidget {
                   },
                 ),
               ),
-
-
 
               /// Space
               80.ph.spaceVertical,

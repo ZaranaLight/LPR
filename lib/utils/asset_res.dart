@@ -2,7 +2,7 @@ class AssetRes {
   static const _icons = "assets/icons/";
   static const _images = "assets/images/";
 
-  // static const _temp = "assets/temp/";
+  static const _temp = "assets/temp/";
 
   ///__________________________________ icons __________________________________///
   static const errorIcon = "${_icons}error_icon.svg";
@@ -41,7 +41,6 @@ class AssetRes {
   static const appLogo = "${_images}app_logo.png";
   static const splashLogo = "${_images}splash_logo.png";
   static const artworkImg = "${_images}artwork_img.png";
-  static const mapImg = "${_images}map_img.png";
   static const onboardingImg = "${_images}onboarding_img.png";
   static const maskUserImg = "${_images}mask_user.png";
   static const lockImg = "${_images}lock_img.png";
@@ -53,10 +52,9 @@ class AssetRes {
   static const infoImg = "${_images}info_img.png";
   static const phoneImg = "${_images}phone_img.png";
   static const notificationImg = "${_images}notification_img.png";
-  static const swipeImg = "${_images}swipe_img.png";
 
   ///__________________________________ temp __________________________________///
-  // static const productImg1 = "${_temp}product_img_1.png";
+  static const mapImg = "${_temp}map_img.png";
 
   ///__________________________________ fonts __________________________________///
   static const plusJakartaSans = "PlusJakartaSans";

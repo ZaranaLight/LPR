@@ -20,23 +20,26 @@ class TripsScreen extends StatelessWidget {
         return DefaultTabController(
           length: 3,
           child: Scaffold(
-            body: Column(
-              children: [
-                /// AppBar
-                AppBar2(
-                  title: context.l10n?.myTrips ?? "",
-                  onNotificationTap: () => {
-                    context.navigator.pushNamed(NotificationScreen.routeName),
-                  },
-                  tabBarWidget: _buildTabBarContainer(
-                    context,
-                    context.read<TripsCubit>(),
+            body: StackedLoader(
+              loading: state.loader,
+              child: Column(
+                children: [
+                  /// AppBar
+                  AppBar2(
+                    title: context.l10n?.myTrips ?? "",
+                    onNotificationTap: () => {
+                      context.navigator.pushNamed(NotificationScreen.routeName),
+                    },
+                    tabBarWidget: _buildTabBarContainer(
+                      context,
+                      context.read<TripsCubit>(),
+                    ),
                   ),
-                ),
 
-                ///Tab content
-                _buildTabContent(context),
-              ],
+                  ///Tab content
+                  _buildTabContent(context),
+                ],
+              ),
             ),
           ),
         );

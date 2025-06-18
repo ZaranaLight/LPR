@@ -17,88 +17,91 @@ class ScheduleScreen extends StatelessWidget {
     return BlocBuilder<ScheduleCubit, ScheduleState>(
       builder: (context, state) {
         return Scaffold(
-          body: Column(
-            children: [
-              /// AppBar
-              AppBar2(
-                title: context.l10n?.scheduledTrips ?? "",
-                tabBarWidget: SizedBox(
-                  width: 100.w,
-                  child: Wrap(
-                    spacing: 8.pw,
-                    runSpacing: 5.pw,
-                    children: [
-                      appBarButton(
-                        title:
-                            state.rangeStart != null && state.rangeEnd != null
-                            ? formatDateRange(
-                                state.rangeStart!,
-                                state.rangeEnd!,
-                              )
-                            : context.l10n?.mmddyy ?? "",
+          body: StackedLoader(
+            loading: state.loader,
+            child: Column(
+              children: [
+                /// AppBar
+                AppBar2(
+                  title: context.l10n?.scheduledTrips ?? "",
+                  tabBarWidget: SizedBox(
+                    width: 100.w,
+                    child: Wrap(
+                      spacing: 8.pw,
+                      runSpacing: 5.pw,
+                      children: [
+                        appBarButton(
+                          title:
+                              state.rangeStart != null && state.rangeEnd != null
+                              ? formatDateRange(
+                                  state.rangeStart!,
+                                  state.rangeEnd!,
+                                )
+                              : context.l10n?.mmddyy ?? "",
+                          onTap: () {
+                            context
+                                .read<ScheduleCubit>()
+                                .showCustomDateRangePicker(context);
+                          },
+                          isIconShow: true,
+                          isSelectedTab: false,
+                        ),
+
+                        Row(
+                          spacing: 8.pw,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            appBarButton(
+                              title: context.l10n?.amTrips ?? "",
+                              onTap: () {
+                                context.read<ScheduleCubit>().toggleAmTrip();
+                              },
+                              isIconShow: false,
+                              isSelectedTab: state.isAmSelected,
+                            ),
+
+                            appBarButton(
+                              title: context.l10n?.pmTrip ?? "",
+                              onTap: () {
+                                context.read<ScheduleCubit>().togglePmTrip();
+                              },
+                              isIconShow: false,
+                              isSelectedTab: state.isPmSelected,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                /// Space
+                8.ph.spaceVertical,
+
+                /// Trip List
+                Expanded(
+                  child: CustomListView(
+                    itemCount: 20,
+                    padding: EdgeInsets.only(
+                      left: Constants.horizontalPadding,
+                      right: Constants.horizontalPadding,
+                      bottom: Constants.safeAreaPadding.bottom,
+                    ),
+                    itemBuilder: (ctx, ind) {
+                      return TripCell(
                         onTap: () {
-                          context
-                              .read<ScheduleCubit>()
-                              .showCustomDateRangePicker(context);
+                          context.navigator.pushNamed(
+                            TripDetailScreen.routeName,
+                            arguments: true,
+                          );
                         },
-                        isIconShow: true,
-                        isSelectedTab: false,
-                      ),
-
-                      Row(
-                        spacing: 8.pw,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          appBarButton(
-                            title: context.l10n?.amTrips ?? "",
-                            onTap: () {
-                              context.read<ScheduleCubit>().toggleAmTrip();
-                            },
-                            isIconShow: false,
-                            isSelectedTab: state.isAmSelected,
-                          ),
-
-                          appBarButton(
-                            title: context.l10n?.pmTrip ?? "",
-                            onTap: () {
-                              context.read<ScheduleCubit>().togglePmTrip();
-                            },
-                            isIconShow: false,
-                            isSelectedTab: state.isPmSelected,
-                          ),
-                        ],
-                      ),
-                    ],
+                        status: TripStatus.active,
+                      );
+                    },
                   ),
                 ),
-              ),
-
-              /// Space
-              8.ph.spaceVertical,
-
-              /// Trip List
-              Expanded(
-                child: CustomListView(
-                  itemCount: 20,
-                  padding: EdgeInsets.only(
-                    left: Constants.horizontalPadding,
-                    right: Constants.horizontalPadding,
-                    bottom: Constants.safeAreaPadding.bottom,
-                  ),
-                  itemBuilder: (ctx, ind) {
-                    return TripCell(
-                      onTap: () {
-                        context.navigator.pushNamed(
-                          TripDetailScreen.routeName,
-                          arguments: true,
-                        );
-                      },
-                      status: TripStatus.active,
-                    );
-                  },
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },

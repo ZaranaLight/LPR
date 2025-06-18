@@ -12,5 +12,4 @@ class TripDetailCubit extends Cubit<TripDetailState> {
       emit(state.copyWith());
     }
   }
-
 }

@@ -15,8 +15,4 @@ class DashboardCubit extends Cubit<DashboardState> {
   void onTabChanged(int index) {
     refresh(state.copyWith(tabIndex: index));
   }
-
-  void onDrawerTap() {
-    drawerKey.currentState?.openDrawer();
-  }
 }

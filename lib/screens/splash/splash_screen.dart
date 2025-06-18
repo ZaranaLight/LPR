@@ -30,7 +30,6 @@ class SplashScreen extends StatelessWidget {
     Timer(1000.milliseconds, () {
       if (isOnBoarding) {
         if (token.trim().isNotEmpty) {
-        // if (kDebugMode || token.trim().isNotEmpty) {
           context.navigator.pushReplacementNamed(DashboardScreen.routeName);
         } else {
           context.navigator.pushReplacementNamed(LoginScreen.routeName);

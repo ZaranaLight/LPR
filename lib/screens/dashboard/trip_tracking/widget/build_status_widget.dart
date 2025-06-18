@@ -32,7 +32,6 @@ class BuildStatusWidget extends StatelessWidget {
                   textColor: ColorRes.primary2,
                   bgColor: ColorRes.white,
                   height: 48.ph,
-
                   isShowBorder: true,
                 );
               } else if (status == 1) {
