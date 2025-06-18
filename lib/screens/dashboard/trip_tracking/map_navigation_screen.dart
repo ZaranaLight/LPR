@@ -12,12 +12,16 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
   bool _navigationSessionInitialized = false;
 
   @override
-  void dispose() {
-    super.dispose();
-    if (_navigationSessionInitialized) {
-      GoogleMapsNavigator.cleanup();
+  Future<void> dispose() async {
+    try{
+      _navigationViewController?.clear();
+      if(await GoogleMapsNavigator.isInitialized()){
+        GoogleMapsNavigator.cleanup();
+      }
+    }catch(e){
+      debugPrint(e.toString());
     }
-    _navigationViewController?.clear();
+    super.dispose();
   }
 
   @override

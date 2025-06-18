@@ -11,7 +11,6 @@ class TripTrackingState extends Equatable {
   TripTrackingState({
     this.isTimeStart = false,
     List<TripStop>? statusList,
-    List<NavigationWaypoint>? waypoints,
     this.showWaitPopupIndex,
     this.loader = false,
     this.isMapScreen = false,

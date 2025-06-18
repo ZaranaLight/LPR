@@ -67,8 +67,6 @@ Future<void> logoutUser() async {
 }
 
 Future<LatLng> getCurrentLocation() async {
-  await checkLocationPermission(navigatorKey.currentState!.context);
-
   Position position = await Geolocator.getCurrentPosition(
     locationSettings: LocationSettings(accuracy: LocationAccuracy.high),
   );
@@ -82,7 +80,6 @@ Future<bool> checkLocationPermission(BuildContext context) async {
   final permission = await Permission.location.request();
   if (!context.mounted) return false;
   if (permission.isGranted || permission.isLimited) {
-    getCurrentLocation();
     return true;
   } else if (permission.isDenied ||
       permission.isPermanentlyDenied ||

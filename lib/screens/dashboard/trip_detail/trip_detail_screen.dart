@@ -109,7 +109,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
     if (_navigationViewController == null || _markerDataList.isEmpty) return;
 
     try {
-      await _navigationViewController!.moveCamera(
+      await _navigationViewController?.moveCamera(
         CameraUpdate.newCameraPosition(
           CameraPosition(
             zoom: 12.5, // 👈 VERY CLOSE ZOOM

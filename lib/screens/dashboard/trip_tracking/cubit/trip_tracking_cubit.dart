@@ -3,9 +3,7 @@ import 'package:lpr_driver/lpr_driver.dart';
 part 'trip_tracking_state.dart';
 
 class TripTrackingCubit extends Cubit<TripTrackingState> {
-  TripTrackingCubit() : super(TripTrackingState()) {
-    GoogleMapsNavigator.cleanup();
-  }
+  TripTrackingCubit() : super(TripTrackingState());
 
   final ScrollController scrollController = ScrollController();
   final pageFlipKey = GlobalKey<PageFlipBuilderState>();

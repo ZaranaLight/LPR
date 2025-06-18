@@ -58,7 +58,6 @@ class TrackingScreen extends StatelessWidget {
                     onTap: () {
                       if (state.isSuccessBtnEnable) {
                         context.navigator.pop();
-                        context.navigator.pop();
                       }
                     },
                     title: context.l10n?.success ?? "",

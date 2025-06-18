@@ -3,7 +3,10 @@ import 'package:lpr_driver/lpr_driver.dart';
 part 'login_state.dart';
 
 class LoginCubit extends Cubit<LoginState> {
-  LoginCubit() : super(LoginState());
+  LoginCubit() : super(LoginState(
+    userIdText: "test_driver_01@gmail.com",
+    passwordText: "Syed#956175",
+  ));
 
   void refresh(LoginState state) {
     if (!isClosed) {
