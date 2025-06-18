@@ -99,10 +99,8 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
           ),
         ]);
       }
-
-      print('Added ${_markerDataList.length} markers to the map');
     } catch (e) {
-      print('Error adding markers: $e');
+      showErrorMsg(e.toString());
     }
   }
 
@@ -122,7 +120,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
         ),
       );
     } catch (e) {
-      print('Error setting camera position: $e');
+      showErrorMsg(e.toString());
     }
   }
 

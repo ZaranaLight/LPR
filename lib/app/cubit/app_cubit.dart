@@ -16,6 +16,7 @@ class AppCubit extends Cubit<AppState> {
     callApis();
   }
 
+  /// Initializes Language and other settings
   Future<void> changeLanguage(Locale locale) async {
     emit(state.copyWith(locale: locale));
     await PrefService.set(PrefKeys.localLanguage, getLanLocaleToStr(locale));

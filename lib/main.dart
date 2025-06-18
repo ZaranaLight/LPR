@@ -1,13 +1,13 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
 Future<void> main() async {
-  WidgetsBinding widgetsBinding =  WidgetsFlutterBinding.ensureInitialized();
+  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   try {
     await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
     await PrefService.init();
 
-    if(!PrefService.getBool(PrefKeys.isOnBoarding)){
+    if (!PrefService.getBool(PrefKeys.isOnBoarding)) {
       await loadImages();
     }
   } catch (e) {

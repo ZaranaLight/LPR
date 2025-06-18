@@ -13,14 +13,6 @@ class NewPasswordCubit extends Cubit<NewPasswordState> {
     }
   }
 
-  void onNewPasswordChanged(String value) {
-    refresh(state.copyWith(newPassword: value));
-  }
-
-  void onConfirmPasswordChanged(String value) {
-    refresh(state.copyWith(confirmPassword: value));
-  }
-
   void onPwdVisibilityChanged() {
     refresh(state.copyWith(hidePwd: !state.hidePwd));
   }

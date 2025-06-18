@@ -43,6 +43,7 @@ dependencies:
   geolocator: ^14.0.1
   google_navigation_flutter: ^0.6.1
   page_flip_builder: ^0.1.4
+  http: ^1.4.0
 
 
 dev_dependencies:

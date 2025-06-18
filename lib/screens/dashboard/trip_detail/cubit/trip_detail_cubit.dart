@@ -13,7 +13,4 @@ class TripDetailCubit extends Cubit<TripDetailState> {
     }
   }
 
-  void changeTab(int index) {
-    refresh(state.copyWith(selectedIndex: index));
-  }
 }

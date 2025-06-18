@@ -14,7 +14,7 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
   @override
   void dispose() {
     super.dispose();
-    if(_navigationSessionInitialized){
+    if (_navigationSessionInitialized) {
       GoogleMapsNavigator.cleanup();
     }
     _navigationViewController?.clear();
@@ -43,7 +43,7 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
             infoWindow: InfoWindow(
               title: waypoint.title,
               snippet:
-              'Lat: ${waypoint.target!.latitude.toStringAsFixed(4)}, '
+                  'Lat: ${waypoint.target!.latitude.toStringAsFixed(4)}, '
                   'Lng: ${waypoint.target!.longitude.toStringAsFixed(4)}',
             ),
           ),
@@ -51,7 +51,7 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
       }
     } catch (e) {
       // Handle marker addition errors
-      print('Error adding custom markers: $e');
+      showErrorMsg(e.toString());
     }
   }
 
@@ -120,7 +120,6 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
       if (status == NavigationRouteStatus.statusOk) {
         await GoogleMapsNavigator.startGuidance();
 
-
         // Add custom markers if needed (optional)
         await _addCustomMarkers(waypoints);
 
@@ -130,7 +129,6 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
           CameraPerspective.tilted,
         );
         // Set appropriate zoom level to show markers
-
       } else {
         showErrorMsg("Failed to start navigation: Route Status is not OK.");
       }
@@ -162,7 +160,7 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
             return GoogleMapsNavigationView(
               onViewCreated: _onViewCreated,
               initialNavigationUIEnabledPreference:
-              NavigationUIEnabledPreference.disabled,
+                  NavigationUIEnabledPreference.disabled,
               initialCameraPosition: CameraPosition(
                 target: LatLng(
                   latitude: GlobalData.latitude,

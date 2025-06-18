@@ -1,6 +1,5 @@
 import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart';
-import 'package:lpr_driver/common/global_data.dart';
 import 'package:lpr_driver/lpr_driver.dart';
 
 void hideKeyboard({BuildContext? context}) {
@@ -122,7 +121,7 @@ Future<void> loadImage(ImageProvider provider) {
   late final ImageStreamListener listener;
 
   listener = ImageStreamListener(
-        (ImageInfo image, bool sync) {
+    (ImageInfo image, bool sync) {
       debugPrint("Image ${image.debugLabel} finished loading");
       completer.complete();
       stream.removeListener(listener);

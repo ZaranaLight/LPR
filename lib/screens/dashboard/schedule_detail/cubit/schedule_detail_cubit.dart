@@ -10,8 +10,4 @@ class ScheduleDetailCubit extends Cubit<ScheduleDetailState> {
       emit(state.copyWith());
     }
   }
-
-  void changeTab(int index) {
-    refresh(state.copyWith(selectedIndex: index));
-  }
 }

@@ -1,4 +1,3 @@
-import 'package:lpr_driver/common/global_data.dart';
 import 'package:lpr_driver/lpr_driver.dart';
 
 class MyRouteObserver extends NavigatorObserver {

@@ -3,7 +3,7 @@ import 'package:lpr_driver/lpr_driver.dart';
 part 'trip_tracking_state.dart';
 
 class TripTrackingCubit extends Cubit<TripTrackingState> {
-  TripTrackingCubit() : super(TripTrackingState()){
+  TripTrackingCubit() : super(TripTrackingState()) {
     GoogleMapsNavigator.cleanup();
   }
 
@@ -16,10 +16,6 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
     if (!isClosed) {
       emit(state.copyWith());
     }
-  }
-
-  void toggleTimeStart() {
-    refresh(state.copyWith(isTimeStart: !state.isTimeStart));
   }
 
   void updateStatus(int index, int newStatus) {
@@ -64,15 +60,6 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
     final secs = seconds % 60;
     return '${minutes.toString().padLeft(2, '0')}:${secs.toString().padLeft(2, '0')}';
   }
-
-  void toggleNoShowPopup(int index) {
-    final current = state.showWaitPopupIndex;
-    refresh(
-      state.copyWith(showWaitPopupIndex: current == index ? null : index),
-    );
-  }
-
-  ///---------------------------map navigation---------------------------///
 
   flipView() {
     refresh(state.copyWith(isMapScreen: !state.isMapScreen));
