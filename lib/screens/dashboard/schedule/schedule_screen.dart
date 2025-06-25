@@ -95,7 +95,7 @@ class ScheduleScreen extends StatelessWidget {
                             arguments: true,
                           );
                         },
-                        status: TripStatus.active,
+                        // status: TripStatus.active,
                       );
                     },
                   ),

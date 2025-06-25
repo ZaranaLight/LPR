@@ -39,31 +39,85 @@ extension ValidationExt on String {
   }
 }
 
-Color getTripStatusColor(TripStatus status) {
-  switch (status) {
-    case TripStatus.active:
-      return ColorRes.green;
-    case TripStatus.upcoming:
-      return ColorRes.primary2;
-    case TripStatus.completed:
-      return ColorRes.darkGrey;
-    case TripStatus.cancelled:
-      return ColorRes.red2;
+extension TripStatusExtension on String {
+  TripStatus toTripStatus() {
+    switch (toLowerCase()) {
+      case 'upcoming':
+        return TripStatus.upcoming;
+      case 'active':
+        return TripStatus.active;
+      case 'completed':
+        return TripStatus.completed;
+      case 'cancelled':
+        return TripStatus.cancelled;
+      case 'pending':
+        return TripStatus.pending;
+      default:
+        throw Exception('Unknown TripStatus: $this');
+    }
   }
 }
 
-Color getTripStatusOpacityColor(TripStatus status) {
-  switch (status) {
-    case TripStatus.active:
-      return ColorRes.lightGreen;
-    case TripStatus.upcoming:
-      return ColorRes.lightPrimaryColor;
-    case TripStatus.completed:
-      return ColorRes.lightGray3;
-    case TripStatus.cancelled:
-      return ColorRes.lightRed;
+extension TripStatusColorExtension on TripStatus {
+  print(String message) {
+    print('TripStatus: $this, Message: $message');
+  }
+
+  Color get color {
+    switch (this) {
+      case TripStatus.active:
+        return ColorRes.green;
+      case TripStatus.upcoming:
+        return ColorRes.primary2;
+      case TripStatus.completed:
+        return ColorRes.darkGrey;
+      case TripStatus.cancelled:
+        return ColorRes.red2;
+      case TripStatus.pending:
+        return ColorRes.primary2;
+    }
+  }
+
+  Color get opacityColor {
+    switch (this) {
+      case TripStatus.active:
+        return ColorRes.lightGreen;
+      case TripStatus.upcoming:
+        return ColorRes.lightPrimaryColor;
+      case TripStatus.completed:
+        return ColorRes.lightGray3;
+      case TripStatus.cancelled:
+        return ColorRes.lightRed;
+      case TripStatus.pending:
+        return ColorRes.lightPrimaryColor;
+    }
   }
 }
+// Color getTripStatusColor(TripStatus status) {
+//   switch (status) {
+//     case TripStatus.active:
+//       return ColorRes.green;
+//     case TripStatus.upcoming:
+//       return ColorRes.primary2;
+//     case TripStatus.completed:
+//       return ColorRes.darkGrey;
+//     case TripStatus.cancelled:
+//       return ColorRes.red2;
+//   }
+// }
+//
+// Color getTripStatusOpacityColor(TripStatus status) {
+//   switch (status) {
+//     case TripStatus.active:
+//       return ColorRes.lightGreen;
+//     case TripStatus.upcoming:
+//       return ColorRes.lightPrimaryColor;
+//     case TripStatus.completed:
+//       return ColorRes.lightGray3;
+//     case TripStatus.cancelled:
+//       return ColorRes.lightRed;
+//   }
+// }
 
 String capitalizeEnum(dynamic enumValue) {
   final name = enumValue.toString().split('.').last;

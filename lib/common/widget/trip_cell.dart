@@ -1,10 +1,10 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
 class TripCell extends StatelessWidget {
-  final TripStatus? status;
+  final Routes? routesItem;
   final VoidCallback? onTap;
 
-  const TripCell({super.key, this.status = TripStatus.active, this.onTap});
+  const TripCell({super.key, this.onTap, this.routesItem});
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +40,7 @@ class TripCell extends StatelessWidget {
                     /// School Name
                     Expanded(
                       child: Text(
-                        "Dominion Day School",
+                        routesItem?.driverName ?? "",
                         style: styleW700S20.copyWith(color: ColorRes.black2),
                       ),
                     ),
@@ -52,19 +52,19 @@ class TripCell extends StatelessWidget {
                         vertical: 5.ph,
                       ),
                       decoration: BoxDecoration(
-                        color: getTripStatusOpacityColor(
-                          status ?? TripStatus.upcoming,
-                        ),
+                        color: routesItem?.tripStatus
+                            ?.toLowerCase()
+                            .toTripStatus()
+                            .opacityColor,
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        capitalizeEnum(
-                          status?.name ?? TripStatus.upcoming.name,
-                        ),
+                        capitalizeEnum(routesItem?.tripStatus),
                         style: styleW400S12.copyWith(
-                          color: getTripStatusColor(
-                            status ?? TripStatus.upcoming,
-                          ),
+                          color: routesItem?.tripStatus
+                              ?.toLowerCase()
+                              .toTripStatus()
+                              .color,
                         ),
                       ),
                     ),
@@ -90,7 +90,7 @@ class TripCell extends StatelessWidget {
 
                     /// Time Text
                     Text(
-                      "6:13 AM",
+                      routesItem?.driverStartTime.toString() ?? "",
                       style: styleW400S16.copyWith(
                         color: ColorRes.gray,
                         height: 0,
@@ -128,7 +128,7 @@ class TripCell extends StatelessWidget {
                         borderRadius: BorderRadius.circular(50.pw),
                       ),
                       child: Text(
-                        context.l10n?.am ?? "",
+                        routesItem?.timeframe?.toUpperCase() ?? "",
                         style: styleW400S12.copyWith(
                           color: ColorRes.darkBlue,
                           height: 0,
@@ -157,7 +157,7 @@ class TripCell extends StatelessWidget {
 
                     /// Students Text
                     Text(
-                      "7 ${context.l10n?.students}",
+                      "${routesItem?.students?.length} ${context.l10n?.students}",
                       style: styleW400S16.copyWith(
                         color: ColorRes.greyShade2,
                         height: 0,

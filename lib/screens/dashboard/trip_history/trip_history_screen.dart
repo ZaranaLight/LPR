@@ -89,7 +89,7 @@ class TripHistoryScreen extends StatelessWidget {
                           TripsHistoryDetailScreen.routeName,
                         );
                       },
-                      status: TripStatus.upcoming,
+                      // status: TripStatus.upcoming,
                     );
                   },
                 ),

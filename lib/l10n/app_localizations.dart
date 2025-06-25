@@ -699,6 +699,12 @@ abstract class AppLocalizations {
   /// **'Estimated arrival at school: 8:45 AM'**
   String get estimatesArrivalAtSchool;
 
+  /// No description provided for @dataNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Data Found'**
+  String get dataNotFound;
+
   /// No description provided for @success.
   ///
   /// In en, this message translates to:

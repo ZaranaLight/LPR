@@ -312,5 +312,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get estimatesArrivalAtSchool => 'Estimated arrival at school: 8:45 AM';
 
   @override
+  String get dataNotFound => 'No Data Found';
+
+  @override
   String get success => 'Success';
 }

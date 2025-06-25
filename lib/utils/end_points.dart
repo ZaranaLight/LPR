@@ -9,4 +9,6 @@ class EndPoints {
   static const changePasswordRequest = "${baseUrl}auth/change-password-request";
   static const verifyPasswordOTP = "${baseUrl}auth/verify-password-otp";
   static const changePassword = "${baseUrl}auth/change-password";
+  //================== dashboard
+  static const myTripsApi = "${baseUrl}routes/listForDriver";
 }

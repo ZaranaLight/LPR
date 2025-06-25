@@ -4,8 +4,8 @@ part 'login_state.dart';
 
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit() : super(LoginState(
-    userIdText: "test_driver_01@gmail.com",
-    passwordText: "Syed#956175",
+    userIdText: "rupeshoffice6@gmail.com",
+    passwordText: "\$?T2VVwjn??5",
   ));
 
   void refresh(LoginState state) {

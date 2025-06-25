@@ -1,5 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/dashboard/notification/notification_screen.dart';
 
 class TripsScreen extends StatelessWidget {
   const TripsScreen({super.key});
@@ -95,6 +94,18 @@ class TripsScreen extends StatelessWidget {
                       tabContext,
                     ).animateTo(index); // optional sync
                     provider.changeTab(index);
+                    provider.setTimeFrame(
+                      index == 0
+                          ? TripLoadType.all.name
+                          : index == 1
+                          ? TripLoadType.am.name
+                          : TripLoadType.pm.name,
+                    );
+                    provider.setLoadType(
+                      index == 0
+                          ? TripLoadType.today.name
+                          : TripLoadType.all.name,
+                    );
                   },
                   child: _tabWidget(text, isSelected, context, tabWidth[index]),
                 );
