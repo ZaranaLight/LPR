@@ -4,29 +4,34 @@ class TripDetailState extends Equatable {
   const TripDetailState({
     this.loader = false,
     this.isScheduleScreen = false,
-    this.isNavigationRunning = false,
-    this.navError,
+    this.timeframe = "",
+    this.studentsList = const [],
   });
 
   final bool loader;
   final bool isScheduleScreen;
-  final String? navError;
-  final bool isNavigationRunning;
+  final String timeframe;
+  final List<Students> studentsList;
 
   TripDetailState copyWith({
     bool? loader,
     bool? isScheduleScreen,
-    String? navError,
-    bool? isNavigationRunning,
+    String? timeframe,
+    List<Students>? studentsList,
   }) {
     return TripDetailState(
       loader: loader ?? this.loader,
       isScheduleScreen: isScheduleScreen ?? this.isScheduleScreen,
-      navError: navError ?? this.navError,
-      isNavigationRunning: isNavigationRunning ?? this.isNavigationRunning,
+      studentsList: studentsList ?? this.studentsList,
+      timeframe: timeframe ?? this.timeframe,
     );
   }
 
   @override
-  List<Object?> get props => [loader, isScheduleScreen, navError];
+  List<Object?> get props => [
+    loader,
+    isScheduleScreen,
+    studentsList,
+    timeframe,
+  ];
 }

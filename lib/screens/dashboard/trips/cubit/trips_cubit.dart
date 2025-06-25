@@ -33,6 +33,10 @@ class TripsCubit extends Cubit<TripsState> {
     await getMyTripsAPI(showLoader: true);
   }
 
+  setSelectedTripIndex(int tripIndex) async {
+    refresh(state.copyWith(tripIndex: tripIndex));
+  }
+
   Future<void> refreshMyTripsApi(BuildContext context) async {
     refresh(state.copyWith(routesList: state.routesList));
   }
@@ -42,6 +46,7 @@ class TripsCubit extends Cubit<TripsState> {
       if (showLoader) {
         refresh(state.copyWith(loader: true));
       }
+
       final model = await MyTripsApi.getMyTripsAPI(
         loadType: state.loadType,
         timeFrame: state.timeframe,

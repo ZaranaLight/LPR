@@ -1,4 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:lpr_driver/screens/dashboard/trip_detail/model/trip_detail_args.dart';
 
 class TripListWidget extends StatelessWidget {
   const TripListWidget({super.key});
@@ -26,6 +27,11 @@ class TripListWidget extends StatelessWidget {
                 await checkLocationPermission(context);
                 navigatorKey.currentState?.context.navigator.pushNamed(
                   TripDetailScreen.routeName,
+                  arguments: TripDetailArgs(
+                    studentsList: state.routesList[ind].students ?? [],
+                    timeFrame: state.timeframe,
+                    isScheduleScreen: false,
+                  ),
                 );
               },
             );

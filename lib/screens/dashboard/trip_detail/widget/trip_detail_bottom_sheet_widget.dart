@@ -1,13 +1,18 @@
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:lpr_driver/screens/dashboard/trip_detail/widget/destination_flag_widget.dart';
 
 class TripDetailBottomSheetWidget extends StatelessWidget {
   final int index;
   final VoidCallback onTapPickUp;
+  final Students? student;
+  final int? totalStudents;
 
   const TripDetailBottomSheetWidget({
     super.key,
     required this.index,
     required this.onTapPickUp,
+    this.student,
+    this.totalStudents,
   });
 
   @override
@@ -20,7 +25,10 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
           left: Constants.isTablet ? 21.pw : 37.pw,
           top: index == 0 ? 6.pw : 0,
           child: VerticalDashedLine(
-            height: index + 1 == 10 ? 10 : (20 * contentCellHeight) - 10,
+            height: /*index + 1 == totalStudents
+                ? 10
+                : */
+                (20 * contentCellHeight) - 10,
             color: ColorRes.greyShade8,
           ),
         ),
@@ -40,26 +48,25 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
                       ///Circle Number
                       Container(
                         margin: EdgeInsets.symmetric(vertical: 6.pw),
-                        child: Container(
-                          width: Constants.isTablet ? 14.pw : 28.pw,
-                          height: Constants.isTablet ? 14.pw : 28.pw,
-                          decoration: BoxDecoration(
-                            color: index + 1 == 10
-                                ? ColorRes.black2
-                                : ColorRes.primary2,
-                            borderRadius: BorderRadius.circular(9999.pw),
-                          ),
-                          child: Center(
-                            child: index + 1 == 10
-                                ? SvgAsset(
-                                    imagePath: AssetRes.finalDestinationIcon,
-                                  )
-                                : Text(
-                                    (index + 1).toString(),
-                                    style: styleW400S16.copyWith(
-                                      color: ColorRes.white,
-                                    ),
-                                  ),
+                        width: Constants.isTablet ? 14.pw : 28.pw,
+                        height: Constants.isTablet ? 14.pw : 28.pw,
+                        decoration: BoxDecoration(
+                          color: /*index + 1 == totalStudents
+                              ? ColorRes.black2
+                              :*/
+                              ColorRes.primary2,
+                          borderRadius: BorderRadius.circular(9999.pw),
+                        ),
+                        child: Center(
+                          child: /*index + 1 == totalStudents
+                              ? SvgAsset(
+                                  imagePath: AssetRes.finalDestinationIcon,
+                                )
+                              :*/ Text(
+                            (index + 1).toString(),
+                            style: styleW400S16.copyWith(
+                              color: ColorRes.white,
+                            ),
                           ),
                         ),
                       ),
@@ -70,7 +77,7 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
                           : 16.pw.spaceHorizontal,
 
                       /// Trip Details
-                      StudentTripDetailCell(),
+                      StudentTripDetailCell(student: student),
 
                       /// Space
                       20.pw.spaceHorizontal,
@@ -102,7 +109,9 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
 }
 
 class StudentTripDetailCell extends StatelessWidget {
-  const StudentTripDetailCell({super.key});
+  final Students? student;
+
+  const StudentTripDetailCell({super.key, this.student});
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +126,7 @@ class StudentTripDetailCell extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    "Ronald Richardsona",
+                    student?.studentName ?? "",
                     style: styleW500S20.copyWith(color: ColorRes.black2),
                   ),
                 ),
@@ -138,7 +147,9 @@ class StudentTripDetailCell extends StatelessWidget {
                   ),
                   child: Center(
                     child: Text(
-                      context.l10n?.pickup ?? "",
+                      student?.timeframe == "am"
+                          ? context.l10n?.pickup ?? ""
+                          : context.l10n?.dropOff ?? "",
                       style: styleW400S14.copyWith(color: ColorRes.primary2),
                     ),
                   ),
@@ -178,7 +189,9 @@ class StudentTripDetailCell extends StatelessWidget {
 
                 /// Time
                 Text(
-                  "8:00 AM",
+                  student?.timeframe == "am"
+                      ? student?.pickupTime?.toAmPmTime() ?? ""
+                      : student?.dropoffTime?.toAmPmTime() ?? "",
                   style: styleW400S14.copyWith(color: ColorRes.greyShade6),
                 ),
               ],

@@ -3,6 +3,7 @@ part of 'trips_cubit.dart';
 class TripsState extends Equatable {
   const TripsState({
     this.loader = false,
+    this.tripIndex = 0,
     this.selectedIndex = 0,
     this.previousIndex = 0,
     this.loadType = "",
@@ -15,6 +16,7 @@ class TripsState extends Equatable {
   });
 
   final bool loader;
+  final int tripIndex;
   final int selectedIndex;
   final int previousIndex;
   final String loadType;
@@ -28,6 +30,7 @@ class TripsState extends Equatable {
   TripsState copyWith({
     bool? loader,
     int? selectedIndex,
+    int? tripIndex,
     int? previousIndex,
     String? loadType,
     String? timeframe,
@@ -39,10 +42,11 @@ class TripsState extends Equatable {
   }) {
     return TripsState(
       loader: loader ?? this.loader,
-      routesList: routesList ?? this.routesList,
+      tripIndex: tripIndex ?? this.tripIndex,
       routesRecordsIds: routesRecordsIds ?? this.routesRecordsIds,
       selectedIndex: selectedIndex ?? this.selectedIndex,
       loadType: loadType ?? this.loadType,
+      routesList: routesList ?? this.routesList,
       timeframe: timeframe ?? this.timeframe,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
@@ -54,6 +58,7 @@ class TripsState extends Equatable {
   @override
   List<Object?> get props => [
     loader,
+    tripIndex,
     selectedIndex,
     previousIndex,
     routesList,

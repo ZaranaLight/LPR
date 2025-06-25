@@ -93,31 +93,19 @@ extension TripStatusColorExtension on TripStatus {
     }
   }
 }
-// Color getTripStatusColor(TripStatus status) {
-//   switch (status) {
-//     case TripStatus.active:
-//       return ColorRes.green;
-//     case TripStatus.upcoming:
-//       return ColorRes.primary2;
-//     case TripStatus.completed:
-//       return ColorRes.darkGrey;
-//     case TripStatus.cancelled:
-//       return ColorRes.red2;
-//   }
-// }
-//
-// Color getTripStatusOpacityColor(TripStatus status) {
-//   switch (status) {
-//     case TripStatus.active:
-//       return ColorRes.lightGreen;
-//     case TripStatus.upcoming:
-//       return ColorRes.lightPrimaryColor;
-//     case TripStatus.completed:
-//       return ColorRes.lightGray3;
-//     case TripStatus.cancelled:
-//       return ColorRes.lightRed;
-//   }
-// }
+
+extension TimeFormatExtension on String {
+  /// Converts a string like "07:15:00" into "07:15 AM" or "07:15 PM"
+  String toAmPmTime() {
+    try {
+      final parsedTime = DateFormat("HH:mm:ss").parse(this);
+      return DateFormat("hh:mm a").format(parsedTime); // 12-hr format
+    } catch (e) {
+      return this; // fallback in case of error
+    }
+  }
+}
+
 
 String capitalizeEnum(dynamic enumValue) {
   final name = enumValue.toString().split('.').last;

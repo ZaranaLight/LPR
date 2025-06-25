@@ -53,6 +53,7 @@ class AssetRes {
   static const infoImg = "${_images}info_img.png";
   static const phoneImg = "${_images}phone_img.png";
   static const notificationImg = "${_images}notification_img.png";
+  static const finalFlagImg = "${_images}final_flag.png";
 
   ///__________________________________ temp __________________________________///
   static const mapImg = "${_temp}map_img.png";

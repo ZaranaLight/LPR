@@ -20,6 +20,8 @@ class MyTripsApi {
         url: EndPoints.myTripsApi,
         body: body,
       );
+      print(response?.statusCode);
+      print(response?.body);
       if (response != null) {
         if (response.statusCode == 200 || response.statusCode == 201) {
           return appResponse2FromJson<MyTripsModelClass>(

@@ -1,4 +1,6 @@
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:lpr_driver/screens/dashboard/trip_detail/model/trip_detail_args.dart';
+import 'package:lpr_driver/screens/dashboard/trip_detail/widget/destination_flag_widget.dart';
 
 class TripDetailScreen extends StatefulWidget {
   const TripDetailScreen({super.key});
@@ -6,9 +8,12 @@ class TripDetailScreen extends StatefulWidget {
   static const routeName = "trip_detail";
 
   static Widget builder(BuildContext context) {
-    final bool isScheduleScreen = context.args == true;
+    final argsModel = context.args is TripDetailArgs
+        ? context.args as TripDetailArgs
+        : null;
+
     return BlocProvider<TripDetailCubit>(
-      create: (c) => TripDetailCubit(isScheduleScreen),
+      create: (c) => TripDetailCubit(argsModel),
       child: TripDetailScreen(),
     );
   }
@@ -288,23 +293,45 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                                           // Optional: makes scrollbar always visible
                                           trackColor: ColorRes.greyShade9,
                                           radius: Radius.circular(20.pw),
-                                          child: CustomListView(
-                                            itemCount: 10,
-                                            controller: scrollController,
-                                            separatorBuilder: (context, index) {
-                                              return Container(
-                                                width: double.infinity,
-                                              );
-                                            },
-                                            itemBuilder: (context, index) {
-                                              return TripDetailBottomSheetWidget(
-                                                index: index,
-                                                onTapPickUp: () {
-                                                  context.navigator
-                                                      .pushReplacementNamed(
-                                                        TripTrackingScreen
-                                                            .routeName,
+                                          child: Builder(
+                                            builder: (context) {
+                                              return CustomListView(
+                                                itemCount:
+                                                    state.studentsList.length +
+                                                    1,
+                                                controller: scrollController,
+                                                separatorBuilder:
+                                                    (context, index) {
+                                                      return Container(
+                                                        width: double.infinity,
                                                       );
+                                                    },
+                                                itemBuilder: (context, index) {
+                                                  if (index <
+                                                      state
+                                                          .studentsList
+                                                          .length) {
+                                                    return TripDetailBottomSheetWidget(
+                                                      index: index,
+                                                      student: state
+                                                          .studentsList[index],
+                                                      totalStudents: state
+                                                          .studentsList
+                                                          .length,
+                                                      onTapPickUp: () {
+                                                        context.navigator
+                                                            .pushReplacementNamed(
+                                                              TripTrackingScreen
+                                                                  .routeName,
+                                                            );
+                                                      },
+                                                    );
+                                                  } else {
+                                                    return DestinationFlagWidget(
+                                                      timeFrame:
+                                                          state.timeframe,
+                                                    );
+                                                  }
                                                 },
                                               );
                                             },
