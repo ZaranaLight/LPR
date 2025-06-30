@@ -315,5 +315,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataNotFound => 'No Data Found';
 
   @override
+  String get startDestination => 'Start Destination';
+
+  @override
+  String get finalDestination => 'Final Destination';
+
+  @override
   String get success => 'Success';
 }

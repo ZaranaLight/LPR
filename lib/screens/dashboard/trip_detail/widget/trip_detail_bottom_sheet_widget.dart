@@ -21,17 +21,29 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
     return Stack(
       children: [
         ///Dashed Line
-        Positioned(
-          left: Constants.isTablet ? 21.pw : 37.pw,
-          top: index == 0 ? 6.pw : 0,
-          child: VerticalDashedLine(
-            height: /*index + 1 == totalStudents
-                ? 10
-                : */
-                (20 * contentCellHeight) - 10,
-            color: ColorRes.greyShade8,
+
+        ///Dashed Line For AM
+        if (student?.timeframe == TripLoadType.am.name)
+          Positioned(
+            left: Constants.isTablet ? 21.pw : 37.pw,
+            top: index == 0 ? 6.pw : 0,
+            child: VerticalDashedLine(
+              height: (20 * contentCellHeight) - 10,
+              color: ColorRes.greyShade8,
+            ),
           ),
-        ),
+
+        ///Dashed Line For PM
+        if (student?.timeframe == TripLoadType.pm.name &&
+            index != totalStudents! - 1)
+          Positioned(
+            left: Constants.isTablet ? 21.pw : 37.pw,
+            top: index == 0 ? 6.pw : 0,
+            child: VerticalDashedLine(
+              height: (20 * contentCellHeight) - 10,
+              color: ColorRes.greyShade8,
+            ),
+          ),
 
         /// Content Cell
         Material(
@@ -47,7 +59,7 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
                     children: [
                       ///Circle Number
                       Container(
-                        margin: EdgeInsets.symmetric(vertical: 6.pw),
+                        margin: EdgeInsets.symmetric(vertical: 1.pw),
                         width: Constants.isTablet ? 14.pw : 28.pw,
                         height: Constants.isTablet ? 14.pw : 28.pw,
                         decoration: BoxDecoration(
@@ -58,15 +70,9 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
                           borderRadius: BorderRadius.circular(9999.pw),
                         ),
                         child: Center(
-                          child: /*index + 1 == totalStudents
-                              ? SvgAsset(
-                                  imagePath: AssetRes.finalDestinationIcon,
-                                )
-                              :*/ Text(
+                          child: Text(
                             (index + 1).toString(),
-                            style: styleW400S16.copyWith(
-                              color: ColorRes.white,
-                            ),
+                            style: styleW400S16.copyWith(color: ColorRes.white),
                           ),
                         ),
                       ),
@@ -176,7 +182,9 @@ class StudentTripDetailCell extends StatelessWidget {
                 8.pw.spaceHorizontal,
                 Expanded(
                   child: Text(
-                    "2.5 miles • 8 mins to next stop",
+                    student?.timeframe == "am"
+                        ? student?.pickupAddress ?? ""
+                        : student?.dropoffAddress ?? "",
                     style: styleW400S14.copyWith(
                       color: ColorRes.greyShade6,
                       height: 0,

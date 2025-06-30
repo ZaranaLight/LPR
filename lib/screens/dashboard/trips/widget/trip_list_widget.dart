@@ -24,6 +24,7 @@ class TripListWidget extends StatelessWidget {
             return TripCell(
               routesItem: state.routesList[ind],
               onTap: () async {
+
                 await checkLocationPermission(context);
                 navigatorKey.currentState?.context.navigator.pushNamed(
                   TripDetailScreen.routeName,
@@ -31,6 +32,10 @@ class TripListWidget extends StatelessWidget {
                     studentsList: state.routesList[ind].students ?? [],
                     timeFrame: state.timeframe,
                     isScheduleScreen: false,
+                    isFinalDestinationSelected:
+                        state.routesList[ind].timeframe == TripLoadType.am.name
+                        ? false
+                        : true,
                   ),
                 );
               },

@@ -11,6 +11,7 @@ class TripDetailCubit extends Cubit<TripDetailState> {
           isScheduleScreen: argsModel.isScheduleScreen,
           studentsList: argsModel.studentsList,
           timeframe: argsModel.timeFrame,
+          isFinalDestinationSelected: argsModel.isFinalDestinationSelected,
         ),
       );
     }

@@ -705,6 +705,18 @@ abstract class AppLocalizations {
   /// **'No Data Found'**
   String get dataNotFound;
 
+  /// No description provided for @startDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Destination'**
+  String get startDestination;
+
+  /// No description provided for @finalDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Final Destination'**
+  String get finalDestination;
+
   /// No description provided for @success.
   ///
   /// In en, this message translates to:

@@ -280,7 +280,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                                           ? 5.ph.spaceVertical
                                           : 22.ph.spaceVertical,
 
-                                      ///Spa
+                                      ///Student List
                                       Expanded(
                                         child: RawScrollbar(
                                           controller: scrollController,
@@ -289,8 +289,6 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                                               : 8.pw,
                                           interactive: true,
                                           thumbVisibility: true,
-
-                                          // Optional: makes scrollbar always visible
                                           trackColor: ColorRes.greyShade9,
                                           radius: Radius.circular(20.pw),
                                           child: Builder(
@@ -307,30 +305,60 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                                                       );
                                                     },
                                                 itemBuilder: (context, index) {
-                                                  if (index <
-                                                      state
-                                                          .studentsList
-                                                          .length) {
-                                                    return TripDetailBottomSheetWidget(
-                                                      index: index,
-                                                      student: state
-                                                          .studentsList[index],
-                                                      totalStudents: state
-                                                          .studentsList
-                                                          .length,
-                                                      onTapPickUp: () {
-                                                        context.navigator
-                                                            .pushReplacementNamed(
-                                                              TripTrackingScreen
-                                                                  .routeName,
-                                                            );
-                                                      },
-                                                    );
+                                                  if (state
+                                                      .isFinalDestinationSelected) {
+                                                    if (index == 0) {
+                                                      // Show DestinationFlagWidget at the top
+                                                      return DestinationFlagWidget(
+                                                        students: state
+                                                            .studentsList[index],
+                                                      );
+                                                    } else {
+                                                      final studentIndex =
+                                                          index - 1;
+                                                      return TripDetailBottomSheetWidget(
+                                                        index: studentIndex,
+                                                        student: state
+                                                            .studentsList[studentIndex],
+                                                        totalStudents: state
+                                                            .studentsList
+                                                            .length,
+                                                        onTapPickUp: () {
+                                                          context.navigator
+                                                              .pushReplacementNamed(
+                                                                TripTrackingScreen
+                                                                    .routeName,
+                                                              );
+                                                        },
+                                                      );
+                                                    }
                                                   } else {
-                                                    return DestinationFlagWidget(
-                                                      timeFrame:
-                                                          state.timeframe,
-                                                    );
+                                                    if (index <
+                                                        state
+                                                            .studentsList
+                                                            .length) {
+                                                      return TripDetailBottomSheetWidget(
+                                                        index: index,
+                                                        student: state
+                                                            .studentsList[index],
+                                                        totalStudents: state
+                                                            .studentsList
+                                                            .length,
+                                                        onTapPickUp: () {
+                                                          context.navigator
+                                                              .pushReplacementNamed(
+                                                                TripTrackingScreen
+                                                                    .routeName,
+                                                              );
+                                                        },
+                                                      );
+                                                    } else {
+                                                      // Show at the bottom
+                                                      return DestinationFlagWidget(
+                                                        students: state
+                                                            .studentsList[index - 1],
+                                                      );
+                                                    }
                                                   }
                                                 },
                                               );

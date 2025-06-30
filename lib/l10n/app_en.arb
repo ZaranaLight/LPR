@@ -101,5 +101,7 @@
   "pageNotFound": "Page Not Found",
   "estimatesArrivalAtSchool": "Estimated arrival at school: 8:45 AM",
   "dataNotFound": "No Data Found",
+  "startDestination": "Start Destination",
+  "finalDestination": "Final Destination",
   "success": "Success"
 }
