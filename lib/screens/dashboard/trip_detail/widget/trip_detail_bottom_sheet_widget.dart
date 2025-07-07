@@ -1,10 +1,9 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/dashboard/trip_detail/widget/destination_flag_widget.dart';
 
 class TripDetailBottomSheetWidget extends StatelessWidget {
   final int index;
   final VoidCallback onTapPickUp;
-  final Students? student;
+  final Student? student;
   final int? totalStudents;
 
   const TripDetailBottomSheetWidget({
@@ -17,7 +16,7 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double contentCellHeight = 16.pw;
+    final double contentCellHeight = 300.ph;
     return Stack(
       children: [
         ///Dashed Line
@@ -28,7 +27,7 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
             left: Constants.isTablet ? 21.pw : 37.pw,
             top: index == 0 ? 6.pw : 0,
             child: VerticalDashedLine(
-              height: (20 * contentCellHeight) - 10,
+              height: contentCellHeight,
               color: ColorRes.greyShade8,
             ),
           ),
@@ -40,7 +39,7 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
             left: Constants.isTablet ? 21.pw : 37.pw,
             top: index == 0 ? 6.pw : 0,
             child: VerticalDashedLine(
-              height: (20 * contentCellHeight) - 10,
+              height: contentCellHeight,
               color: ColorRes.greyShade8,
             ),
           ),
@@ -78,9 +77,7 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
                       ),
 
                       /// Space
-                      Constants.isTablet
-                          ? 11.pw.spaceHorizontal
-                          : 16.pw.spaceHorizontal,
+                      Constants.isTablet ? 11.pw.spaceHorizontal : 16.pw.spaceHorizontal,
 
                       /// Trip Details
                       StudentTripDetailCell(student: student),
@@ -95,12 +92,7 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
               /// Divider
               Container(
                 color: ColorRes.primary2,
-
-                margin: EdgeInsets.only(
-                  left: 80,
-                  right: Constants.horizontalPadding,
-                ),
-
+                margin: EdgeInsets.only(left: 80, right: Constants.horizontalPadding),
                 child: Divider(color: ColorRes.borderColor, height: 0),
               ),
 
@@ -115,7 +107,7 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
 }
 
 class StudentTripDetailCell extends StatelessWidget {
-  final Students? student;
+  final Student? student;
 
   const StudentTripDetailCell({super.key, this.student});
 
@@ -153,9 +145,7 @@ class StudentTripDetailCell extends StatelessWidget {
                   ),
                   child: Center(
                     child: Text(
-                      student?.timeframe == "am"
-                          ? context.l10n?.pickup ?? ""
-                          : context.l10n?.dropOff ?? "",
+                      student?.timeframe == "am" ? context.l10n?.pickup ?? "" : context.l10n?.dropOff ?? "",
                       style: styleW400S14.copyWith(color: ColorRes.primary2),
                     ),
                   ),
@@ -182,9 +172,7 @@ class StudentTripDetailCell extends StatelessWidget {
                 8.pw.spaceHorizontal,
                 Expanded(
                   child: Text(
-                    student?.timeframe == "am"
-                        ? student?.pickupAddress ?? ""
-                        : student?.dropoffAddress ?? "",
+                    student?.timeframe == "am" ? student?.pickupAddress ?? "" : student?.dropOffAddress ?? "",
                     style: styleW400S14.copyWith(
                       color: ColorRes.greyShade6,
                       height: 0,
@@ -197,9 +185,7 @@ class StudentTripDetailCell extends StatelessWidget {
 
                 /// Time
                 Text(
-                  student?.timeframe == "am"
-                      ? student?.pickupTime?.toAmPmTime() ?? ""
-                      : student?.dropoffTime?.toAmPmTime() ?? "",
+                  student?.timeframe == "am" ? student?.pickupTime?.toAmPmTime() ?? "" : student?.dropOffTime?.toAmPmTime() ?? "",
                   style: styleW400S14.copyWith(color: ColorRes.greyShade6),
                 ),
               ],

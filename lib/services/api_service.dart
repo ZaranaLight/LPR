@@ -106,6 +106,40 @@ class ApiService {
     return null;
   }
 
+  static Future<http.Response?> patchApi({
+    required String url,
+    Map<String, String>? header,
+    dynamic body,
+  }) async {
+    try {
+      header = header ?? appHeader();
+      header.addAll({
+        "Content-Type": "application/json",
+        "client-platform": "android",
+      });
+      debugPrint("Url = $url");
+      debugPrint("Header = $header");
+      debugPrint("Body = $body");
+
+      if (body is Map) {
+        body = jsonEncode(body);
+      }
+      final response = await http.patch(
+        Uri.parse(url),
+        headers: header,
+        body: body,
+      );
+      bool isExpired = await isTokenExpire(response);
+      handleError(response);
+      if (!isExpired) {
+        return response;
+      }
+    } catch (e) {
+      debugPrint(e.toString());
+    }
+    return null;
+  }
+
   static Future<http.Response?> deleteApi({
     required String url,
     Map<String, String>? header,

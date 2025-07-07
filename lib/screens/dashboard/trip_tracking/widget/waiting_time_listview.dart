@@ -2,20 +2,23 @@ import 'package:lpr_driver/lpr_driver.dart';
 import 'package:lpr_driver/screens/dashboard/trip_tracking/widget/build_status_widget.dart';
 
 class WaitingTimeListview extends StatelessWidget {
-  const WaitingTimeListview({super.key});
+  final Routes routeData;
+
+  const WaitingTimeListview({
+    super.key,
+    required this.routeData,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return
-    /// Listview Builder
-    BlocBuilder<TripTrackingCubit, TripTrackingState>(
+    return BlocBuilder<TripTrackingCubit, TripTrackingState>(
       builder: (context, state) {
+        final students = state.studentsList.isEmpty ? (routeData.students ?? []) : state.studentsList;
         return Expanded(
           child: RawScrollbar(
             controller: context.read<TripTrackingCubit>().scrollController,
             thickness: Constants.isTablet ? 4.pw : 8.pw,
             trackColor: ColorRes.greyShade9,
-
             radius: Radius.circular(20.pw),
             child: Padding(
               padding: EdgeInsets.symmetric(
@@ -23,18 +26,17 @@ class WaitingTimeListview extends StatelessWidget {
               ),
               child: CustomListView(
                 controller: context.read<TripTrackingCubit>().scrollController,
-                itemCount: state.statusList.length,
+                itemCount: students.length,
                 separatorBuilder: (p0, p1) {
                   return Divider(color: ColorRes.borderColor, height: 1);
                 },
                 itemBuilder: (context, ind) {
-                  final item = state.statusList[ind];
+                  final item = students[ind];
+                  final studentStop = state.tripDetails?.routeData.stops?.firstWhere((stop) => stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1);
                   return Container(
                     padding: EdgeInsets.only(
                       top: 20.ph,
-                      bottom: ind + 1 == state.statusList.length
-                          ? Constants.safeAreaPadding.bottom + 20.ph
-                          : 20.ph,
+                      bottom: ind + 1 == students.length ? Constants.safeAreaPadding.bottom + 20.ph : 20.ph,
                     ),
 
                     child: Column(
@@ -51,7 +53,7 @@ class WaitingTimeListview extends StatelessWidget {
                                   /// Name Text
                                   Flexible(
                                     child: Text(
-                                      item.name,
+                                      item.studentName ?? '',
                                       style: styleW700S20.copyWith(
                                         color: ColorRes.black2,
                                         height: 0,
@@ -65,17 +67,13 @@ class WaitingTimeListview extends StatelessWidget {
                                   /// Exclamation mark icon
                                   InkWell(
                                     onTap: () {
-                                      SpecialInstructionPopup.show(
-                                        context: context,
-                                      );
+                                      SpecialInstructionPopup.show(context: context);
                                     },
                                     child: Padding(
                                       padding: const EdgeInsets.only(top: 3.0),
                                       child: Image.asset(
                                         AssetRes.circleExclamationIcon,
-                                        width: Constants.isTablet
-                                            ? 10.pw
-                                            : 16.ph,
+                                        width: Constants.isTablet ? 10.pw : 16.ph,
                                       ),
                                     ),
                                   ),
@@ -87,7 +85,7 @@ class WaitingTimeListview extends StatelessWidget {
                             ),
 
                             /// Timer Container
-                            if (item.status == 1)
+                            if (studentStop?.stopStatus == 'Waiting')
                               Container(
                                 height: 28.pw,
                                 alignment: Alignment.bottomRight,
@@ -101,9 +99,7 @@ class WaitingTimeListview extends StatelessWidget {
                                 ),
                                 child: Center(
                                   child: Text(
-                                    context
-                                        .read<TripTrackingCubit>()
-                                        .formatSeconds(item.remainingSeconds),
+                                    context.read<TripTrackingCubit>().formatSeconds(item.remainingSeconds!),
                                     style: styleW400S16.copyWith(
                                       color: ColorRes.darkGreen,
                                     ),
@@ -127,14 +123,12 @@ class WaitingTimeListview extends StatelessWidget {
                             ),
 
                             /// space
-                            Constants.isTablet
-                                ? 10.pw.spaceHorizontal
-                                : 12.pw.spaceHorizontal,
+                            Constants.isTablet ? 10.pw.spaceHorizontal : 12.pw.spaceHorizontal,
 
                             /// Name Text
                             Expanded(
                               child: Text(
-                                item.address,
+                                (item.timeframe == "am" ? item.pickupAddress : item.dropOffAddress) ?? '',
                                 style: styleW400S16.copyWith(
                                   color: ColorRes.gray,
                                   height: 0,
@@ -175,7 +169,7 @@ class WaitingTimeListview extends StatelessWidget {
                         20.ph.spaceVertical,
 
                         /// Build Status Widget
-                        BuildStatusWidget(index: ind, stop: item),
+                        BuildStatusWidget(index: ind, student: item, stop: studentStop),
                       ],
                     ),
                   );

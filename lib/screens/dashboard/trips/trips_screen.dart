@@ -61,11 +61,8 @@ class TripsScreen extends StatelessWidget {
         AnimatedPositioned(
           duration: const Duration(milliseconds: 250),
           curve: Curves.easeIn,
-          left: provider.state.selectedIndex == 0
-              ? 0
-              : provider.state.selectedIndex == 1
-              ? (tabWidth[0] + 8.pw)
-              : (tabWidth[0] + 8.pw + tabWidth[1] + 8.pw),
+          left: provider.state.selectedIndex == 0 ? 0 :
+          provider.state.selectedIndex == 1 ? (tabWidth[0] + 8.pw) : (tabWidth[0] + 8.pw + tabWidth[1] + 8.pw),
           top: 0,
           bottom: 0,
           child: Container(
@@ -79,39 +76,32 @@ class TripsScreen extends StatelessWidget {
 
         /// Actual tabs
         Row(
-          children: List.generate(tabCount, (index) {
-            final isSelected = provider.state.selectedIndex == index;
-            final text = [
-              context.l10n?.today ?? "",
-              context.l10n?.amTrips ?? "",
-              context.l10n?.pmTrips ?? "",
-            ][index];
-            return Builder(
-              builder: (tabContext) {
-                return InkWell(
-                  onTap: () {
-                    DefaultTabController.of(
-                      tabContext,
-                    ).animateTo(index); // optional sync
-                    provider.changeTab(index);
-                    provider.setTimeFrame(
-                      index == 0
-                          ? TripLoadType.all.name
-                          : index == 1
-                          ? TripLoadType.am.name
-                          : TripLoadType.pm.name,
-                    );
-                    provider.setLoadType(
-                      index == 0
-                          ? TripLoadType.today.name
-                          : TripLoadType.all.name,
-                    );
-                  },
-                  child: _tabWidget(text, isSelected, context, tabWidth[index]),
-                );
-              },
-            );
-          }),
+          children: List.generate(
+            tabCount,
+            (index) {
+              final isSelected = provider.state.selectedIndex == index;
+              final text = [
+                context.l10n?.today ?? "",
+                context.l10n?.amTrips ?? "",
+                context.l10n?.pmTrips ?? "",
+              ][index];
+              return Builder(
+                builder: (tabContext) {
+                  return InkWell(
+                    onTap: () {
+                      DefaultTabController.of(tabContext).animateTo(index); // optional sync
+                      provider.changeTab(index);
+                      provider.setTimeFrame(
+                        index == 0 ? TripLoadType.all.name :
+                        index == 1 ? TripLoadType.am.name : TripLoadType.pm.name,
+                      );
+                    },
+                    child: _tabWidget(text, isSelected, context, tabWidth[index]),
+                  );
+                },
+              );
+            },
+          ),
         ),
       ],
     );
@@ -121,9 +111,7 @@ class TripsScreen extends StatelessWidget {
     return Expanded(
       child: BlocBuilder<TripsCubit, TripsState>(
         builder: (context, state) {
-          final direction = state.selectedIndex >= state.previousIndex
-              ? 1.0
-              : -1.0;
+          final direction = state.selectedIndex >= state.previousIndex ? 1.0 : -1.0;
 
           return AnimatedSwitcher(
             duration: const Duration(milliseconds: 250),

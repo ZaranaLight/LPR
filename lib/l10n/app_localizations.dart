@@ -321,6 +321,12 @@ abstract class AppLocalizations {
   /// **'The password field must contain at least one uppercase and one lowercase letter, one symbol,one number'**
   String get passwordValidation;
 
+  /// No description provided for @amTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'AM Trip'**
+  String get amTrip;
+
   /// No description provided for @pmTrip.
   ///
   /// In en, this message translates to:
@@ -722,6 +728,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Success'**
   String get success;
+
+  /// No description provided for @somethingWentWrongPleaseTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Something Went Wrong! Please Try Again.'**
+  String get somethingWentWrongPleaseTryAgain;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

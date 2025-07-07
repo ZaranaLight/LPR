@@ -1,6 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/dashboard/trip_detail/model/trip_detail_args.dart';
-import 'package:lpr_driver/screens/dashboard/trip_detail/widget/destination_flag_widget.dart';
 
 class TripDetailScreen extends StatefulWidget {
   const TripDetailScreen({super.key});
@@ -8,9 +6,7 @@ class TripDetailScreen extends StatefulWidget {
   static const routeName = "trip_detail";
 
   static Widget builder(BuildContext context) {
-    final argsModel = context.args is TripDetailArgs
-        ? context.args as TripDetailArgs
-        : null;
+    final argsModel = context.args is TripDetailArgs ? context.args as TripDetailArgs : null;
 
     return BlocProvider<TripDetailCubit>(
       create: (c) => TripDetailCubit(argsModel),
@@ -23,110 +19,15 @@ class TripDetailScreen extends StatefulWidget {
 }
 
 class _TripDetailScreenState extends State<TripDetailScreen> {
-  GoogleNavigationViewController? _navigationViewController;
-
-  @override
-  void initState() {
-    super.initState();
-    _addAllMarkers();
-    _setupInitialCamera();
-  }
 
   @override
   void dispose() {
     try {
-      _navigationViewController?.clear();
       GoogleMapsNavigator.cleanup();
     } catch (e) {
       debugPrint(e.toString());
     }
     super.dispose();
-  }
-
-  // Your list of markers data
-  final List<MarkerData> _markerDataList = [
-    MarkerData(
-      id: 'marker1',
-      position: LatLng(latitude: 21.2215, longitude: 72.9022),
-      title: 'Start Location',
-      snippet: 'City by the Bay',
-    ),
-    MarkerData(
-      id: 'marker2',
-      position: LatLng(latitude: 21.2099, longitude: 72.8795),
-      title: 'Punagam',
-      snippet: 'Punagam',
-    ),
-    MarkerData(
-      id: 'marker3',
-      position: LatLng(latitude: 21.2100, longitude: 72.8720),
-      title: 'Varachha',
-      snippet: 'Varachha',
-    ),
-    MarkerData(
-      id: 'marker4',
-      position: LatLng(latitude: 21.2364, longitude: 72.8641),
-      title: 'Katargam',
-      snippet: 'Katargam',
-    ),
-  ];
-
-  void _onViewCreated(GoogleNavigationViewController controller) {
-    _navigationViewController = controller;
-    controller.setMyLocationEnabled(true);
-    setState(() {
-      _addAllMarkers();
-      _setupInitialCamera();
-    });
-  }
-
-  // Add all markers to the map
-  void _addAllMarkers() async {
-    if (_navigationViewController == null) return;
-
-    try {
-      for (MarkerData markerData in _markerDataList) {
-        await _navigationViewController?.addMarkers([
-          MarkerOptions(
-            position: markerData.position,
-            rotation: 2.0,
-            infoWindow: InfoWindow(
-              title: markerData.title,
-              snippet: markerData.snippet,
-            ),
-            // Customize marker appearance
-            consumeTapEvents: false,
-            draggable: true,
-            zIndex: 12.5,
-            // Set to true if you want draggable markers
-            flat: false,
-            visible: true,
-          ),
-        ]);
-      }
-    } catch (e) {
-      showErrorMsg(e.toString());
-    }
-  }
-
-  // Setup initial camera position
-  void _setupInitialCamera() async {
-    if (_navigationViewController == null || _markerDataList.isEmpty) return;
-
-    try {
-      await _navigationViewController?.moveCamera(
-        CameraUpdate.newCameraPosition(
-          CameraPosition(
-            zoom: 12.5, // 👈 VERY CLOSE ZOOM
-            target: _markerDataList.first.position,
-            tilt: 45.0, // optional: for a 3D effect
-            bearing: 0.0,
-          ),
-        ),
-      );
-    } catch (e) {
-      showErrorMsg(e.toString());
-    }
   }
 
   @override
@@ -135,7 +36,8 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
       builder: (context, state) {
         return Scaffold(
           bottomNavigationBar: BottomButtonWidget(
-            isScheduleScreen: state.isScheduleScreen,
+            isScheduleScreen: state.tripDetails!.isScheduleScreen || state.tripDetails!.routeData.tripStatus!.toLowerCase() != 'pending',
+            onTap: () => context.read<TripDetailCubit>().updateTripStatus(context),
           ),
           backgroundColor: ColorRes.white,
           body: StackedLoader(
@@ -144,7 +46,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
               children: [
                 /// Map Screen
                 GoogleMapsNavigationView(
-                  onViewCreated: _onViewCreated,
+                  onViewCreated: context.read<TripDetailCubit>().onViewCreated,
                   initialCameraPosition: CameraPosition(
                     target: LatLng(
                       latitude: GlobalData.latitude,
@@ -152,8 +54,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                     ),
                   ),
                   initialMapType: MapType.terrain,
-                  initialNavigationUIEnabledPreference:
-                      NavigationUIEnabledPreference.disabled,
+                  initialNavigationUIEnabledPreference: NavigationUIEnabledPreference.disabled,
                   initialCompassEnabled: false,
                   initialMapToolbarEnabled: false,
                 ),
@@ -218,10 +119,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                           minChildSize: 0.3,
                           maxChildSize: 1,
                           builder: (context, scrollController) {
-                            return BlocBuilder<
-                              TripDetailCubit,
-                              TripDetailState
-                            >(
+                            return BlocBuilder<TripDetailCubit, TripDetailState>(
                               builder: (context, stops) {
                                 return Container(
                                   width: double.infinity,
@@ -270,23 +168,19 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                                             color: ColorRes.borderColor,
                                           ),
                                           borderRadius: BorderRadius.circular(
-                                            9999.pw,
+                                            50.pw,
                                           ),
                                         ),
                                       ),
 
                                       /// Space
-                                      Constants.isTablet
-                                          ? 5.ph.spaceVertical
-                                          : 22.ph.spaceVertical,
+                                      Constants.isTablet ? 5.ph.spaceVertical : 22.ph.spaceVertical,
 
                                       ///Student List
                                       Expanded(
                                         child: RawScrollbar(
                                           controller: scrollController,
-                                          thickness: Constants.isTablet
-                                              ? 4.pw
-                                              : 8.pw,
+                                          thickness: Constants.isTablet ? 4.pw : 8.pw,
                                           interactive: true,
                                           thumbVisibility: true,
                                           trackColor: ColorRes.greyShade9,
@@ -294,69 +188,51 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                                           child: Builder(
                                             builder: (context) {
                                               return CustomListView(
-                                                itemCount:
-                                                    state.studentsList.length +
-                                                    1,
+                                                itemCount: (state.tripDetails!.routeData.students ?? []).length + 1,
                                                 controller: scrollController,
-                                                separatorBuilder:
-                                                    (context, index) {
-                                                      return Container(
-                                                        width: double.infinity,
-                                                      );
-                                                    },
+                                                separatorBuilder: (context, index) {
+                                                  return Container(
+                                                    width: double.infinity,
+                                                  );
+                                                },
                                                 itemBuilder: (context, index) {
-                                                  if (state
-                                                      .isFinalDestinationSelected) {
+                                                  if (state.tripDetails!.routeData.timeframe == 'pm') {
                                                     if (index == 0) {
                                                       // Show DestinationFlagWidget at the top
                                                       return DestinationFlagWidget(
-                                                        students: state
-                                                            .studentsList[index],
+                                                        student: (state.tripDetails!.routeData.students ?? [])[index],
                                                       );
                                                     } else {
-                                                      final studentIndex =
-                                                          index - 1;
+                                                      final studentIndex = index - 1;
                                                       return TripDetailBottomSheetWidget(
                                                         index: studentIndex,
-                                                        student: state
-                                                            .studentsList[studentIndex],
-                                                        totalStudents: state
-                                                            .studentsList
-                                                            .length,
+                                                        student: (state.tripDetails!.routeData.students ?? [])[studentIndex],
+                                                        totalStudents: (state.tripDetails!.routeData.students ?? []).length,
                                                         onTapPickUp: () {
-                                                          context.navigator
-                                                              .pushReplacementNamed(
-                                                                TripTrackingScreen
-                                                                    .routeName,
-                                                              );
+                                                          context.navigator.pushReplacementNamed(
+                                                            TripTrackingScreen.routeName,
+                                                            arguments: state.tripDetails,
+                                                          );
                                                         },
                                                       );
                                                     }
                                                   } else {
-                                                    if (index <
-                                                        state
-                                                            .studentsList
-                                                            .length) {
+                                                    if (index < (state.tripDetails!.routeData.students ?? []).length) {
                                                       return TripDetailBottomSheetWidget(
                                                         index: index,
-                                                        student: state
-                                                            .studentsList[index],
-                                                        totalStudents: state
-                                                            .studentsList
-                                                            .length,
+                                                        student: (state.tripDetails!.routeData.students ?? [])[index],
+                                                        totalStudents: (state.tripDetails!.routeData.students ?? []).length,
                                                         onTapPickUp: () {
-                                                          context.navigator
-                                                              .pushReplacementNamed(
-                                                                TripTrackingScreen
-                                                                    .routeName,
-                                                              );
+                                                          context.navigator.pushReplacementNamed(
+                                                            TripTrackingScreen.routeName,
+                                                            arguments: state.tripDetails,
+                                                          );
                                                         },
                                                       );
                                                     } else {
                                                       // Show at the bottom
                                                       return DestinationFlagWidget(
-                                                        students: state
-                                                            .studentsList[index - 1],
+                                                        student: (state.tripDetails!.routeData.students ?? [])[index - 1],
                                                       );
                                                     }
                                                   }

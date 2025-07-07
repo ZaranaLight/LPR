@@ -1,5 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/dashboard/notification/notification_screen.dart';
 
 class RouteManager {
   static String get initialRoute => SplashScreen.routeName;

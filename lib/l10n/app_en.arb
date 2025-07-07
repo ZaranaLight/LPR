@@ -37,6 +37,7 @@
   "save": "Save",
   "passwordLengthError": "Password must be longer than or equal to 8 characters",
   "passwordValidation": "The password field must contain at least one uppercase and one lowercase letter, one symbol,one number",
+  "amTrip": "AM Trip",
   "pmTrip": "PM Trip",
   "trips": "Trips",
   "schedule": "Schedule",
@@ -103,5 +104,6 @@
   "dataNotFound": "No Data Found",
   "startDestination": "Start Destination",
   "finalDestination": "Final Destination",
-  "success": "Success"
+  "success": "Success",
+  "somethingWentWrongPleaseTryAgain": "Something Went Wrong! Please Try Again."
 }

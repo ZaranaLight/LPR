@@ -1,9 +1,10 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
 class BuildStatusWidget extends StatelessWidget {
-  const BuildStatusWidget({super.key, required this.stop, required this.index});
+  const BuildStatusWidget({super.key, required this.student, required this.index, this.stop});
 
-  final TripStop stop;
+  final Student student;
+  final Stop? stop;
   final int index;
 
   @override
@@ -17,24 +18,24 @@ class BuildStatusWidget extends StatelessWidget {
         );
       },
       child: Builder(
-        key: ValueKey<int>(stop.status),
+        key: ValueKey<String>(stop?.stopStatus ?? 'Planned'),
         builder: (context) {
           return BlocBuilder<TripTrackingCubit, TripTrackingState>(
             builder: (context, state) {
               final GlobalKey btnKey = GlobalKey();
               final cubit = context.read<TripTrackingCubit>();
-              final status = stop.status;
-              if (status == 0) {
+              final status = stop?.stopStatus;
+              if (status == 'Planned' || status == 'In-Progress') {
                 /// Show waiting time button
                 return ColorButton(
                   title: context.l10n?.startWaitingTime ?? "",
-                  onTap: () => cubit.updateStatus(index, 1),
+                  onTap: () => cubit.updateStatus(index, 'WAITING', student.studentId, stop?.stopId),
                   textColor: ColorRes.primary2,
                   bgColor: ColorRes.white,
                   height: 48.ph,
                   isShowBorder: true,
                 );
-              } else if (status == 1) {
+              } else if (status == 'WAITING') {
                 /// Show pick up and no show buttons
                 return Row(
                   children: [
@@ -42,7 +43,7 @@ class BuildStatusWidget extends StatelessWidget {
                     Expanded(
                       child: SubmitButton(
                         title: context.l10n?.pickup2 ?? "",
-                        onTap: () => cubit.updateStatus(index, 2),
+                        onTap: () => cubit.updateStatus(index, 'PICKUP', student.studentId, stop?.stopId),
                       ),
                     ),
 
@@ -51,90 +52,76 @@ class BuildStatusWidget extends StatelessWidget {
 
                     ///No Show button with tooltip
                     Expanded(
-                      child: stop.remainingSeconds <= 0
-                          ? ColorButton(
-                              key: btnKey,
-                              title: context.l10n?.noShow ?? "",
-                              height: 48.ph,
-                              textColor: ColorRes.darkRed,
-                              bgColor: ColorRes.lightRed,
-                              onTap: () {
-                                context
-                                    .read<TripTrackingCubit>()
-                                    .updateStatusToNoShow(index, 4);
-                              },
-                            )
-                          : PopupMenuButton(
-                              constraints: BoxConstraints(maxWidth: 90.w),
-                              offset: Offset(0, 16),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(8.0),
-                                ),
-                                side: BorderSide(color: ColorRes.red5),
-                              ),
-                              padding: EdgeInsets.all(12.pw),
-                              color: ColorRes.lightRed3,
-                              itemBuilder: (con) {
-                                return [
-                                  PopupMenuItem(
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Row(
-                                        children: [
-                                          /// Info icon
-                                          Container(
-                                            decoration: BoxDecoration(
-                                              color: ColorRes.red5,
-                                              borderRadius:
-                                                  BorderRadius.circular(
-                                                    Constants.isTablet
-                                                        ? 4.pw
-                                                        : 8.pw,
-                                                  ),
-                                            ),
-                                            padding: EdgeInsets.all(
-                                              Constants.isTablet ? 3.pw : 6.pw,
-                                            ),
-                                            child: AssetsImg(
-                                              imagePath: AssetRes.infoImg,
-                                              height: 10.pw,
-                                              width: 8.pw,
-                                              color: ColorRes.white,
-                                            ),
-                                          ),
-
-                                          /// Space between icon and text
-                                          16.pw.spaceHorizontal,
-
-                                          /// Expanded text
-                                          Expanded(
-                                            child: Text(
-                                              context
-                                                      .l10n
-                                                      ?.youShouldWaitForMoreMinutesBeforePick ??
-                                                  "",
-                                              style: styleW400S16,
-                                            ),
-                                          ),
-                                        ],
+                      child: student.remainingSeconds! <= 0 ? ColorButton(
+                        key: btnKey,
+                        title: context.l10n?.noShow ?? "",
+                        height: 48.ph,
+                        textColor: ColorRes.darkRed,
+                        bgColor: ColorRes.lightRed,
+                        onTap: () {
+                          context.read<TripTrackingCubit>().updateStatus(index, 'NO_SHOW', student.studentId, stop?.stopId);
+                        },
+                      ) : PopupMenuButton(
+                        constraints: BoxConstraints(maxWidth: 90.w),
+                        offset: Offset(0, 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                          side: BorderSide(color: ColorRes.red5),
+                        ),
+                        padding: EdgeInsets.all(12.pw),
+                        color: ColorRes.lightRed3,
+                        itemBuilder: (con) {
+                          return [
+                            PopupMenuItem(
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Row(
+                                  children: [
+                                    /// Info icon
+                                    Container(
+                                      decoration: BoxDecoration(
+                                        color: ColorRes.red5,
+                                        borderRadius: BorderRadius.circular(Constants.isTablet ? 4.pw : 8.pw),
+                                      ),
+                                      padding: EdgeInsets.all(
+                                        Constants.isTablet ? 3.pw : 6.pw,
+                                      ),
+                                      child: AssetsImg(
+                                        imagePath: AssetRes.infoImg,
+                                        height: 10.pw,
+                                        width: 8.pw,
+                                        color: ColorRes.white,
                                       ),
                                     ),
-                                  ),
-                                ];
-                              },
-                              child: ColorButton(
-                                key: btnKey,
-                                title: context.l10n?.noShow ?? "",
-                                height: 48.ph,
-                                textColor: ColorRes.darkRed,
-                                bgColor: ColorRes.lightRed,
+
+                                    /// Space between icon and text
+                                    16.pw.spaceHorizontal,
+
+                                    /// Expanded text
+                                    Expanded(
+                                      child: Text(
+                                        context.l10n?.youShouldWaitForMoreMinutesBeforePick ?? "",
+                                        style: styleW400S16,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
+                          ];
+                        },
+                        child: ColorButton(
+                          key: btnKey,
+                          title: context.l10n?.noShow ?? "",
+                          height: 48.ph,
+                          textColor: ColorRes.darkRed,
+                          bgColor: ColorRes.lightRed,
+                        ),
+                      ),
                     ),
                   ],
                 );
-              } else if (status == 2) {
+              } else if (status == 'Pickup') {
                 return Row(
                   children: [
                     /// Picked up time
@@ -153,16 +140,13 @@ class BuildStatusWidget extends StatelessWidget {
                       child: SubmitButton(
                         title: context.l10n?.dropOff ?? "",
                         onTap: () {
-                          context.read<TripTrackingCubit>().updateStatus(
-                            index,
-                            3,
-                          );
+                          context.read<TripTrackingCubit>().updateStatus(index, 'DROP_OFF', student.studentId, stop?.stopId);
                         },
                       ),
                     ),
                   ],
                 );
-              } else if (status == 3) {
+              } else if (status == 'DROP_OFF') {
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -190,7 +174,7 @@ class BuildStatusWidget extends StatelessWidget {
                     ),
                   ],
                 );
-              } else if (status == 4) {
+              } else if (status == 'NO_SHOW') {
                 return PopupMenuButton(
                   constraints: BoxConstraints(maxWidth: 90.w),
                   offset: Offset(0, 16),
@@ -220,9 +204,7 @@ class BuildStatusWidget extends StatelessWidget {
                               /// Expanded text
                               Expanded(
                                 child: Text(
-                                  context.l10n?.callTheDispatchTeamForNoShow ??
-                                      "",
-
+                                  context.l10n?.callTheDispatchTeamForNoShow ?? "",
                                   style: styleW400S16,
                                 ),
                               ),

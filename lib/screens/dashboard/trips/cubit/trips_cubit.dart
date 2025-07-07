@@ -15,7 +15,6 @@ class TripsCubit extends Cubit<TripsState> {
 
   void init() {
     setTimeFrame("all");
-    setLoadType("today");
     callApi();
   }
 
@@ -25,12 +24,7 @@ class TripsCubit extends Cubit<TripsState> {
 
   setTimeFrame(String timeframe) async {
     refresh(state.copyWith(timeframe: timeframe));
-    await getMyTripsAPI(showLoader: true);
-  }
-
-  setLoadType(String loadType) async {
-    refresh(state.copyWith(loadType: loadType));
-    await getMyTripsAPI(showLoader: true);
+    // await getMyTripsAPI(showLoader: true);
   }
 
   setSelectedTripIndex(int tripIndex) async {
@@ -38,30 +32,40 @@ class TripsCubit extends Cubit<TripsState> {
   }
 
   Future<void> refreshMyTripsApi(BuildContext context) async {
-    refresh(state.copyWith(routesList: state.routesList));
+    await getMyTripsAPI(showLoader: false);
   }
 
   Future<void> getMyTripsAPI({bool showLoader = true}) async {
-    try {
-      if (showLoader) {
-        refresh(state.copyWith(loader: true));
-      }
+    if (!state.loader) {
+      try {
+        if (showLoader) {
+          refresh(state.copyWith(loader: true));
+        }
 
-      final model = await MyTripsApi.getMyTripsAPI(
-        loadType: state.loadType,
-        timeFrame: state.timeframe,
-        startDate: '',
-        endDate: '',
-      );
-      if (model != null) {
-        refresh(state.copyWith(routesList: model.data?.routes));
-        refresh(state.copyWith(routesRecordsIds: model.data?.routeRecordIds));
-        refresh(state.copyWith(routesCount: model.data?.routesCount));
+        final model = await MyTripsApi.getMyTripsAPI(
+          loadType: 'today',
+          timeFrame: 'all',
+          startDate: '',
+          endDate: '',
+        );
+
+        // await Future.delayed(2000.milliseconds);
+
+        // final model = tripsDataList;
+        if (model != null) {
+          refresh(
+            state.copyWith(
+              mainRoutesList: List.from([...(model.data?.routes ?? [])]),
+            ),
+          );
+          refresh(state.copyWith(routesRecordsIds: model.data?.routeRecordIds));
+          refresh(state.copyWith(routesCount: model.data?.routesCount));
+        }
+      } catch (e, stack) {
+        showCatchToast(e.toString(), e, stack);
       }
-    } catch (e, stack) {
-      showCatchToast(e.toString(), e, stack);
+      refresh(state.copyWith(loader: false));
     }
-    refresh(state.copyWith(loader: false));
   }
 
   void changeTab(int index) {

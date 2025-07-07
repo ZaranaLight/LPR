@@ -14,7 +14,6 @@ class AppResponse<T> {
   bool? success;
   String? successCode;
   String? message;
-
   T? data;
   RequestInformation? requestInformation;
 

@@ -1,24 +1,23 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
 class DestinationFlagWidget extends StatelessWidget {
-
-  final Students students;
+  final Student student;
 
   const DestinationFlagWidget({
     super.key,
-    required this.students,
+    required this.student,
   });
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        if (students.timeframe == TripLoadType.pm.name)
+        if (student.timeframe == TripLoadType.pm.name)
           Positioned(
             left: Constants.isTablet ? 21.pw : 37.pw,
             top: 10.ph,
             child: VerticalDashedLine(
-              height: 110.ph,
+              height: 300.ph,
               color: ColorRes.greyShade8,
             ),
           ),
@@ -26,7 +25,7 @@ class DestinationFlagWidget extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.only(
-                bottom: students.timeframe == TripLoadType.am.name ? 0 : 0.pw,
+                bottom: student.timeframe == TripLoadType.am.name ? 0 : 0.pw,
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.max,
@@ -55,7 +54,7 @@ class DestinationFlagWidget extends StatelessWidget {
                           children: [
                             Expanded(
                               child: Text(
-                                students.institutionName ?? "",
+                                student.institutionName ?? "",
                                 style: styleW500S20.copyWith(
                                   color: ColorRes.black2,
                                 ),
@@ -78,7 +77,8 @@ class DestinationFlagWidget extends StatelessWidget {
                               ),
                               child: Center(
                                 child: Text(
-                                  context.l10n?.dropOff ?? "",
+                                  student.timeframe == TripLoadType.am.name ?
+                                  context.l10n?.dropOff ?? "" : context.l10n?.pickup ?? "",
                                   style: styleW400S14.copyWith(
                                     color: ColorRes.primary2,
                                   ),
@@ -107,9 +107,8 @@ class DestinationFlagWidget extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  students.timeframe == TripLoadType.am.name
-                                      ? context.l10n?.finalDestination ?? ""
-                                      : context.l10n?.startDestination ?? "",
+                                  student.timeframe == TripLoadType.am.name ?
+                                  context.l10n?.finalDestination ?? "" : context.l10n?.startDestination ?? "",
                                   style: styleW400S14.copyWith(
                                     color: ColorRes.greyShade6,
                                     height: 0,
@@ -121,9 +120,8 @@ class DestinationFlagWidget extends StatelessWidget {
                             Container(
                               margin: EdgeInsets.only(right: 20.pw),
                               child: Text(
-                                students.timeframe == TripLoadType.am.name
-                                    ? students.pickupTime?.toAmPmTime() ?? ""
-                                    : students.dropoffTime?.toAmPmTime() ?? "",
+                                student.timeframe == TripLoadType.am.name ?
+                                student.dropOffTime?.toAmPmTime() ?? "" : student.pickupTime?.toAmPmTime() ?? "",
                                 style: styleW400S14.copyWith(
                                   color: ColorRes.greyShade6,
                                 ),
@@ -139,14 +137,7 @@ class DestinationFlagWidget extends StatelessWidget {
             ),
             Container(
               color: ColorRes.primary2,
-
-              margin: EdgeInsets.only(
-                left: 70,
-                right: Constants.horizontalPadding,
-                top: 15.ph,
-                bottom: 15.ph,
-              ),
-
+              margin: EdgeInsets.only(left: 70, right: Constants.horizontalPadding, top: 15.ph, bottom: 15.ph),
               child: Divider(color: ColorRes.borderColor, height: 0),
             ),
           ],

@@ -1,5 +1,4 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:lpr_driver/screens/dashboard/trip_detail/model/trip_detail_args.dart';
 
 class TripListWidget extends StatelessWidget {
   const TripListWidget({super.key});
@@ -11,9 +10,8 @@ class TripListWidget extends StatelessWidget {
         return CustomListView(
           itemCount: state.routesList.length,
           emptyWidget: NoDataFoundScreen(),
-          onRefresh: () =>
-              context.read<TripsCubit>().refreshMyTripsApi(context),
-          showEmptyWidget: state.routesList.isEmpty,
+          onRefresh: () => context.read<TripsCubit>().refreshMyTripsApi(context),
+          showEmptyWidget: state.routesList.isEmpty && !state.loader,
           padding: EdgeInsets.only(
             left: Constants.horizontalPadding,
             right: Constants.horizontalPadding,
@@ -24,18 +22,12 @@ class TripListWidget extends StatelessWidget {
             return TripCell(
               routesItem: state.routesList[ind],
               onTap: () async {
-
                 await checkLocationPermission(context);
                 navigatorKey.currentState?.context.navigator.pushNamed(
                   TripDetailScreen.routeName,
                   arguments: TripDetailArgs(
-                    studentsList: state.routesList[ind].students ?? [],
-                    timeFrame: state.timeframe,
                     isScheduleScreen: false,
-                    isFinalDestinationSelected:
-                        state.routesList[ind].timeframe == TripLoadType.am.name
-                        ? false
-                        : true,
+                    routeData: state.routesList[ind],
                   ),
                 );
               },

@@ -7,8 +7,10 @@ class TripTrackingScreen extends StatelessWidget {
   static const routeName = "trip_tracking";
 
   static Widget builder(BuildContext context) {
+    final argsModel = context.args is TripDetailArgs ? context.args as TripDetailArgs : null;
+
     return BlocProvider<TripTrackingCubit>(
-      create: (c) => TripTrackingCubit(),
+      create: (c) => TripTrackingCubit(argsModel),
       child: TripTrackingScreen(),
     );
   }
@@ -122,14 +124,8 @@ class TripTrackingScreen extends StatelessWidget {
                                         left: Radius.circular(30),
                                       ),
                                       onTap: () {
-                                        context
-                                            .read<TripTrackingCubit>()
-                                            .pageFlipKey
-                                            .currentState
-                                            ?.flip();
-                                        context
-                                            .read<TripTrackingCubit>()
-                                            .flipView();
+                                        context.read<TripTrackingCubit>().pageFlipKey.currentState?.flip();
+                                        context.read<TripTrackingCubit>().flipView();
                                       },
                                       child: Padding(
                                         padding: EdgeInsets.only(
@@ -167,12 +163,11 @@ class TripTrackingScreen extends StatelessWidget {
                       nonInteractiveAnimationDuration: Duration(
                         milliseconds: 2000,
                       ),
-                      frontBuilder: (_) => MapNavigationScreen(),
-                      backBuilder: (_) => TrackingScreen(),
+                      frontBuilder: (_) => MapNavigationScreen(markersList: state.markerDataList),
+                      backBuilder: (_) => TrackingScreen(parentContext: context),
                       maxTilt: 0.003,
                       maxScale: 0.2,
-                      onFlipComplete: (isFrontSide) =>
-                          debugPrint('front: $isFrontSide'),
+                      onFlipComplete: (isFrontSide) => debugPrint('front: $isFrontSide'),
                     ),
                   ),
                 ],

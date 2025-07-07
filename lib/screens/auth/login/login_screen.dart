@@ -24,9 +24,7 @@ class LoginScreen extends StatelessWidget {
                 left: Constants.horizontalPadding,
                 right: Constants.horizontalPadding,
                 top: Constants.horizontalPadding,
-                bottom:
-                    Constants.safeAreaPadding.bottom +
-                    Constants.horizontalPadding,
+                bottom: Constants.safeAreaPadding.bottom + Constants.horizontalPadding,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

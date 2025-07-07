@@ -32,35 +32,50 @@ class CustomListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppRefreshIndicator(
-      onRefresh: onRefresh,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          ListView.separated(
-            controller: controller,
-            itemCount: itemCount ?? 0,
-            padding: padding ?? EdgeInsets.zero,
-            primary: primary,
-            shrinkWrap: shrinkWrap ?? false,
-            physics: physics ?? AlwaysScrollableScrollPhysics(),
-            itemBuilder: itemBuilder,
-            keyboardDismissBehavior: keyboardDismissBehavior,
-            separatorBuilder: separatorBuilder ?? ((con, index) => SizedBox()),
+    return LayoutBuilder(
+      builder: (context, constrains) {
+        return AppRefreshIndicator(
+          onRefresh: onRefresh,
+          child: Stack(
+            children: [
+              ListView.separated(
+                controller: controller,
+                itemCount: itemCount ?? 0,
+                padding: padding ?? EdgeInsets.zero,
+                primary: primary,
+                shrinkWrap: shrinkWrap ?? false,
+                physics: physics ?? AlwaysScrollableScrollPhysics(),
+                itemBuilder: itemBuilder,
+                keyboardDismissBehavior: keyboardDismissBehavior,
+                separatorBuilder:
+                    separatorBuilder ?? ((con, index) => SizedBox()),
+              ),
+              AnimatedSwitcher(
+                duration: 300.milliseconds,
+                transitionBuilder:
+                    (Widget child, Animation<double> animation) {
+                      return ScaleTransition(
+                        scale: animation,
+                        child: child,
+                      );
+                    },
+                child: Visibility(
+                  key: ValueKey<bool>(showEmptyWidget),
+                  visible: showEmptyWidget,
+                  child: SingleChildScrollView(
+                    physics: physics ?? AlwaysScrollableScrollPhysics(),
+                    child: SizedBox(
+                      height: constrains.maxHeight,
+                      width: constrains.maxWidth,
+                      child: Center(child: emptyWidget ?? SizedBox()),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-          AnimatedSwitcher(
-            duration: 300.milliseconds,
-            transitionBuilder: (Widget child, Animation<double> animation) {
-              return ScaleTransition(scale: animation, child: child);
-            },
-            child: Visibility(
-              key: ValueKey<bool>(showEmptyWidget),
-              visible: showEmptyWidget,
-              child: emptyWidget ?? SizedBox(),
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

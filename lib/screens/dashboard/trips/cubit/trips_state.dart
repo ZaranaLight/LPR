@@ -6,25 +6,23 @@ class TripsState extends Equatable {
     this.tripIndex = 0,
     this.selectedIndex = 0,
     this.previousIndex = 0,
-    this.loadType = "",
     this.timeframe = "",
     this.startDate = "",
     this.endDate = "",
     this.routesCount = 0,
     this.routesRecordsIds = const [],
-    this.routesList = const [],
+    this.mainRoutesList = const [],
   });
 
   final bool loader;
   final int tripIndex;
   final int selectedIndex;
   final int previousIndex;
-  final String loadType;
   final String timeframe;
   final String startDate;
   final String endDate;
   final int routesCount;
-  final List<Routes> routesList;
+  final List<Routes> mainRoutesList;
   final List<int>? routesRecordsIds;
 
   TripsState copyWith({
@@ -32,12 +30,11 @@ class TripsState extends Equatable {
     int? selectedIndex,
     int? tripIndex,
     int? previousIndex,
-    String? loadType,
     String? timeframe,
     String? startDate,
     String? endDate,
     int? routesCount,
-    List<Routes>? routesList,
+    List<Routes>? mainRoutesList,
     List<int>? routesRecordsIds,
   }) {
     return TripsState(
@@ -45,8 +42,7 @@ class TripsState extends Equatable {
       tripIndex: tripIndex ?? this.tripIndex,
       routesRecordsIds: routesRecordsIds ?? this.routesRecordsIds,
       selectedIndex: selectedIndex ?? this.selectedIndex,
-      loadType: loadType ?? this.loadType,
-      routesList: routesList ?? this.routesList,
+      mainRoutesList: mainRoutesList ?? this.mainRoutesList,
       timeframe: timeframe ?? this.timeframe,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
@@ -61,12 +57,18 @@ class TripsState extends Equatable {
     tripIndex,
     selectedIndex,
     previousIndex,
-    routesList,
+    mainRoutesList,
     routesCount,
     routesRecordsIds,
-    loadType,
     timeframe,
     startDate,
     endDate,
   ];
+
+  List<Routes> get routesList {
+    if(timeframe == 'all') {
+      return mainRoutesList;
+    }
+    return mainRoutesList.where((element) => element.timeframe == timeframe).toList();
+  }
 }

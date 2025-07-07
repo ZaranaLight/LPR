@@ -1,67 +1,47 @@
 part of 'trip_tracking_cubit.dart';
 
 class TripTrackingState extends Equatable {
-  final List<TripStop> statusList;
-  final bool loader;
-  final bool isMapScreen;
-
-  TripTrackingState({
-    List<TripStop>? statusList,
+  const TripTrackingState({
+    this.studentsList = const [],
     this.loader = false,
     this.isMapScreen = false,
-  }) : statusList = statusList ?? _defaultStops;
+    this.tripDetails,
+    this.markerDataList = const [],
+  });
 
-  static final List<TripStop> _defaultStops = [
-    TripStop(
-      name: "Leslie Alexander",
-      address: "2464 Royal Ln. Mesa, New Jersey 45463",
-      remainingSeconds: 420,
-      status: 0,
-      pickupTime: DateTime.now(),
-      dropOffTime: DateTime.now().add(Duration(minutes: 10)),
-    ),
-    TripStop(
-      name: "Cameron Williamson",
-      address: "8502 Preston Rd. Inglewood, Maine 98380",
-      remainingSeconds: 420,
-      status: 0,
-      pickupTime: DateTime.now(),
-      dropOffTime: DateTime.now().add(Duration(minutes: 10)),
-    ),
-    TripStop(
-      name: "Cody Fisher",
-      address: "2972 Westheimer Rd. Santa Ana, Illinois 85486",
-      remainingSeconds: 420,
-      status: 0,
-      pickupTime: DateTime.now(),
-      dropOffTime: DateTime.now().add(Duration(minutes: 10)),
-    ),
-    TripStop(
-      name: "Guy Hawkins",
-      address: "8502 Preston Rd. Inglewood, Maine 98380",
-      remainingSeconds: 60,
-      status: 0,
-      pickupTime: DateTime.now(),
-      dropOffTime: DateTime.now().add(Duration(minutes: 10)),
-    ),
-  ];
+
+  final bool loader;
+  final bool isMapScreen;
+  final List<Student> studentsList;
+  final TripDetailArgs? tripDetails;
+  final List<MarkerData> markerDataList;
 
   TripTrackingState copyWith({
-    List<TripStop>? statusList,
+    List<Student>? studentsList,
     bool? loader,
     bool? isMapScreen,
+    TripDetailArgs? tripDetails,
+    List<MarkerData>? markerDataList,
   }) {
     return TripTrackingState(
-      statusList: statusList ?? this.statusList,
+      studentsList: studentsList ?? this.studentsList,
       loader: loader ?? this.loader,
       isMapScreen: isMapScreen ?? this.isMapScreen,
+      tripDetails: tripDetails ?? this.tripDetails,
+      markerDataList: markerDataList ?? this.markerDataList,
     );
   }
 
   @override
-  List<Object?> get props => [loader, isMapScreen, statusList];
+  List<Object?> get props => [
+    loader,
+    isMapScreen,
+    studentsList,
+    tripDetails,
+    markerDataList,
+  ];
 
   bool get isSuccessBtnEnable {
-    return statusList.every((stop) => stop.status == 3 || stop.status == 4);
+    return tripDetails?.routeData.stops?.every((stop) => stop.stopStatus == 'DROP_OFF' || stop.stopStatus == 'NO_SHOW') ?? false;
   }
 }

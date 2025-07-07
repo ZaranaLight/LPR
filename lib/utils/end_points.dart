@@ -9,6 +9,14 @@ class EndPoints {
   static const changePasswordRequest = "${baseUrl}auth/change-password-request";
   static const verifyPasswordOTP = "${baseUrl}auth/verify-password-otp";
   static const changePassword = "${baseUrl}auth/change-password";
-  //================== dashboard
+
+  //================== Dashboard
   static const myTripsApi = "${baseUrl}routes/listForDriver";
+
+  //================== Trip Detail
+  static const updateTripStatusApi = "${baseUrl}routes/status";
+
+  //================== Trip Map And Stop List
+  static const updateStudentStatusApi = "${baseUrl}students/statusForDriver";
+  static const listTripStopsApi = "${baseUrl}routes/listStopsByRouteForDriver";
 }

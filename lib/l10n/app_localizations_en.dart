@@ -123,6 +123,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordValidation => 'The password field must contain at least one uppercase and one lowercase letter, one symbol,one number';
 
   @override
+  String get amTrip => 'AM Trip';
+
+  @override
   String get pmTrip => 'PM Trip';
 
   @override
@@ -322,4 +325,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get success => 'Success';
+
+  @override
+  String get somethingWentWrongPleaseTryAgain => 'Something Went Wrong! Please Try Again.';
 }

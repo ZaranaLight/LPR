@@ -1,37 +1,21 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
 class MapNavigationScreen extends StatefulWidget {
-  const MapNavigationScreen({super.key});
+  final List<MarkerData> markersList;
+
+  const MapNavigationScreen({super.key, required this.markersList});
 
   @override
   State<MapNavigationScreen> createState() => _MapNavigationScreenState();
 }
 
 class _MapNavigationScreenState extends State<MapNavigationScreen> {
-  GoogleNavigationViewController? _navigationViewController;
-  bool _navigationSessionInitialized = false;
 
-  @override
-  Future<void> dispose() async {
-    try{
-      _navigationViewController?.clear();
-      if(await GoogleMapsNavigator.isInitialized()){
-        GoogleMapsNavigator.cleanup();
-      }
-    }catch(e){
-      debugPrint(e.toString());
-    }
-    super.dispose();
-  }
-
-  @override
-  void initState() {
-    startNavigation();
-    super.initState();
-  }
+  GoogleNavigationViewController? navigationViewController;
+  bool navigationSessionInitialized = false;
 
   // Add all markers to the map
-  Future<void> _addCustomMarkers(List<NavigationWaypoint> waypoints) async {
+  Future<void> addCustomMarkers(List<NavigationWaypoint> waypoints) async {
     try {
       for (int i = 0; i < waypoints.length; i++) {
         final waypoint = waypoints[i];
@@ -40,15 +24,13 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
         // Note: This depends on the specific API methods available in your version
         // Check the package documentation for marker customization options
 
-        await _navigationViewController?.addMarkers([
+        await navigationViewController?.addMarkers([
           MarkerOptions(
             zIndex: i + 1,
             position: waypoint.target!,
             infoWindow: InfoWindow(
               title: waypoint.title,
-              snippet:
-                  'Lat: ${waypoint.target!.latitude.toStringAsFixed(4)}, '
-                  'Lng: ${waypoint.target!.longitude.toStringAsFixed(4)}',
+              snippet: 'Lat: ${waypoint.target!.latitude.toStringAsFixed(4)}, Lng: ${waypoint.target!.longitude.toStringAsFixed(4)}',
             ),
           ),
         ]);
@@ -80,27 +62,34 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
           title: 'Start Location',
           target: userLocation,
         ),
-        NavigationWaypoint.withLatLngTarget(
-          title: 'Simada Gam',
-          target: LatLng(latitude: 21.2215, longitude: 72.9022),
-        ),
-        NavigationWaypoint.withLatLngTarget(
-          title: 'Punagam',
-          target: LatLng(latitude: 21.2099, longitude: 72.8795),
-        ),
-        NavigationWaypoint.withLatLngTarget(
-          title: 'Puna Gam',
-          target: LatLng(latitude: 21.2100, longitude: 72.8720),
-        ),
-        NavigationWaypoint.withLatLngTarget(
-          title: 'Varachha',
-          target: LatLng(latitude: 21.2160, longitude: 72.8500),
-        ),
-        NavigationWaypoint.withLatLngTarget(
-          title: 'Katargam',
-          target: LatLng(latitude: 21.2364, longitude: 72.8641),
-        ),
+        // NavigationWaypoint.withLatLngTarget(
+        //   title: 'Simada Gam',
+        //   target: LatLng(latitude: 21.2215, longitude: 72.9022),
+        // ),
+        // NavigationWaypoint.withLatLngTarget(
+        //   title: 'Punagam',
+        //   target: LatLng(latitude: 21.2099, longitude: 72.8795),
+        // ),
+        // NavigationWaypoint.withLatLngTarget(
+        //   title: 'Puna Gam',
+        //   target: LatLng(latitude: 21.2100, longitude: 72.8720),
+        // ),
+        // NavigationWaypoint.withLatLngTarget(
+        //   title: 'Varachha',
+        //   target: LatLng(latitude: 21.2160, longitude: 72.8500),
+        // ),
+        // NavigationWaypoint.withLatLngTarget(
+        //   title: 'Katargam',
+        //   target: LatLng(latitude: 21.2364, longitude: 72.8641),
+        // ),
       ];
+
+      for(var markerData in widget.markersList) {
+        waypoints.add(NavigationWaypoint.withLatLngTarget(
+          title: markerData.title,
+          target: markerData.position,
+        ));
+      }
 
       final destinations = Destinations(
         routingOptions: RoutingOptions(
@@ -125,11 +114,11 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
         await GoogleMapsNavigator.startGuidance();
 
         // Add custom markers if needed (optional)
-        await _addCustomMarkers(waypoints);
+        await addCustomMarkers(waypoints);
 
         // await GoogleMapsNavigator.simulator
         //     .simulateLocationsAlongExistingRoute();
-        await _navigationViewController?.followMyLocation(
+        await navigationViewController?.followMyLocation(
           CameraPerspective.tilted,
         );
         // Set appropriate zoom level to show markers
@@ -139,12 +128,12 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
     } catch (exception, stack) {
       showCatchToast(exception.toString(), exception, stack);
     }
-    _navigationSessionInitialized = true;
+    navigationSessionInitialized = true;
     refreshPage();
   }
 
-  Future<void> _onViewCreated(GoogleNavigationViewController controller) async {
-    _navigationViewController = controller;
+  Future<void> onViewCreated(GoogleNavigationViewController controller) async {
+    navigationViewController = controller;
     controller.setMyLocationEnabled(true);
   }
 
@@ -155,25 +144,35 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
   }
 
   @override
+  void initState() {
+    startNavigation();
+    super.initState();
+  }
+
+  @override
+  Future<void> dispose() async {
+    navigationViewController?.clear();
+    if(await GoogleMapsNavigator.isInitialized()){
+      GoogleMapsNavigator.cleanup();
+    }
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: StackedLoader(
-        loading: !_navigationSessionInitialized,
-        child: BlocBuilder<TripTrackingCubit, TripTrackingState>(
-          builder: (context, state) {
-            return GoogleMapsNavigationView(
-              onViewCreated: _onViewCreated,
-              initialNavigationUIEnabledPreference:
-                  NavigationUIEnabledPreference.disabled,
-              initialCameraPosition: CameraPosition(
-                target: LatLng(
-                  latitude: GlobalData.latitude,
-                  longitude: GlobalData.longitude,
-                ),
-                zoom: 14,
-              ),
-            );
-          },
+        loading: !navigationSessionInitialized,
+        child: GoogleMapsNavigationView(
+          onViewCreated: onViewCreated,
+          initialNavigationUIEnabledPreference: NavigationUIEnabledPreference.disabled,
+          initialCameraPosition: CameraPosition(
+            target: LatLng(
+              latitude: GlobalData.latitude,
+              longitude: GlobalData.longitude,
+            ),
+            zoom: 14,
+          ),
         ),
       ),
     );

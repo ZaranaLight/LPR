@@ -1,3 +1,5 @@
+import 'package:lpr_driver/common/extensions.dart';
+
 class MyTripsModelClass {
   int? routesCount;
   List<int>? routeRecordIds;
@@ -8,20 +10,20 @@ class MyTripsModelClass {
   MyTripsModelClass.fromJson(Map<String, dynamic> json) {
     routesCount = json['routes_count'];
     routeRecordIds = json['route_record_ids'].cast<int>();
+    routes = <Routes>[];
     if (json['routes'] != null) {
-      routes = <Routes>[];
       json['routes'].forEach((v) {
-        routes!.add(new Routes.fromJson(v));
+        routes!.add(Routes.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['routes_count'] = this.routesCount;
-    data['route_record_ids'] = this.routeRecordIds;
-    if (this.routes != null) {
-      data['routes'] = this.routes!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['routes_count'] = routesCount;
+    data['route_record_ids'] = routeRecordIds;
+    if (routes != null) {
+      data['routes'] = routes!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -29,9 +31,10 @@ class MyTripsModelClass {
 
 class Routes {
   int? routeRecordId;
+  String? routeId;
   bool? forAmPeriod;
   String? timeframe;
-  String? tripDate;
+  DateTime? tripDate;
   int? tripStatusId;
   String? tripStatus;
   double? estimatedDistance;
@@ -48,13 +51,15 @@ class Routes {
   int? vehicleCapacity;
   int? studentsCount;
   List<int>? studentsIds;
-  List<Students>? students;
+  List<Student>? students;
   int? pendingCount;
   int? noShowCount;
   int? successCount;
+  List<Stop>? stops;
 
   Routes({
     this.routeRecordId,
+    this.routeId,
     this.forAmPeriod,
     this.timeframe,
     this.tripDate,
@@ -78,20 +83,20 @@ class Routes {
     this.pendingCount,
     this.noShowCount,
     this.successCount,
+    this.stops,
   });
 
   Routes.fromJson(Map<String, dynamic> json) {
     routeRecordId = json['route_record_id'];
+    routeId = json['route_id'];
     forAmPeriod = json['for_am_period'];
     timeframe = json['timeframe'];
-    tripDate = json['trip_date'];
+    tripDate = json['trip_date']?.toString().tryDate;
     tripStatusId = json['trip_status_id'];
     tripStatus = json['trip_status'];
     estimatedDistance = json['estimated_distance'];
     estimatedDurationMins = json['estimated_duration_mins'];
-    driverStartLocation = json['driver_start_location'] != null
-        ? new DriverStartLocation.fromJson(json['driver_start_location'])
-        : null;
+    driverStartLocation = json['driver_start_location'] != null ? DriverStartLocation.fromJson(json['driver_start_location']) : null;
     driverEtaTime = json['driver_eta_time'];
     driverStartTime = json['driver_start_time'];
     driverId = json['driver_id'];
@@ -103,47 +108,57 @@ class Routes {
     vehicleCapacity = json['vehicle_capacity'];
     studentsCount = json['students_count'];
     studentsIds = json['students_ids'].cast<int>();
+    students = <Student>[];
     if (json['students'] != null) {
-      students = <Students>[];
       json['students'].forEach((v) {
-        students!.add(new Students.fromJson(v));
+        students!.add(Student.fromJson(v));
       });
     }
     pendingCount = json['pending_count'];
     noShowCount = json['no_show_count'];
     successCount = json['success_count'];
+    stops = <Stop>[];
+    if (json['stops'] != null) {
+      json['stops'].forEach((v) {
+        stops!.add(Stop.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['route_record_id'] = this.routeRecordId;
-    data['for_am_period'] = this.forAmPeriod;
-    data['timeframe'] = this.timeframe;
-    data['trip_date'] = this.tripDate;
-    data['trip_status_id'] = this.tripStatusId;
-    data['trip_status'] = this.tripStatus;
-    data['estimated_distance'] = this.estimatedDistance;
-    data['estimated_duration_mins'] = this.estimatedDurationMins;
-    if (this.driverStartLocation != null) {
-      data['driver_start_location'] = this.driverStartLocation!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['route_record_id'] = routeRecordId;
+    data['route_id'] = routeId;
+    data['for_am_period'] = forAmPeriod;
+    data['timeframe'] = timeframe;
+    data['trip_date'] = tripDate?.toYyyyMmDd;
+    data['trip_status_id'] = tripStatusId;
+    data['trip_status'] = tripStatus;
+    data['estimated_distance'] = estimatedDistance;
+    data['estimated_duration_mins'] = estimatedDurationMins;
+    if (driverStartLocation != null) {
+      data['driver_start_location'] = driverStartLocation!.toJson();
     }
-    data['driver_eta_time'] = this.driverEtaTime;
-    data['driver_start_time'] = this.driverStartTime;
-    data['driver_id'] = this.driverId;
-    data['driver_name'] = this.driverName;
-    data['driver_phone'] = this.driverPhone;
-    data['vehicle_id'] = this.vehicleId;
-    data['vehicle_license_number'] = this.vehicleLicenseNumber;
-    data['vehicle_type'] = this.vehicleType;
-    data['vehicle_capacity'] = this.vehicleCapacity;
-    data['students_count'] = this.studentsCount;
-    data['students_ids'] = this.studentsIds;
-    if (this.students != null) {
-      data['students'] = this.students!.map((v) => v.toJson()).toList();
+    data['driver_eta_time'] = driverEtaTime;
+    data['driver_start_time'] = driverStartTime;
+    data['driver_id'] = driverId;
+    data['driver_name'] = driverName;
+    data['driver_phone'] = driverPhone;
+    data['vehicle_id'] = vehicleId;
+    data['vehicle_license_number'] = vehicleLicenseNumber;
+    data['vehicle_type'] = vehicleType;
+    data['vehicle_capacity'] = vehicleCapacity;
+    data['students_count'] = studentsCount;
+    data['students_ids'] = studentsIds;
+    if (students != null) {
+      data['students'] = students!.map((v) => v.toJson()).toList();
     }
-    data['pending_count'] = this.pendingCount;
-    data['no_show_count'] = this.noShowCount;
-    data['success_count'] = this.successCount;
+    data['pending_count'] = pendingCount;
+    data['no_show_count'] = noShowCount;
+    data['success_count'] = successCount;
+    if (stops != null) {
+      data['stops'] = stops!.map((v) => v.toJson()).toList();
+    }
     return data;
   }
 }
@@ -162,15 +177,15 @@ class DriverStartLocation {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['address'] = this.address;
-    data['latitude'] = this.latitude;
-    data['longitude'] = this.longitude;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['address'] = address;
+    data['latitude'] = latitude;
+    data['longitude'] = longitude;
     return data;
   }
 }
 
-class Students {
+class Student {
   int? studentId;
   String? studentName;
   int? genderId;
@@ -196,12 +211,14 @@ class Students {
   String? pickupAddress;
   double? pickupLatitude;
   double? pickupLongitude;
-  String? dropoffTime;
-  String? dropoffAddress;
-  double? dropoffLatitude;
-  double? dropoffLongitude;
+  String? dropOffTime;
+  String? dropOffAddress;
+  double? dropOffLatitude;
+  double? dropOffLongitude;
+  int? remainingSeconds;
+  String? studentStopStatus;
 
-  Students({
+  Student({
     this.studentId,
     this.studentName,
     this.genderId,
@@ -227,13 +244,15 @@ class Students {
     this.pickupAddress,
     this.pickupLatitude,
     this.pickupLongitude,
-    this.dropoffTime,
-    this.dropoffAddress,
-    this.dropoffLatitude,
-    this.dropoffLongitude,
+    this.dropOffTime,
+    this.dropOffAddress,
+    this.dropOffLatitude,
+    this.dropOffLongitude,
+    this.remainingSeconds,
+    this.studentStopStatus,
   });
 
-  Students.fromJson(Map<String, dynamic> json) {
+  Student.fromJson(Map<String, dynamic> json) {
     studentId = json['student_id'];
     studentName = json['student_name'];
     genderId = json['gender_id'];
@@ -254,57 +273,170 @@ class Students {
     driverTipAmount = json['driver_tip_amount'];
     totalPayableToDriver = json['total_payable_to_driver'];
     specialInstructions = json['special_instructions'];
+    addOnsYesNo = <AddOnsYesNo>[];
     if (json['add_ons_yes_no'] != null) {
-      addOnsYesNo = <AddOnsYesNo>[];
       json['add_ons_yes_no'].forEach((v) {
-        addOnsYesNo!.add(new AddOnsYesNo.fromJson(v));
+        addOnsYesNo!.add(AddOnsYesNo.fromJson(v));
       });
     }
     pickupTime = json['pickup_time'];
     pickupAddress = json['pickup_address'];
     pickupLatitude = json['pickup_latitude'];
     pickupLongitude = json['pickup_longitude'];
-    dropoffTime = json['dropoff_time'];
-    dropoffAddress = json['dropoff_address'];
-    dropoffLatitude = json['dropoff_latitude'];
-    dropoffLongitude = json['dropoff_longitude'];
+    dropOffTime = json['dropoff_time'];
+    dropOffAddress = json['dropoff_address'];
+    dropOffLatitude = json['dropoff_latitude'];
+    dropOffLongitude = json['dropoff_longitude'];
+    remainingSeconds = json['remaining_seconds'] ?? 0;
+    studentStopStatus = json['student_stop_status'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['student_id'] = this.studentId;
-    data['student_name'] = this.studentName;
-    data['gender_id'] = this.genderId;
-    data['gender'] = this.gender;
-    data['grade_id'] = this.gradeId;
-    data['grade'] = this.grade;
-    data['institution_id'] = this.institutionId;
-    data['institution_name'] = this.institutionName;
-    data['client_order_id'] = this.clientOrderId;
-    data['client_id'] = this.clientId;
-    data['for_am_period'] = this.forAmPeriod;
-    data['timeframe'] = this.timeframe;
-    data['for_group_trip'] = this.forGroupTrip;
-    data['student_trip_status_id'] = this.studentTripStatusId;
-    data['student_trip_status'] = this.studentTripStatus;
-    data['payable_to_driver_amount'] = this.payableToDriverAmount;
-    data['billable_to_client_amount'] = this.billableToClientAmount;
-    data['driver_tip_amount'] = this.driverTipAmount;
-    data['total_payable_to_driver'] = this.totalPayableToDriver;
-    data['special_instructions'] = this.specialInstructions;
-    if (this.addOnsYesNo != null) {
-      data['add_ons_yes_no'] = this.addOnsYesNo!
-          .map((v) => v.toJson())
-          .toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['student_id'] = studentId;
+    data['student_name'] = studentName;
+    data['gender_id'] = genderId;
+    data['gender'] = gender;
+    data['grade_id'] = gradeId;
+    data['grade'] = grade;
+    data['institution_id'] = institutionId;
+    data['institution_name'] = institutionName;
+    data['client_order_id'] = clientOrderId;
+    data['client_id'] = clientId;
+    data['for_am_period'] = forAmPeriod;
+    data['timeframe'] = timeframe;
+    data['for_group_trip'] = forGroupTrip;
+    data['student_trip_status_id'] = studentTripStatusId;
+    data['student_trip_status'] = studentTripStatus;
+    data['payable_to_driver_amount'] = payableToDriverAmount;
+    data['billable_to_client_amount'] = billableToClientAmount;
+    data['driver_tip_amount'] = driverTipAmount;
+    data['total_payable_to_driver'] = totalPayableToDriver;
+    data['special_instructions'] = specialInstructions;
+    if (addOnsYesNo != null) {
+      data['add_ons_yes_no'] = addOnsYesNo!.map((v) => v.toJson()).toList();
     }
-    data['pickup_time'] = this.pickupTime;
-    data['pickup_address'] = this.pickupAddress;
-    data['pickup_latitude'] = this.pickupLatitude;
-    data['pickup_longitude'] = this.pickupLongitude;
-    data['dropoff_time'] = this.dropoffTime;
-    data['dropoff_address'] = this.dropoffAddress;
-    data['dropoff_latitude'] = this.dropoffLatitude;
-    data['dropoff_longitude'] = this.dropoffLongitude;
+    data['pickup_time'] = pickupTime;
+    data['pickup_address'] = pickupAddress;
+    data['pickup_latitude'] = pickupLatitude;
+    data['pickup_longitude'] = pickupLongitude;
+    data['dropoff_time'] = dropOffTime;
+    data['dropoff_address'] = dropOffAddress;
+    data['dropoff_latitude'] = dropOffLatitude;
+    data['dropoff_longitude'] = dropOffLongitude;
+    data['remaining_seconds'] = remainingSeconds;
+    data['student_stop_status'] = studentStopStatus;
+    return data;
+  }
+}
+
+class Stop {
+  int? routeRecordId;
+  int? stopId;
+  int? stopTypeId;
+  String? stopType;
+  int? stopStatusId;
+  String? stopStatus;
+  String? plannedTa;
+  String? etaTime;
+  bool? stopInProgress;
+  bool? stopCompleted;
+  int? studentsCount;
+  List<StudentsList>? studentsList;
+
+  Stop({
+    this.routeRecordId,
+    this.stopId,
+    this.stopTypeId,
+    this.stopType,
+    this.stopStatusId,
+    this.stopStatus,
+    this.plannedTa,
+    this.etaTime,
+    this.stopInProgress,
+    this.stopCompleted,
+    this.studentsCount,
+    this.studentsList,
+  });
+
+  Stop.fromJson(Map<String, dynamic> json) {
+    routeRecordId = json['route_record_id'];
+    stopId = json['stop_id'];
+    stopTypeId = json['stop_type_id'];
+    stopType = json['stop_type'];
+    stopStatusId = json['stop_status_id'];
+    stopStatus = json['stop_status'];
+    plannedTa = json['planned_ta'];
+    etaTime = json['eta_time'] ?? json['actual_ta'];
+    stopInProgress = json['stop_in_progress'];
+    stopCompleted = json['stop_completed'];
+    studentsCount = json['students_count'];
+    studentsList = json['student_list'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['route_record_id'] = routeRecordId;
+    data['stop_id'] = stopId;
+    data['stop_type_id'] = stopTypeId;
+    data['stop_type'] = stopType;
+    data['stop_status_id'] = stopStatusId;
+    data['stop_status'] = stopStatus;
+    data['planned_ta'] = plannedTa;
+    data['eta_time'] = etaTime;
+    data['stop_in_progress'] = stopInProgress;
+    data['stop_completed'] = stopCompleted;
+    data['students_count'] = studentsCount;
+    data['student_list'] = studentsList;
+    return data;
+  }
+}
+
+class StudentsList {
+  int? studentId;
+  bool? noShow;
+  bool? stopSkipped;
+  int? clientOrderId;
+  String? studentName;
+  int? genderId;
+  String? gender;
+  int? gradeId;
+  String? grade;
+
+  StudentsList({
+    this.studentId,
+    this.noShow,
+    this.stopSkipped,
+    this.clientOrderId,
+    this.studentName,
+    this.genderId,
+    this.gender,
+    this.gradeId,
+    this.grade,
+  });
+
+  StudentsList.fromJson(Map<String, dynamic> json) {
+    studentId = json['student_id'];
+    noShow = json['no_show'];
+    stopSkipped = json['stop_skipped'];
+    clientOrderId = json['client_order_id'];
+    studentName = json['student_name'];
+    genderId = json['gender_id'];
+    gender = json['gender'];
+    gradeId = json['grade_id'];
+    grade = json['grade'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['student_id'] = studentId;
+    data['no_show'] = noShow;
+    data['stop_skipped'] = stopSkipped;
+    data['client_order_id'] = clientOrderId;
+    data['student_name'] = studentName;
+    data['gender_id'] = genderId;
+    data['gender'] = gender;
+    data['grade_id'] = gradeId;
     return data;
   }
 }
@@ -323,10 +455,10 @@ class AddOnsYesNo {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['ride_add_on_id'] = this.rideAddOnId;
-    data['ride_add_on_name'] = this.rideAddOnName;
-    data['add_on_checked'] = this.addOnChecked;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['ride_add_on_id'] = rideAddOnId;
+    data['ride_add_on_name'] = rideAddOnName;
+    data['add_on_checked'] = addOnChecked;
     return data;
   }
 }

@@ -59,8 +59,8 @@ extension TripStatusExtension on String {
 }
 
 extension TripStatusColorExtension on TripStatus {
-  print(String message) {
-    print('TripStatus: $this, Message: $message');
+  debugPrint(String message) {
+    debugPrint('TripStatus: $this, Message: $message');
   }
 
   Color get color {
@@ -154,6 +154,30 @@ extension StringFormatingExt on String {
       return null;
     }
   }
+
+  DateTime? get tryDateTimeFromUtc {
+    try {
+      return DateFormat("yyyy-MM-dd hh:mm:ss").tryParse(this, true);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  DateTime? get tryDate {
+    try {
+      return DateFormat("yyyy-MM-dd").tryParse(this);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  DateTime? get tryDateDdMmmmYyyy {
+    try {
+      return DateFormat("dd MMMM yyyy").tryParse(this);
+    } catch (e) {
+      return null;
+    }
+  }
 }
 
 extension NumFormatingExt on num {
@@ -168,6 +192,13 @@ extension NumFormatingExt on num {
 }
 
 extension DateFormatingExt on DateTime {
+  String? get toYyyyMmDd {
+    try {
+      return DateFormat("yyyy-MM-dd").format(this);
+    } catch (e) {
+      return null;
+    }
+  }
   String? get toDdMmYyyy {
     try {
       return DateFormat("dd/MM/yyyy").format(this);
@@ -195,6 +226,14 @@ extension DateFormatingExt on DateTime {
   String? get toMmmDdYyyy {
     try {
       return DateFormat("MMM dd, yyyy").format(this);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  String? get toYyyyMmDdHhMmSsUtc {
+    try {
+      return DateFormat("yyyy-MM-dd HH:mm:ss").format(toUtc());
     } catch (e) {
       return null;
     }
