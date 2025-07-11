@@ -1,12 +1,12 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
 class BottomButtonWidget extends StatelessWidget {
-  final bool isScheduleScreen;
+  final bool isTripScreen;
   final VoidCallback onTap;
 
   const BottomButtonWidget({
     super.key,
-    this.isScheduleScreen = false,
+    this.isTripScreen = false,
     required this.onTap,
   });
 
@@ -19,7 +19,7 @@ class BottomButtonWidget extends StatelessWidget {
         bottom: Constants.safeAreaPadding.bottom + 20.pw,
         top: 10.pw,
       ),
-      child: isScheduleScreen ? Padding(
+      child: !isTripScreen ? Padding(
         padding: EdgeInsets.symmetric(
           horizontal: Constants.isTablet ? 30.pw : 0,
         ),
@@ -49,10 +49,16 @@ class BottomButtonWidget extends StatelessWidget {
 
           /// Submit Button
           Expanded(
-            child: SubmitButton(
-              height: 48.pw,
-              onTap: onTap,
-              title: context.l10n?.startTip ?? "",
+            child: BlocSelector<TripDetailCubit, TripDetailState, bool>(
+              selector: (state) => state.loader,
+              builder: (context, state) {
+                return SubmitButton(
+                  height: 48.pw,
+                  onTap: onTap,
+                  loading: state,
+                  title: context.l10n?.startTrip ?? "",
+                );
+              }
             ),
           ),
         ],

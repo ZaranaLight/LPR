@@ -21,7 +21,7 @@ class MyTripsApi {
         body: body,
       );
       print(response?.statusCode);
-      debugPrint(response?.body);
+      print(response?.body);
       if (response != null) {
         if (response.statusCode == 200 || response.statusCode == 201) {
           return appResponse2FromJson<MyTripsModelClass>(
@@ -38,7 +38,6 @@ class MyTripsApi {
 
   static Future<AppResponse2?> updateTripStatus({
     int? routeRecordId,
-    int? driverId,
     String? status,
     double? latitude,
     double? longitude,
@@ -47,7 +46,6 @@ class MyTripsApi {
     try {
       final body = {
         "route_record_id": routeRecordId,
-        "driver_id": driverId,
         "status": status,
         "current_location": {
           "latitude": latitude,
@@ -94,7 +92,7 @@ class MyTripsApi {
         },
       };
       final response = await ApiService.patchApi(
-        url: EndPoints.updateTripStatusApi,
+        url: EndPoints.updateStudentStatusApi,
         body: body,
       );
       print(response?.statusCode);
@@ -125,6 +123,7 @@ class MyTripsApi {
         queryParams: body,
       );
       print(response?.statusCode);
+      debugPrint(routeRecordId.toString());
       debugPrint(response?.body);
       if (response != null) {
         if (response.statusCode == 200 || response.statusCode == 201) {

@@ -150,10 +150,14 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
   }
 
   @override
-  Future<void> dispose() async {
-    navigationViewController?.clear();
-    if(await GoogleMapsNavigator.isInitialized()){
-      GoogleMapsNavigator.cleanup();
+  void dispose() {
+    try{
+      navigationViewController?.clear();
+      GoogleMapsNavigator.isInitialized().then((value){
+        GoogleMapsNavigator.cleanup();
+      });
+    }catch(e){
+      debugPrint(e.toString());
     }
     super.dispose();
   }

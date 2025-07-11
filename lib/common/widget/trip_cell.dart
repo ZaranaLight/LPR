@@ -52,19 +52,13 @@ class TripCell extends StatelessWidget {
                         vertical: 5.ph,
                       ),
                       decoration: BoxDecoration(
-                        color: routesItem?.tripStatus
-                            ?.toLowerCase()
-                            .toTripStatus()
-                            .opacityColor,
+                        color: routesItem?.tripStatus?.toLowerCase().toTripStatus().opacityColor,
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
                         capitalizeEnum(routesItem?.tripStatus),
                         style: styleW400S12.copyWith(
-                          color: routesItem?.tripStatus
-                              ?.toLowerCase()
-                              .toTripStatus()
-                              .color,
+                          color: routesItem?.tripStatus?.toLowerCase().toTripStatus().color,
                         ),
                       ),
                     ),

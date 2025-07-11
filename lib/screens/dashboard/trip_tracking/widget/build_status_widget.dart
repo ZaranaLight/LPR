@@ -1,9 +1,20 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
 class BuildStatusWidget extends StatelessWidget {
-  const BuildStatusWidget({super.key, required this.student, required this.index, this.stop});
+  const BuildStatusWidget({
+    super.key,
+    required this.studentStatus,
+    required this.student,
+    required this.timeframe,
+    required this.index,
+    this.stop,
+    this.remainingSeconds = 0,
+  });
 
+  final int remainingSeconds;
+  final String studentStatus;
   final Student student;
+  final String? timeframe;
   final Stop? stop;
   final int index;
 
@@ -18,221 +29,189 @@ class BuildStatusWidget extends StatelessWidget {
         );
       },
       child: Builder(
-        key: ValueKey<String>(stop?.stopStatus ?? 'Planned'),
+        key: ValueKey<String>(studentStatus),
         builder: (context) {
           return BlocBuilder<TripTrackingCubit, TripTrackingState>(
             builder: (context, state) {
               final GlobalKey btnKey = GlobalKey();
               final cubit = context.read<TripTrackingCubit>();
-              final status = stop?.stopStatus;
-              if (status == 'Planned' || status == 'In-Progress') {
-                /// Show waiting time button
-                return ColorButton(
-                  title: context.l10n?.startWaitingTime ?? "",
-                  onTap: () => cubit.updateStatus(index, 'WAITING', student.studentId, stop?.stopId),
-                  textColor: ColorRes.primary2,
-                  bgColor: ColorRes.white,
-                  height: 48.ph,
-                  isShowBorder: true,
-                );
-              } else if (status == 'WAITING') {
-                /// Show pick up and no show buttons
+              final status = studentStatus;
+
+              if (timeframe == 'am') {
+                return status == 'pending'
+                    ? ColorButton(
+                        title: context.l10n?.startWaitingTime ?? "",
+                        onTap: () => cubit.updateStatus(
+                          context,
+                          index,
+                          'Waiting',
+                          timeframe,
+                          student.studentId,
+                          remainingSeconds,
+                          stop?.stopId,
+                        ),
+                        textColor: ColorRes.primary2,
+                        bgColor: ColorRes.white,
+                        height: 48.ph,
+                        isShowBorder: true,
+                      )
+                    : Row(
+                        children: [
+                          /// Picked Up Button or Picked Up Time or No Show Time
+                          status == 'waiting' ? Expanded(
+                                  child: SubmitButton(
+                                    title: context.l10n?.pickup2 ?? "",
+                                    onTap: () => cubit.updateStatus(
+                                      context,
+                                      index,
+                                      'Pickup',
+                                      timeframe,
+                                      student.studentId,
+                                      remainingSeconds,
+                                      stop?.stopId,
+                                    ),
+                                  ),
+                                )
+                              : status == 'pickup' || status == 'drop_off'
+                              ? Expanded(
+                                  child: Text(
+                                    "${context.l10n?.pickedUP}: ${stop?.etaTime}",
+                                    style: styleW400S16.copyWith(
+                                      color: ColorRes.darkGreen,
+                                    ),
+                                  ),
+                                )
+                              : status == 'no_show'
+                              ? Expanded(
+                                  child: Text(
+                                    "${context.l10n?.noShow}: ${stop?.etaTime}",
+                                    style: styleW400S16.copyWith(
+                                      color: ColorRes.darkRed,
+                                    ),
+                                  ),
+                                )
+                              : const SizedBox(),
+
+                          /// Space between buttons
+                          13.pw.spaceHorizontal,
+
+                          ///No Show Button or Drop Off Button or Drop Off Time or Empty Widget
+                          if (status == 'waiting')
+                            Expanded(
+                              child: ColorButton(
+                                key: btnKey,
+                                title: context.l10n?.noShow ?? "",
+                                height: 48.ph,
+                                textColor: ColorRes.darkRed,
+                                bgColor: ColorRes.lightRed,
+                                onTap: () {
+                                  context
+                                      .read<TripTrackingCubit>()
+                                      .updateStatus(
+                                        context,
+                                        index,
+                                        'No_show',
+                                        timeframe,
+                                        student.studentId,
+                                        remainingSeconds,
+                                        stop?.stopId,
+                                      );
+                                },
+                              ),
+                            )
+                          else
+                            status == 'pickup'
+                                ? Expanded(
+                                    child: SubmitButton(
+                                      title: context.l10n?.dropOff ?? "",
+                                      onTap: () {
+                                        context
+                                            .read<TripTrackingCubit>()
+                                            .updateStatus(
+                                          context,
+                                              index,
+                                              'Drop_off',
+                                              timeframe,
+                                              student.studentId,
+                                              remainingSeconds,
+                                              stop?.stopId,
+                                            );
+                                      },
+                                    ),
+                                  )
+                                : status == 'drop_off'
+                                ? Text(
+                                    "${context.l10n?.droppedOff}: ${stop?.etaTime}",
+                                    style: styleW400S16.copyWith(
+                                      color: ColorRes.darkGreen,
+                                    ),
+                                    textAlign: TextAlign.start,
+                                  )
+                                : const SizedBox(),
+                        ],
+                      );
+              } else {
                 return Row(
                   children: [
-                    ///Picked up time
-                    Expanded(
-                      child: SubmitButton(
-                        title: context.l10n?.pickup2 ?? "",
-                        onTap: () => cubit.updateStatus(index, 'PICKUP', student.studentId, stop?.stopId),
-                      ),
-                    ),
-
-                    /// Space between buttons
-                    13.pw.spaceHorizontal,
-
-                    ///No Show button with tooltip
-                    Expanded(
-                      child: student.remainingSeconds! <= 0 ? ColorButton(
-                        key: btnKey,
-                        title: context.l10n?.noShow ?? "",
-                        height: 48.ph,
-                        textColor: ColorRes.darkRed,
-                        bgColor: ColorRes.lightRed,
-                        onTap: () {
-                          context.read<TripTrackingCubit>().updateStatus(index, 'NO_SHOW', student.studentId, stop?.stopId);
-                        },
-                      ) : PopupMenuButton(
-                        constraints: BoxConstraints(maxWidth: 90.w),
-                        offset: Offset(0, 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                          side: BorderSide(color: ColorRes.red5),
-                        ),
-                        padding: EdgeInsets.all(12.pw),
-                        color: ColorRes.lightRed3,
-                        itemBuilder: (con) {
-                          return [
-                            PopupMenuItem(
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Row(
-                                  children: [
-                                    /// Info icon
-                                    Container(
-                                      decoration: BoxDecoration(
-                                        color: ColorRes.red5,
-                                        borderRadius: BorderRadius.circular(Constants.isTablet ? 4.pw : 8.pw),
-                                      ),
-                                      padding: EdgeInsets.all(
-                                        Constants.isTablet ? 3.pw : 6.pw,
-                                      ),
-                                      child: AssetsImg(
-                                        imagePath: AssetRes.infoImg,
-                                        height: 10.pw,
-                                        width: 8.pw,
-                                        color: ColorRes.white,
-                                      ),
-                                    ),
-
-                                    /// Space between icon and text
-                                    16.pw.spaceHorizontal,
-
-                                    /// Expanded text
-                                    Expanded(
-                                      child: Text(
-                                        context.l10n?.youShouldWaitForMoreMinutesBeforePick ?? "",
-                                        style: styleW400S16,
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                    /// Picked Up Button or Picked Up Time
+                    status == 'pending'
+                        ? Expanded(
+                            child: SubmitButton(
+                              title: context.l10n?.pickup2 ?? "",
+                              onTap: () => cubit.updateStatus(
+                                context,
+                                index,
+                                'Pickup',
+                                timeframe,
+                                student.studentId,
+                                remainingSeconds,
+                                stop?.stopId,
                               ),
                             ),
-                          ];
-                        },
-                        child: ColorButton(
-                          key: btnKey,
-                          title: context.l10n?.noShow ?? "",
-                          height: 48.ph,
-                          textColor: ColorRes.darkRed,
-                          bgColor: ColorRes.lightRed,
-                        ),
-                      ),
-                    ),
-                  ],
-                );
-              } else if (status == 'Pickup') {
-                return Row(
-                  children: [
-                    /// Picked up time
-                    Expanded(
-                      child: Text(
-                        "Picked Up: 08:00",
-                        style: styleW400S16.copyWith(color: ColorRes.darkGreen),
-                      ),
-                    ),
+                          )
+                        : status == 'pickup' || status == 'drop_off'
+                        ? Expanded(
+                            child: Text(
+                              "${context.l10n?.pickedUP}: ${stop?.etaTime}",
+                              style: styleW400S16.copyWith(
+                                color: ColorRes.darkGreen,
+                              ),
+                            ),
+                          )
+                        : const SizedBox(),
 
                     /// Space between buttons
                     13.pw.spaceHorizontal,
 
-                    ///Drop off button
-                    Expanded(
-                      child: SubmitButton(
-                        title: context.l10n?.dropOff ?? "",
-                        onTap: () {
-                          context.read<TripTrackingCubit>().updateStatus(index, 'DROP_OFF', student.studentId, stop?.stopId);
-                        },
-                      ),
-                    ),
+                    /// Drop Off Button or Drop Off Time or Empty Widget
+                    status == 'pending' || status == 'pickup'
+                        ? Expanded(
+                            child: SubmitButton(
+                              title: context.l10n?.dropOff ?? "",
+                              onTap: () {
+                                context.read<TripTrackingCubit>().updateStatus(
+                                  context,
+                                  index,
+                                  'Drop_off',
+                                  timeframe,
+                                  student.studentId,
+                                  remainingSeconds,
+                                  stop?.stopId,
+                                );
+                              },
+                            ),
+                          )
+                        : status == 'drop_off'
+                        ? Text(
+                            "${context.l10n?.droppedOff}: ${stop?.etaTime}",
+                            style: styleW400S16.copyWith(
+                              color: ColorRes.darkGreen,
+                            ),
+                            textAlign: TextAlign.start,
+                          )
+                        : const SizedBox(),
                   ],
                 );
-              } else if (status == 'DROP_OFF') {
-                return Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    ///Picked up and dropped off times
-                    Text(
-                      "Picked Up: 08:00",
-                      style: styleW400S16.copyWith(color: ColorRes.darkGreen),
-                      textAlign: TextAlign.start,
-                    ),
-
-                    /// Space between times
-                    SizedBox(
-                      child: AssetsImg(
-                        imagePath: AssetRes.rowLineImg,
-                        width: 49.pw,
-                      ),
-                    ),
-
-                    /// Dropped off time
-                    Text(
-                      "${context.l10n?.droppedOff}: ${DateTime.now().hour}:${DateTime.now().minute}",
-                      style: styleW400S16.copyWith(color: ColorRes.darkGreen),
-                      textAlign: TextAlign.start,
-                    ),
-                  ],
-                );
-              } else if (status == 'NO_SHOW') {
-                return PopupMenuButton(
-                  constraints: BoxConstraints(maxWidth: 90.w),
-                  offset: Offset(0, 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(16.0)),
-                    side: BorderSide(color: ColorRes.primary2),
-                  ),
-                  padding: EdgeInsets.all(12.pw),
-                  color: ColorRes.white,
-                  borderRadius: BorderRadius.circular(5.pw),
-                  itemBuilder: (con) {
-                    return [
-                      PopupMenuItem(
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Row(
-                            children: [
-                              /// Info icon
-                              AssetsImg(
-                                imagePath: AssetRes.phoneImg,
-                                width: Constants.horizontalPadding,
-                              ),
-
-                              /// Space between icon and text
-                              16.pw.spaceHorizontal,
-
-                              /// Expanded text
-                              Expanded(
-                                child: Text(
-                                  context.l10n?.callTheDispatchTeamForNoShow ?? "",
-                                  style: styleW400S16,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ];
-                  },
-                  child: Align(
-                    alignment: Alignment(-1, 1),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        vertical: 5.ph,
-                        horizontal: 10.pw,
-                      ),
-                      child: Text(
-                        "${context.l10n?.noShow}: 08:15 AM",
-                        style: styleW400S16.copyWith(
-                          color: ColorRes.darkRed,
-                          height: 0,
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              } else {
-                return const SizedBox();
               }
             },
           );

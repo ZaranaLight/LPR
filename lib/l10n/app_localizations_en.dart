@@ -159,6 +159,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noShow => 'No Show';
 
   @override
+  String get pickedUp => 'Picked Up';
+
+  @override
   String get droppedOff => 'Dropped Off';
 
   @override
@@ -240,7 +243,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mmddyy => 'mm/dd/yy';
 
   @override
-  String get startTip => 'Start Trip';
+  String get startTrip => 'Start Trip';
 
   @override
   String get back => 'Back';
@@ -304,6 +307,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifications => 'Notifications';
+
+  @override
+  String get youMustBeInGeofenceRadius => 'You must be in Geofence Radius.';
 
   @override
   String get youShouldWaitForMoreMinutesBeforePick => 'You should wait for more minutes before Pick Up.';

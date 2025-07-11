@@ -14,6 +14,7 @@ class CustomListView extends StatelessWidget {
     this.onRefresh,
     this.shrinkWrap,
     this.keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual,
+    this.scrollDirection = Axis.vertical,
     this.controller,
   });
 
@@ -28,6 +29,7 @@ class CustomListView extends StatelessWidget {
   final bool? shrinkWrap;
   final Future<void> Function()? onRefresh;
   final ScrollViewKeyboardDismissBehavior keyboardDismissBehavior;
+  final Axis scrollDirection;
   final ScrollController? controller;
 
   @override
@@ -41,14 +43,14 @@ class CustomListView extends StatelessWidget {
               ListView.separated(
                 controller: controller,
                 itemCount: itemCount ?? 0,
+                scrollDirection: scrollDirection,
                 padding: padding ?? EdgeInsets.zero,
                 primary: primary,
                 shrinkWrap: shrinkWrap ?? false,
                 physics: physics ?? AlwaysScrollableScrollPhysics(),
                 itemBuilder: itemBuilder,
                 keyboardDismissBehavior: keyboardDismissBehavior,
-                separatorBuilder:
-                    separatorBuilder ?? ((con, index) => SizedBox()),
+                separatorBuilder: separatorBuilder ?? ((con, index) => SizedBox()),
               ),
               AnimatedSwitcher(
                 duration: 300.milliseconds,

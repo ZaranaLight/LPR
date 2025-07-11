@@ -6,7 +6,10 @@ class AppLoader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CircularProgressIndicator();
+    return AssetsImg(
+      imagePath: AssetRes.loadingGif,
+      height: 10.h,
+    );
   }
 }
 

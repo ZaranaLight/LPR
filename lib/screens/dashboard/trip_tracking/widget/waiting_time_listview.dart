@@ -4,16 +4,18 @@ import 'package:lpr_driver/screens/dashboard/trip_tracking/widget/build_status_w
 class WaitingTimeListview extends StatelessWidget {
   final Routes routeData;
 
-  const WaitingTimeListview({
-    super.key,
-    required this.routeData,
-  });
+  const WaitingTimeListview({super.key, required this.routeData});
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<TripTrackingCubit, TripTrackingState>(
       builder: (context, state) {
-        final students = state.studentsList.isEmpty ? (routeData.students ?? []) : state.studentsList;
+        List<Student> students = state.studentsList;
+
+        if (routeData.timeframe == 'pm') {
+          students = students.reversed.toList();
+        }
+
         return Expanded(
           child: RawScrollbar(
             controller: context.read<TripTrackingCubit>().scrollController,
@@ -32,7 +34,30 @@ class WaitingTimeListview extends StatelessWidget {
                 },
                 itemBuilder: (context, ind) {
                   final item = students[ind];
-                  final studentStop = state.tripDetails?.routeData.stops?.firstWhere((stop) => stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1);
+                  Stop? studentStop;
+
+                  if (routeData.timeframe == 'am') {
+                    studentStop = state.tripDetails?.routeData.stops
+                        ?.firstWhereOrNull((stop) {
+                          return stop.stopType != 'Dropoff' && stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1;
+                        });
+                  } else {
+                    studentStop = state.tripDetails?.routeData.stops
+                        ?.firstWhereOrNull((stop) {
+                          return stop.stopType == 'Dropoff' &&
+                              stop.studentsList?.indexWhere(
+                                    (student) =>
+                                        student.studentId == item.studentId,
+                                  ) !=
+                                  -1;
+                        });
+                  }
+
+                  String studentStatus = getStudentTripStatus(
+                    studentStop?.stopType ?? '',
+                    studentStop?.stopStatus ?? '',
+                  );
+
                   return Container(
                     padding: EdgeInsets.only(
                       top: 20.ph,
@@ -67,7 +92,9 @@ class WaitingTimeListview extends StatelessWidget {
                                   /// Exclamation mark icon
                                   InkWell(
                                     onTap: () {
-                                      SpecialInstructionPopup.show(context: context);
+                                      SpecialInstructionPopup.show(
+                                        context: context,
+                                      );
                                     },
                                     child: Padding(
                                       padding: const EdgeInsets.only(top: 3.0),
@@ -85,26 +112,37 @@ class WaitingTimeListview extends StatelessWidget {
                             ),
 
                             /// Timer Container
-                            if (studentStop?.stopStatus == 'Waiting')
-                              Container(
-                                height: 28.pw,
-                                alignment: Alignment.bottomRight,
-                                padding: EdgeInsets.symmetric(
-                                  vertical: 3.ph,
-                                  horizontal: 11.pw,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: ColorRes.lightGreen,
-                                  borderRadius: BorderRadius.circular(9999.pw),
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    context.read<TripTrackingCubit>().formatSeconds(item.remainingSeconds!),
-                                    style: styleW400S16.copyWith(
-                                      color: ColorRes.darkGreen,
+                            if (studentStatus == 'waiting')
+                              BlocSelector<TripTrackingCubit, TripTrackingState, List<Student>>(
+                                selector: (state) => state.studentsList,
+                                builder: (context, state) {
+                                  return Container(
+                                    height: 28.pw,
+                                    alignment: Alignment.bottomRight,
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 3.ph,
+                                      horizontal: 11.pw,
                                     ),
-                                  ),
-                                ),
+                                    decoration: BoxDecoration(
+                                      color: ColorRes.lightGreen,
+                                      borderRadius: BorderRadius.circular(
+                                        50.pw,
+                                      ),
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        context
+                                            .read<TripTrackingCubit>()
+                                            .formatSeconds(
+                                              item.remainingSeconds ?? 0,
+                                            ),
+                                        style: styleW400S16.copyWith(
+                                          color: ColorRes.darkGreen,
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
                               ),
                           ],
                         ),
@@ -156,7 +194,7 @@ class WaitingTimeListview extends StatelessWidget {
                             /// Name Text
                             Expanded(
                               child: Text(
-                                "${context.l10n?.pickup}: 08:15 PM",
+                                "${context.l10n?.pickup2}: ${studentStop?.plannedTa ?? studentStop?.etaTime}",
                                 style: styleW400S16.copyWith(
                                   color: ColorRes.gray,
                                 ),
@@ -169,7 +207,14 @@ class WaitingTimeListview extends StatelessWidget {
                         20.ph.spaceVertical,
 
                         /// Build Status Widget
-                        BuildStatusWidget(index: ind, student: item, stop: studentStop),
+                        BuildStatusWidget(
+                          index: ind,
+                          student: item,
+                          stop: studentStop,
+                          studentStatus: studentStatus,
+                          timeframe: item.timeframe,
+                          remainingSeconds: item.remainingSeconds ?? 0,
+                        ),
                       ],
                     ),
                   );

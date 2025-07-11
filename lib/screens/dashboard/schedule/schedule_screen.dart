@@ -3,7 +3,7 @@ import 'package:lpr_driver/lpr_driver.dart';
 class ScheduleScreen extends StatelessWidget {
   const ScheduleScreen({super.key});
 
-  static const routeName = "schedule";
+  static const routeName = "schedule_screen";
 
   static Widget builder(BuildContext context) {
     return BlocProvider<ScheduleCubit>(
@@ -24,82 +24,14 @@ class ScheduleScreen extends StatelessWidget {
                 /// AppBar
                 AppBar2(
                   title: context.l10n?.scheduledTrips ?? "",
-                  tabBarWidget: SizedBox(
-                    width: 100.w,
-                    child: Wrap(
-                      spacing: 8.pw,
-                      runSpacing: 5.pw,
-                      children: [
-                        appBarButton(
-                          title:
-                              state.rangeStart != null && state.rangeEnd != null
-                              ? formatDateRange(
-                                  state.rangeStart!,
-                                  state.rangeEnd!,
-                                )
-                              : context.l10n?.mmddyy ?? "",
-                          onTap: () {
-                            context
-                                .read<ScheduleCubit>()
-                                .showCustomDateRangePicker(context);
-                          },
-                          isIconShow: true,
-                          isSelectedTab: false,
-                        ),
-
-                        Row(
-                          spacing: 8.pw,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            appBarButton(
-                              title: context.l10n?.amTrips ?? "",
-                              onTap: () {
-                                context.read<ScheduleCubit>().toggleAmTrip();
-                              },
-                              isIconShow: false,
-                              isSelectedTab: state.isAmSelected,
-                            ),
-
-                            appBarButton(
-                              title: context.l10n?.pmTrip ?? "",
-                              onTap: () {
-                                context.read<ScheduleCubit>().togglePmTrip();
-                              },
-                              isIconShow: false,
-                              isSelectedTab: state.isPmSelected,
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+                  tabBarWidget: _buildTabBarContainer(
+                    context,
+                    context.read<ScheduleCubit>(),
                   ),
                 ),
 
-                /// Space
-                8.ph.spaceVertical,
-
-                /// Trip List
-                Expanded(
-                  child: CustomListView(
-                    itemCount: 20,
-                    padding: EdgeInsets.only(
-                      left: Constants.horizontalPadding,
-                      right: Constants.horizontalPadding,
-                      bottom: Constants.safeAreaPadding.bottom,
-                    ),
-                    itemBuilder: (ctx, ind) {
-                      return TripCell(
-                        onTap: () {
-                          context.navigator.pushNamed(
-                            TripDetailScreen.routeName,
-                            arguments: true,
-                          );
-                        },
-                        // status: TripStatus.active,
-                      );
-                    },
-                  ),
-                ),
+                ///Tab content
+                _buildTabContent(context),
               ],
             ),
           ),
@@ -108,45 +40,233 @@ class ScheduleScreen extends StatelessWidget {
     );
   }
 
-  Widget appBarButton({
-    required String title,
-    required Function()? onTap,
-    required bool isIconShow,
-    required bool isSelectedTab,
-  }) {
-    return Material(
-      color: Colors.transparent,
-      child: Ink(
-        decoration: BoxDecoration(
-          border: Border.all(color: ColorRes.borderColor),
-          borderRadius: BorderRadius.circular(30),
-          color: isSelectedTab ? ColorRes.primary : ColorRes.white,
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(30),
-          onTap: onTap,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.pw, vertical: 6.ph),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(
-                  child: Text(
-                    title,
-                    style: styleW400S14.copyWith(
-                      color: isSelectedTab ? ColorRes.white : ColorRes.black,
-                    ),
+  // Widget appBarButton({
+  //   required String title,
+  //   required Function()? onTap,
+  //   required bool isIconShow,
+  //   required bool isSelectedTab,
+  // }) {
+  //   return Material(
+  //     color: Colors.transparent,
+  //     child: Ink(
+  //       decoration: BoxDecoration(
+  //         border: Border.all(color: ColorRes.borderColor),
+  //         borderRadius: BorderRadius.circular(30),
+  //         color: isSelectedTab ? ColorRes.primary : ColorRes.white,
+  //       ),
+  //       child: InkWell(
+  //         borderRadius: BorderRadius.circular(30),
+  //         onTap: onTap,
+  //         child: Padding(
+  //           padding: EdgeInsets.symmetric(horizontal: 16.pw, vertical: 6.ph),
+  //           child: Row(
+  //             mainAxisSize: MainAxisSize.min,
+  //             children: [
+  //               Flexible(
+  //                 child: Text(
+  //                   title,
+  //                   style: styleW400S14.copyWith(
+  //                     color: isSelectedTab ? ColorRes.white : ColorRes.black,
+  //                   ),
+  //                 ),
+  //               ),
+  //
+  //               if (isIconShow) 12.pw.spaceHorizontal,
+  //
+  //               if (isIconShow) SvgAsset(imagePath: AssetRes.calenderIcon),
+  //             ],
+  //           ),
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
+  Widget _buildTabBarContainer(BuildContext context, ScheduleCubit provider) {
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: EdgeInsets.only(
+        right: 18.pw,
+        left: Constants.horizontalPadding,
+      ),
+      child: BlocBuilder<ScheduleCubit, ScheduleState>(
+        bloc: context.read<ScheduleCubit>(),
+        builder: (context, state) {
+          final List<String> tabTexts = [
+            state.startDate != null && state.endDate != null
+                ? formatDateRange(state.startDate!, state.endDate!)
+                : context.l10n?.mmddyy ?? "",
+            context.l10n?.amTrips ?? "",
+            context.l10n?.pmTrips ?? "",
+          ];
+
+          final List<double> tabWidth = [
+            Constants.isTablet ? tabTexts[0].length * (tabTexts[0].length < 10 ? 15 : 9) + 20 : tabTexts[0].length * (tabTexts[0].length < 10 ? 15 : 9),
+            Constants.isTablet ? 106 : 86,
+            Constants.isTablet ? 106 : 86,
+          ];
+          return Stack(
+            children: [
+              /// Sliding background animation
+              AnimatedPositioned(
+                duration: const Duration(milliseconds: 250),
+                curve: Curves.easeIn,
+                left: state.selectedIndex == 0
+                    ? 0
+                    : state.selectedIndex == 1
+                    ? (tabWidth[0] + 8.pw)
+                    : (tabWidth[0] + 8.pw + tabWidth[1] + 8.pw),
+                top: 0,
+                bottom: 0,
+                child: Container(
+                  width: tabWidth[state.selectedIndex],
+                  decoration: BoxDecoration(
+                    color: ColorRes.primary2,
+                    borderRadius: BorderRadius.circular(30),
                   ),
                 ),
+              ),
 
-                if (isIconShow) 12.pw.spaceHorizontal,
+              /// Actual tabs
+              SizedBox(
+                height: 32.ph,
+                child: Row(
+                  children: List<Widget>.generate(3, (index) {
+                    final isSelected = state.selectedIndex == index;
+                    final text = tabTexts[index];
+                    return Builder(
+                      builder: (tabContext) {
+                        return InkWell(
+                          onTap: () async {
+                            provider.changeTab(index);
 
-                if (isIconShow) SvgAsset(imagePath: AssetRes.calenderIcon),
-              ],
+                            if(index == 0) {
+                              await provider.showCustomDateRangePicker(context);
+                            }
+
+                            provider.setTimeFrame(
+                              index == 0
+                                  ? TripLoadType.all.name
+                                  : index == 1
+                                  ? TripLoadType.am.name
+                                  : TripLoadType.pm.name,
+                            );
+                          },
+                          child: _tabWidget(
+                            text,
+                            isSelected,
+                            context,
+                            tabWidth[index],
+                            isIconShow: index == 0 ? true : false,
+                          ),
+                        );
+                      },
+                    );
+                  }),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildTabContent(BuildContext context) {
+    return Expanded(
+      child: BlocBuilder<ScheduleCubit, ScheduleState>(
+        bloc: context.read<ScheduleCubit>(),
+        builder: (context, state) {
+          final direction = state.selectedIndex >= state.previousIndex ? 1.0 : -1.0;
+
+          return AnimatedSwitcher(
+            duration: const Duration(milliseconds: 250),
+            transitionBuilder: (child, animation) {
+              final offsetAnimation = Tween<Offset>(
+                begin: Offset(direction, 0),
+                end: Offset.zero,
+              ).animate(animation);
+
+              return SlideTransition(
+                position: offsetAnimation,
+                child: FadeTransition(opacity: animation, child: child),
+              );
+            },
+
+            child: [
+              TripListWidget(
+                loader: state.loader,
+                screenFrom: 'schedule',
+                key: const ValueKey(0),
+                isFromTripsScreen: false,
+                routesList: state.routesList,
+              ),
+              TripListWidget(
+                loader: state.loader,
+                screenFrom: 'schedule',
+                key: const ValueKey(1),
+                isFromTripsScreen: false,
+                routesList: state.routesList,
+              ),
+              TripListWidget(
+                loader: state.loader,
+                screenFrom: 'schedule',
+                key: const ValueKey(2),
+                isFromTripsScreen: false,
+                routesList: state.routesList,
+              ),
+            ][state.selectedIndex],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _tabWidget(
+    String? text,
+    bool isSelected,
+    BuildContext context,
+    double width, {
+    bool isIconShow = false,
+  }) {
+    return BlocBuilder<ScheduleCubit, ScheduleState>(
+      builder: (context, state) {
+        return Container(
+          width: width,
+          padding: EdgeInsets.symmetric(
+            vertical: Constants.isTablet ? 5.ph : 7.ph,
+          ),
+          margin: EdgeInsets.only(right: 8.pw),
+          decoration: BoxDecoration(
+            color: isSelected ? ColorRes.primary2 : Colors.transparent,
+            borderRadius: BorderRadius.circular(50.pw),
+            border: Border.all(
+              color: isSelected ? Colors.transparent : ColorRes.borderColor,
             ),
           ),
-        ),
-      ),
+          alignment: Alignment.center,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                text ?? "",
+                style: styleW400S14.copyWith(
+                  color: isSelected ? ColorRes.white : ColorRes.black,
+                  height: 0,
+                ),
+              ),
+
+              if (isIconShow) 12.pw.spaceHorizontal,
+
+              if (isIconShow)
+                SvgAsset(
+                  imagePath: AssetRes.calenderIcon,
+                  color: isSelected ? Colors.white : null,
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

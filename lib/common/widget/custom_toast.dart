@@ -157,3 +157,83 @@ void showCustomToast(String msg, {bool? error}) {
     dismissOtherToast: true,
   );
 }
+
+void showCustomTripToast({required String msg, required String icon, required TextStyle textStyle, required bool success, required bool isSVGIcon}) {
+  Widget widget() {
+    Color borderColor = success ? ColorRes.beige : ColorRes.red5;
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            margin: EdgeInsets.only(
+              left: 24.pw,
+              right: 24.pw,
+            ),
+            padding: EdgeInsetsGeometry.symmetric(horizontal: 16.pw, vertical: 12.ph),
+            decoration: BoxDecoration(
+              border: Border.all(color: borderColor),
+              borderRadius: BorderRadius.circular(8.ph),
+              color: success ? ColorRes.white : ColorRes.lightRed3,
+              boxShadow: [
+                BoxShadow(
+                  offset: const Offset(0, 16),
+                  blurRadius: 20,
+                  spreadRadius: -8,
+                  color: ColorRes.black.withValues(alpha: 0.1),
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8.ph),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      /// Icon
+                      Container(
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                        ),
+                        padding: EdgeInsets.all(4.pw),
+                        child: isSVGIcon ? SvgAsset(
+                          imagePath: icon,
+                          height: Constants.horizontalPadding,
+                        ) : AssetsImg(
+                          imagePath: icon,
+                          height: Constants.horizontalPadding,
+                        ),
+                      ),
+
+                      /// Space
+                      SizedBox(width: 15.pw),
+
+                      /// Message
+                      Flexible(
+                        child: Text(
+                          msg,
+                          style: textStyle.copyWith(
+                            color: ColorRes.black2,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  showToastWidget(
+    widget(),
+    duration: const Duration(seconds: 3),
+    handleTouch: true,
+    position: ToastPosition.center,
+    dismissOtherToast: true,
+  );
+}

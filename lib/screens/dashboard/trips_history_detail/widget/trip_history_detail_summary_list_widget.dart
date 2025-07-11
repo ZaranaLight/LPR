@@ -1,10 +1,18 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
 class TripHistoryDetailSummaryListWidget extends StatelessWidget {
-  const TripHistoryDetailSummaryListWidget({super.key});
+  const TripHistoryDetailSummaryListWidget({
+    super.key,
+    required this.student,
+    required this.stop,
+  });
+
+  final Student? student;
+  final Stop? stop;
 
   @override
   Widget build(BuildContext context) {
+    String finalStatus = getStudentTripStatus(stop?.stopType ?? '', stop?.stopStatus ?? '');
     return Container(
       width: double.infinity,
       margin: EdgeInsets.symmetric(horizontal: Constants.horizontalPadding),
@@ -27,36 +35,53 @@ class TripHistoryDetailSummaryListWidget extends StatelessWidget {
           onTap: () {},
           borderRadius: BorderRadius.circular(12.pw),
           child: Padding(
-            padding: EdgeInsets.all( Constants.isTablet?10.pw:16.pw),
+            padding: EdgeInsets.all( Constants.isTablet ? 10.pw : 16.pw),
             child: Column(
-              spacing: Constants.isTablet?8.pw: 12.pw,
+              spacing: Constants.isTablet ? 8.pw : 12.pw,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "Sarah Johnson",
+                      student?.studentName ?? '',
                       style: styleW400S18.copyWith(color: ColorRes.black2),
                     ),
 
                     Container(
-                      height: 28.pw,
-                      decoration: BoxDecoration(
-                        color: ColorRes.lightGreen2,
-                        borderRadius: BorderRadius.circular(9999.pw),
-                      ),
                       padding: EdgeInsets.symmetric(
-                        vertical: 5.pw,
-                        horizontal: 12.pw,
+                        horizontal: 8.pw,
+                        vertical: 5.ph,
                       ),
-                      child: Center(
-                        child: Text(
-                          context.l10n?.success ?? "",
-                          style: styleW400S14.copyWith(color: ColorRes.green),
+                      decoration: BoxDecoration(
+                        color: finalStatus.toStudentStatus().opacityColor,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Text(
+                        capitalizeEnum(finalStatus),
+                        style: styleW400S12.copyWith(
+                          color: finalStatus.toStudentStatus().color,
                         ),
                       ),
                     ),
+
+                    // Container(
+                    //   height: 28.pw,
+                    //   decoration: BoxDecoration(
+                    //     color: ColorRes.lightGreen2,
+                    //     borderRadius: BorderRadius.circular(9999.pw),
+                    //   ),
+                    //   padding: EdgeInsets.symmetric(
+                    //     vertical: 5.pw,
+                    //     horizontal: 12.pw,
+                    //   ),
+                    //   child: Center(
+                    //     child: Text(
+                    //       stop?.stopStatus ?? '',
+                    //       style: styleW400S14.copyWith(color: ColorRes.green),
+                    //     ),
+                    //   ),
+                    // ),
                   ],
                 ),
 
@@ -64,9 +89,9 @@ class TripHistoryDetailSummaryListWidget extends StatelessWidget {
                 Row(
                   spacing:Constants.isTablet?8.pw: 12.pw,
                   children: [
-                    SvgAsset(imagePath: AssetRes.clockIcon, width: Constants.isTablet?8.pw:14.pw),
+                    SvgAsset(imagePath: AssetRes.clockIcon, width: Constants.isTablet ? 8.pw : 14.pw),
                     Text(
-                      '7:35 AM',
+                      (stop?.etaTime ?? stop?.plannedTa) ?? '',
                       style: styleW400S14.copyWith(color: ColorRes.gray),
                     ),
                   ],
@@ -74,21 +99,21 @@ class TripHistoryDetailSummaryListWidget extends StatelessWidget {
 
                 /// People Icon and Students Count
                 Row(
-                  spacing: Constants.isTablet?8.pw:12.pw,
+                  spacing: Constants.isTablet ? 8.pw : 12.pw,
                   children: [
                     SvgAsset(
                       imagePath: AssetRes.locationIcon,
-                      width: Constants.isTablet?8.pw:14.pw,
+                      width: Constants.isTablet ? 8.pw : 14.pw,
                       color: ColorRes.greyShade6,
                     ),
                     Expanded(
                       child: Text(
-                        '123 Park Ave, NY',
+                        (student?.timeframe == 'am' ? student?.pickupAddress : student?.dropOffAddress) ?? '',
                         style: styleW400S14.copyWith(color: ColorRes.gray),
                       ),
                     ),
                     Text(
-                      '\$12',
+                      '\$${student?.totalPayableToDriver?.floorToDouble() ?? 0}',
                       style: styleW400S14.copyWith(color: ColorRes.primary2),
                     ),
                   ],

@@ -1,4 +1,6 @@
+import 'package:geolocator/geolocator.dart';
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:lpr_driver/screens/dashboard/trip_tracking/model/no_show_timer_model.dart';
 
 part 'trip_tracking_state.dart';
 
@@ -8,63 +10,101 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
       refresh(
         state.copyWith(
           tripDetails: argsModel,
+          studentsList: argsModel.routeData.students,
         ),
       );
 
       List<MarkerData> markerList = [];
-      if(argsModel.routeData.timeframe == 'pm' && (argsModel.routeData.students ?? []).isNotEmpty) {
-        markerList.add(MarkerData(
-          id: argsModel.routeData.routeRecordId.toString(),
-          title: '',
-          position: LatLng(latitude: (argsModel.routeData.students ?? []).first.pickupLatitude ?? 0, longitude: (argsModel.routeData.students ?? []).first.pickupLongitude ?? 0),
-          snippet: '',
-        ));
+      if (argsModel.routeData.timeframe == 'pm' &&
+          (argsModel.routeData.students ?? []).isNotEmpty) {
+        markerList.add(
+          MarkerData(
+            id: argsModel.routeData.routeRecordId.toString(),
+            title: '',
+            position: LatLng(
+              latitude:
+                  (argsModel.routeData.students ?? []).first.pickupLatitude ??
+                  0,
+              longitude:
+                  (argsModel.routeData.students ?? []).first.pickupLongitude ??
+                  0,
+            ),
+            snippet: '',
+          ),
+        );
       }
       int index = 0;
       for (var student in (argsModel.routeData.students ?? [])) {
-        if(argsModel.routeData.timeframe == 'am') {
-          markerList.add(MarkerData(
-            id: student.studentId?.toString() ?? '$index',
-            title: student.pickupAddress ?? '',
-            position: LatLng(latitude: student.pickupLatitude ?? 0, longitude: student.pickupLongitude ?? 0),
-            snippet: student.pickupAddress ?? '',
-          ));
+        if (argsModel.routeData.timeframe == 'am') {
+          markerList.add(
+            MarkerData(
+              id: student.studentId?.toString() ?? '$index',
+              title: student.pickupAddress ?? '',
+              position: LatLng(
+                latitude: student.pickupLatitude ?? 0,
+                longitude: student.pickupLongitude ?? 0,
+              ),
+              snippet: student.pickupAddress ?? '',
+            ),
+          );
         } else {
-          markerList.add(MarkerData(
-            id: student.studentId?.toString() ?? '$index',
-            title: student.dropOffAddress ?? '',
-            position: LatLng(latitude: student.dropOffLatitude ?? 0, longitude: student.dropOffLongitude ?? 0),
-            snippet: student.dropOffAddress ?? '',
-          ));
+          markerList.add(
+            MarkerData(
+              id: student.studentId?.toString() ?? '$index',
+              title: student.dropOffAddress ?? '',
+              position: LatLng(
+                latitude: student.dropOffLatitude ?? 0,
+                longitude: student.dropOffLongitude ?? 0,
+              ),
+              snippet: student.dropOffAddress ?? '',
+            ),
+          );
         }
 
         index++;
       }
-      if(argsModel.routeData.timeframe == 'am' && (argsModel.routeData.students ?? []).isNotEmpty) {
-        markerList.add(MarkerData(
-          id: argsModel.routeData.routeRecordId.toString(),
-          title: '',
-          position: LatLng(latitude: (argsModel.routeData.students ?? []).last.dropOffLatitude ?? 0, longitude: (argsModel.routeData.students ?? []).last.dropOffLongitude ?? 0),
-          snippet: '',
-        ));
+      if (argsModel.routeData.timeframe == 'am' &&
+          (argsModel.routeData.students ?? []).isNotEmpty) {
+        markerList.add(
+          MarkerData(
+            id: argsModel.routeData.routeRecordId.toString(),
+            title: '',
+            position: LatLng(
+              latitude:
+                  (argsModel.routeData.students ?? []).last.dropOffLatitude ??
+                  0,
+              longitude:
+                  (argsModel.routeData.students ?? []).last.dropOffLongitude ??
+                  0,
+            ),
+            snippet: '',
+          ),
+        );
       }
 
-      refresh(state.copyWith(
-        markerDataList: markerList,
-      ));
+      refresh(state.copyWith(markerDataList: markerList));
     }
-
-    debugPrint('---------------------------------------');
-    print(state.markerDataList);
-    debugPrint('---------------------------------------');
 
     getStudentStops(argsModel?.routeData.routeRecordId);
   }
 
   final ScrollController scrollController = ScrollController();
   final pageFlipKey = GlobalKey<PageFlipBuilderState>();
+  List<NoShowTimerModel> timerList = [];
 
-  final Map<int, Timer> _timers = {};
+  @override
+  Future<void> close() {
+    print('CLOSEd ============================================');
+
+    int index = 0;
+    for (var model in timerList) {
+      print(index);
+      model.timer?.cancel();
+
+      index++;
+    }
+    return super.close();
+  }
 
   void refresh(TripTrackingState state) {
     if (!isClosed) {
@@ -79,19 +119,24 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
           refresh(state.copyWith(loader: true));
         }
 
-        final model = await MyTripsApi.getTripStops(routeRecordId: routeRecordId);
+        final model = await MyTripsApi.getTripStops(
+          routeRecordId: routeRecordId,
+        );
 
         if (model != null) {
-          Map<String, dynamic>? jsonRouteData = state.tripDetails?.routeData.toJson();
+          Map<String, dynamic>? jsonRouteData = state.tripDetails?.routeData
+              .toJson();
 
-          if(model.data?.stops != null) {
-            jsonRouteData?['stops'] = model.data?.stops?.map((v) => v.toJson()).toList();
+          if (model.data?.stops != null) {
+            jsonRouteData?['stops'] = model.data?.stops
+                ?.map((v) => v.toJson())
+                .toList();
           }
 
           Routes tripRoute = Routes.fromJson(jsonRouteData!);
           TripDetailArgs tripDetails = TripDetailArgs(
             routeData: tripRoute,
-            isScheduleScreen: state.tripDetails!.isScheduleScreen,
+            isTripScreen: state.tripDetails!.isTripScreen,
           );
 
           refresh(state.copyWith(tripDetails: tripDetails));
@@ -103,52 +148,111 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
     }
   }
 
-  Future<void> updateStatus(int index, String newStatus, int? studentId, int? stopId, {bool showLoader = true}) async {
+  Future<void> updateStatus(
+    BuildContext context,
+    int index,
+    String newStatus,
+    String? timeframe,
+    int? studentId,
+    int remainingSeconds,
+    int? stopId, {
+    bool showLoader = true,
+  }) async {
     try {
       if (showLoader) {
         refresh(state.copyWith(loader: true));
       }
 
-      if(newStatus == 'WAITING') {
-        List<Stop> stopsList = state.tripDetails?.routeData.stops ?? [];
+      double studentLatitude = (timeframe == "am" ? state.studentsList[index].pickupLatitude : state.studentsList[index].dropOffLatitude) ?? 0;
+      double studentLongitude = (timeframe == "am" ? state.studentsList[index].dropOffLatitude : state.studentsList[index].dropOffLongitude) ?? 0;
 
-        int currentStopIndex = stopsList.indexWhere((stop) => stop.stopId == stopId);
-        if(currentStopIndex != -1) {
-          stopsList[currentStopIndex].stopStatus = 'WAITING';
+      final userLocation = await getCurrentLocation();
+      double nextStopDistance = Geolocator.distanceBetween(userLocation.latitude, userLocation.longitude, studentLatitude, studentLongitude);
+
+      if(context.mounted) {
+        if(remainingSeconds > 0 && newStatus == 'No_show') {
+          showCustomTripToast(
+            success: false,
+            isSVGIcon: true,
+            textStyle: styleW400S16,
+            icon: AssetRes.redSquareExclamation,
+            msg: context.l10n?.youShouldWaitForMoreMinutesBeforePick ?? '',
+          );
+
+        } else if(nextStopDistance > 5 || (studentLatitude == 0 || studentLongitude == 0)) {
+          showCustomTripToast(
+            success: false,
+            isSVGIcon: true,
+            textStyle: styleW400S16,
+            icon: AssetRes.redSquareExclamation,
+            msg: context.l10n?.youMustBeInGeofenceRadius ?? '',
+          );
+
+        } else {
+          if (newStatus == 'Waiting') {
+            List<Stop> stopsList = state.tripDetails?.routeData.stops ?? [];
+
+            int currentStopIndex = stopsList.indexWhere((stop) => stop.stopId == stopId);
+
+            if (currentStopIndex != -1) {
+              stopsList[currentStopIndex].stopType = 'Waiting';
+              stopsList[currentStopIndex].stopStatus = 'Finished';
+            }
+            Map<String, dynamic>? jsonRouteData = state.tripDetails?.routeData.toJson();
+
+            jsonRouteData?['stops'] = stopsList.map((v) => v.toJson()).toList();
+
+            List<Map<String, dynamic>> jsonStudentsData = state.studentsList.map((v) => v.toJson()).toList();
+
+            List<Student> studentsDataList = [];
+            for (var v in jsonStudentsData) {
+              studentsDataList.add(Student.fromJson(v));
+            }
+
+            Routes tripRoute = Routes.fromJson(jsonRouteData!);
+
+            TripDetailArgs tripDetails = TripDetailArgs(
+              routeData: tripRoute,
+              isTripScreen: state.tripDetails!.isTripScreen,
+            );
+
+            refresh(
+              state.copyWith(
+                tripDetails: tripDetails,
+                studentsList: studentsDataList,
+              ),
+            );
+
+            startCountdown(index);
+          } else {
+            final userLocation = await getCurrentLocation();
+
+            final model = await MyTripsApi.updateTripStudentStatus(
+              routeRecordId: state.tripDetails?.routeData.routeRecordId,
+              stopId: stopId,
+              studentId: studentId,
+              status: newStatus,
+              latitude: userLocation.latitude,
+              longitude: userLocation.longitude,
+              timestamp: DateTime.now().toYyyyMmDdHhMmSsUtc,
+            );
+
+            if (model != null && (model.success ?? false)) {
+              await getStudentStops(state.tripDetails?.routeData.routeRecordId);
+            }
+            if(newStatus == 'No_show' && context.mounted) {
+              showCustomTripToast(
+                success: true,
+                isSVGIcon: false,
+                textStyle: styleW500S16,
+                icon: AssetRes.phoneImg,
+                msg: context.l10n?.callTheDispatchTeamForNoShow ?? '',
+              );
+            }
+          }
         }
-        Map<String, dynamic>? jsonRouteData = state.tripDetails?.routeData.toJson();
-
-        jsonRouteData?['stops'] = stopsList.map((v) => v.toJson()).toList();
-
-        Routes tripRoute = Routes.fromJson(jsonRouteData!);
-        TripDetailArgs tripDetails = TripDetailArgs(
-          routeData: tripRoute,
-          isScheduleScreen: state.tripDetails!.isScheduleScreen,
-        );
-
-        refresh(state.copyWith(tripDetails: tripDetails));
-
-        startCountdown(index);
-      } else {
-        final userLocation = await getCurrentLocation();
-
-        final model = await MyTripsApi.updateTripStudentStatus(
-          routeRecordId: state.tripDetails?.routeData.routeRecordId,
-          stopId: stopId,
-          studentId: studentId,
-          status: newStatus,
-          latitude: userLocation.latitude,
-          longitude: userLocation.longitude,
-          timestamp: DateTime.now().toYyyyMmDdHhMmSsUtc,
-        );
-
-        if (model != null && (model.success ?? false)) {
-          await getStudentStops(state.tripDetails?.routeData.routeRecordId);
-        }
-        // if(newStatus != 'NO_SHOW') {
-        //   startCountdown(index);
-        // }
       }
+
     } catch (e, stack) {
       showCatchToast(e.toString(), e, stack);
     }
@@ -157,24 +261,70 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
 
   void startCountdown(int index) {
     cancelCountdown(index);
-    _timers[index] = Timer.periodic(const Duration(seconds: 1), (timer) {
-      final updatedList = List<Student>.from(state.studentsList);
-      final student = updatedList[index];
-      final remaining = student.remainingSeconds;
-      if (remaining! <= 1) {
-        timer.cancel();
-        _timers.remove(index);
-        updatedList[index].remainingSeconds = 0;
-      } else {
-        updatedList[index].remainingSeconds = remaining - 1;
+
+    final timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      final remaining = (PrefService.getInt(PrefKeys.amStopWaitingTime) * 60) - timer.tick;
+      if (remaining <= 0) {
+        cancelCountdown(index);
       }
-      refresh(state.copyWith(studentsList: updatedList));
+      print("Remaining Second ===> $remaining");
+
+      final updatedList = List<Student>.from(state.studentsList)
+        ..[index] = state.studentsList[index].copyWith(
+          remainingSeconds: remaining,
+        );
+      refresh(state.copyWith(studentsList: List.from([...updatedList])));
     });
+
+    timerList.add(
+      NoShowTimerModel(
+        studentId: state.studentsList[index].studentId,
+        timer: timer,
+      ),
+    );
+
+    refresh(
+      state.copyWith(
+        studentsList: List.from(
+          [...state.studentsList]
+            ..[index] = state.studentsList[index].copyWith(
+              remainingSeconds:
+                  PrefService.getInt(PrefKeys.amStopWaitingTime) * 60,
+            ),
+        ),
+      ),
+    );
   }
 
+  /*
+  * void startCountdown(int index) {
+    cancelCountdown(index);
+    timers[index] = Timer.periodic(Duration(seconds: 1), (timer) {
+      final student = state.studentsList[index];
+      final remaining = student.remainingSeconds;
+
+      print('===========================================================================================================================');
+      print(student.remainingSeconds);
+      print('===========================================================================================================================');
+      if (remaining! <= 1) {
+        timer.cancel();
+        // timers.remove(index);
+        state.studentsList[index].remainingSeconds = 0;
+      } else {
+        state.studentsList[index].remainingSeconds = remaining - 1;
+      }
+      refresh(state.copyWith(studentsList: state.studentsList));
+    });
+  }*/
+
   void cancelCountdown(int index) {
-    _timers[index]?.cancel();
-    _timers.remove(index);
+    final studentId = state.studentsList[index].studentId;
+    for (int index = 0; index < timerList.length; index++) {
+      if (timerList[index].studentId == studentId) {
+        timerList[index].timer?.cancel();
+      }
+    }
+    timerList.removeWhere((e) => e.studentId == studentId);
   }
 
   String formatSeconds(int seconds) {

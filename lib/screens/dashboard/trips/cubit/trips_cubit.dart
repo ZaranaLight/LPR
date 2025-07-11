@@ -27,10 +27,6 @@ class TripsCubit extends Cubit<TripsState> {
     // await getMyTripsAPI(showLoader: true);
   }
 
-  setSelectedTripIndex(int tripIndex) async {
-    refresh(state.copyWith(tripIndex: tripIndex));
-  }
-
   Future<void> refreshMyTripsApi(BuildContext context) async {
     await getMyTripsAPI(showLoader: false);
   }
@@ -58,8 +54,6 @@ class TripsCubit extends Cubit<TripsState> {
               mainRoutesList: List.from([...(model.data?.routes ?? [])]),
             ),
           );
-          refresh(state.copyWith(routesRecordsIds: model.data?.routeRecordIds));
-          refresh(state.copyWith(routesCount: model.data?.routesCount));
         }
       } catch (e, stack) {
         showCatchToast(e.toString(), e, stack);

@@ -1,36 +1,45 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
 class TripListWidget extends StatelessWidget {
-  const TripListWidget({super.key});
+  const TripListWidget({
+    super.key,
+    required this.routesList,
+    required this.loader,
+    required this.isFromTripsScreen,
+    required this.screenFrom,
+    this.tripRoute = TripDetailScreen.routeName,
+  });
+
+  final bool loader;
+  final bool isFromTripsScreen;
+  final String screenFrom;
+  final String tripRoute;
+  final List<Routes> routesList;
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<TripsCubit, TripsState>(
-      builder: (context, state) {
-        return CustomListView(
-          itemCount: state.routesList.length,
-          emptyWidget: NoDataFoundScreen(),
-          onRefresh: () => context.read<TripsCubit>().refreshMyTripsApi(context),
-          showEmptyWidget: state.routesList.isEmpty && !state.loader,
-          padding: EdgeInsets.only(
-            left: Constants.horizontalPadding,
-            right: Constants.horizontalPadding,
-            top: Constants.isTablet ? 5.pw : 8.pw,
-            bottom: Constants.safeAreaPadding.bottom + 20.pw,
-          ),
-          itemBuilder: (ctx, ind) {
-            return TripCell(
-              routesItem: state.routesList[ind],
-              onTap: () async {
-                await checkLocationPermission(context);
-                navigatorKey.currentState?.context.navigator.pushNamed(
-                  TripDetailScreen.routeName,
-                  arguments: TripDetailArgs(
-                    isScheduleScreen: false,
-                    routeData: state.routesList[ind],
-                  ),
-                );
-              },
+    return CustomListView(
+      itemCount: routesList.length,
+      emptyWidget: NoDataFoundScreen(),
+      onRefresh: () => screenFrom == 'trips' ? context.read<TripsCubit>().refreshMyTripsApi(context) : screenFrom == 'schedule' ? context.read<ScheduleCubit>().refreshMyTripsApi(context) : context.read<TripHistoryCubit>().refreshMyTripsApi(context),
+      showEmptyWidget: routesList.isEmpty && !loader,
+      padding: EdgeInsets.only(
+        left: Constants.horizontalPadding,
+        right: Constants.horizontalPadding,
+        top: Constants.isTablet ? 5.pw : 8.pw,
+        bottom: Constants.safeAreaPadding.bottom + 20.pw,
+      ),
+      itemBuilder: (ctx, ind) {
+        return TripCell(
+          routesItem: routesList[ind],
+          onTap: () async {
+            await checkLocationPermission(context);
+            navigatorKey.currentState?.context.navigator.pushNamed(
+              tripRoute,
+              arguments: TripDetailArgs(
+                isTripScreen: isFromTripsScreen,
+                routeData: routesList[ind],
+              ),
             );
           },
         );

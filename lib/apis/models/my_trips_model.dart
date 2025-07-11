@@ -1,3 +1,4 @@
+import 'package:lpr_driver/apis/models/trip_stops_list_model.dart';
 import 'package:lpr_driver/common/extensions.dart';
 
 class MyTripsModelClass {
@@ -186,37 +187,39 @@ class DriverStartLocation {
 }
 
 class Student {
-  int? studentId;
-  String? studentName;
-  int? genderId;
-  String? gender;
-  int? gradeId;
-  String? grade;
-  int? institutionId;
-  String? institutionName;
-  int? clientOrderId;
-  int? clientId;
-  bool? forAmPeriod;
-  String? timeframe;
-  bool? forGroupTrip;
-  int? studentTripStatusId;
-  String? studentTripStatus;
-  int? payableToDriverAmount;
-  int? billableToClientAmount;
-  int? driverTipAmount;
-  int? totalPayableToDriver;
-  String? specialInstructions;
-  List<AddOnsYesNo>? addOnsYesNo;
-  String? pickupTime;
-  String? pickupAddress;
-  double? pickupLatitude;
-  double? pickupLongitude;
-  String? dropOffTime;
-  String? dropOffAddress;
-  double? dropOffLatitude;
-  double? dropOffLongitude;
-  int? remainingSeconds;
-  String? studentStopStatus;
+  final int? studentId;
+  final String? studentName;
+  final int? genderId;
+  final String? gender;
+  final int? gradeId;
+  final String? grade;
+  final int? institutionId;
+  final String? institutionName;
+  final int? clientOrderId;
+  final int? clientId;
+  final bool? forAmPeriod;
+  final String? timeframe;
+  final bool? forGroupTrip;
+  final int? studentTripStatusId;
+  final String? studentTripStatus;
+  final double? payableToDriverAmount;
+  final double? billableToClientAmount;
+  final double? driverTipAmount;
+  final double? totalPayableToDriver;
+  final String? specialInstructions;
+  final List<AddOnsYesNo>? addOnsYesNo;
+  final String? pickupTime;
+  final String? pickupAddress;
+  final double? pickupLatitude;
+  final double? pickupLongitude;
+  final String? dropOffTime;
+  final String? dropOffAddress;
+  final double? dropOffLatitude;
+  final double? dropOffLongitude;
+  final String? studentStopStatus;
+
+  /// Extra Parameter
+  final int? remainingSeconds;
 
   Student({
     this.studentId,
@@ -252,82 +255,142 @@ class Student {
     this.studentStopStatus,
   });
 
-  Student.fromJson(Map<String, dynamic> json) {
-    studentId = json['student_id'];
-    studentName = json['student_name'];
-    genderId = json['gender_id'];
-    gender = json['gender'];
-    gradeId = json['grade_id'];
-    grade = json['grade'];
-    institutionId = json['institution_id'];
-    institutionName = json['institution_name'];
-    clientOrderId = json['client_order_id'];
-    clientId = json['client_id'];
-    forAmPeriod = json['for_am_period'];
-    timeframe = json['timeframe'];
-    forGroupTrip = json['for_group_trip'];
-    studentTripStatusId = json['student_trip_status_id'];
-    studentTripStatus = json['student_trip_status'];
-    payableToDriverAmount = json['payable_to_driver_amount'];
-    billableToClientAmount = json['billable_to_client_amount'];
-    driverTipAmount = json['driver_tip_amount'];
-    totalPayableToDriver = json['total_payable_to_driver'];
-    specialInstructions = json['special_instructions'];
-    addOnsYesNo = <AddOnsYesNo>[];
-    if (json['add_ons_yes_no'] != null) {
-      json['add_ons_yes_no'].forEach((v) {
-        addOnsYesNo!.add(AddOnsYesNo.fromJson(v));
-      });
-    }
-    pickupTime = json['pickup_time'];
-    pickupAddress = json['pickup_address'];
-    pickupLatitude = json['pickup_latitude'];
-    pickupLongitude = json['pickup_longitude'];
-    dropOffTime = json['dropoff_time'];
-    dropOffAddress = json['dropoff_address'];
-    dropOffLatitude = json['dropoff_latitude'];
-    dropOffLongitude = json['dropoff_longitude'];
-    remainingSeconds = json['remaining_seconds'] ?? 0;
-    studentStopStatus = json['student_stop_status'];
-  }
+  Student copyWith({
+    int? studentId,
+    String? studentName,
+    int? genderId,
+    String? gender,
+    int? gradeId,
+    String? grade,
+    int? institutionId,
+    String? institutionName,
+    int? clientOrderId,
+    int? clientId,
+    bool? forAmPeriod,
+    String? timeframe,
+    bool? forGroupTrip,
+    int? studentTripStatusId,
+    String? studentTripStatus,
+    double? payableToDriverAmount,
+    double? billableToClientAmount,
+    double? driverTipAmount,
+    double? totalPayableToDriver,
+    String? specialInstructions,
+    List<AddOnsYesNo>? addOnsYesNo,
+    String? pickupTime,
+    String? pickupAddress,
+    double? pickupLatitude,
+    double? pickupLongitude,
+    String? dropOffTime,
+    String? dropOffAddress,
+    double? dropOffLatitude,
+    double? dropOffLongitude,
+    int? remainingSeconds,
+    String? studentStopStatus,
+  }) =>
+      Student(
+        studentId: studentId ?? this.studentId,
+        studentName: studentName ?? this.studentName,
+        genderId: genderId ?? this.genderId,
+        gender: gender ?? this.gender,
+        gradeId: gradeId ?? this.gradeId,
+        grade: grade ?? this.grade,
+        institutionId: institutionId ?? this.institutionId,
+        institutionName: institutionName ?? this.institutionName,
+        clientOrderId: clientOrderId ?? this.clientOrderId,
+        clientId: clientId ?? this.clientId,
+        forAmPeriod: forAmPeriod ?? this.forAmPeriod,
+        timeframe: timeframe ?? this.timeframe,
+        forGroupTrip: forGroupTrip ?? this.forGroupTrip,
+        studentTripStatusId: studentTripStatusId ?? this.studentTripStatusId,
+        studentTripStatus: studentTripStatus ?? this.studentTripStatus,
+        payableToDriverAmount: double.tryParse('${payableToDriverAmount ?? this.payableToDriverAmount ?? 0}'),
+        billableToClientAmount: double.tryParse('${billableToClientAmount ?? this.billableToClientAmount ?? 0}'),
+        driverTipAmount: double.tryParse('${driverTipAmount ?? this.driverTipAmount ?? 0}'),
+        totalPayableToDriver: double.tryParse('${totalPayableToDriver ?? this.totalPayableToDriver ?? 0}'),
+        specialInstructions: specialInstructions ?? this.specialInstructions,
+        addOnsYesNo: addOnsYesNo ?? this.addOnsYesNo,
+        pickupTime: pickupTime ?? this.pickupTime,
+        pickupAddress: pickupAddress ?? this.pickupAddress,
+        pickupLatitude: pickupLatitude ?? this.pickupLatitude,
+        pickupLongitude: pickupLongitude ?? this.pickupLongitude,
+        dropOffTime: dropOffTime ?? this.dropOffTime,
+        dropOffAddress: dropOffAddress ?? this.dropOffAddress,
+        dropOffLatitude: dropOffLatitude ?? this.dropOffLatitude,
+        dropOffLongitude: dropOffLongitude ?? this.dropOffLongitude,
+        remainingSeconds: remainingSeconds ?? this.remainingSeconds,
+        studentStopStatus: studentStopStatus ?? this.studentStopStatus,
+      );
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['student_id'] = studentId;
-    data['student_name'] = studentName;
-    data['gender_id'] = genderId;
-    data['gender'] = gender;
-    data['grade_id'] = gradeId;
-    data['grade'] = grade;
-    data['institution_id'] = institutionId;
-    data['institution_name'] = institutionName;
-    data['client_order_id'] = clientOrderId;
-    data['client_id'] = clientId;
-    data['for_am_period'] = forAmPeriod;
-    data['timeframe'] = timeframe;
-    data['for_group_trip'] = forGroupTrip;
-    data['student_trip_status_id'] = studentTripStatusId;
-    data['student_trip_status'] = studentTripStatus;
-    data['payable_to_driver_amount'] = payableToDriverAmount;
-    data['billable_to_client_amount'] = billableToClientAmount;
-    data['driver_tip_amount'] = driverTipAmount;
-    data['total_payable_to_driver'] = totalPayableToDriver;
-    data['special_instructions'] = specialInstructions;
-    if (addOnsYesNo != null) {
-      data['add_ons_yes_no'] = addOnsYesNo!.map((v) => v.toJson()).toList();
-    }
-    data['pickup_time'] = pickupTime;
-    data['pickup_address'] = pickupAddress;
-    data['pickup_latitude'] = pickupLatitude;
-    data['pickup_longitude'] = pickupLongitude;
-    data['dropoff_time'] = dropOffTime;
-    data['dropoff_address'] = dropOffAddress;
-    data['dropoff_latitude'] = dropOffLatitude;
-    data['dropoff_longitude'] = dropOffLongitude;
-    data['remaining_seconds'] = remainingSeconds;
-    data['student_stop_status'] = studentStopStatus;
-    return data;
-  }
+  factory Student.fromJson(Map<String, dynamic> json) => Student(
+    studentId: json['student_id'],
+    studentName: json['student_name'],
+    genderId: json['gender_id'],
+    gender: json['gender'],
+    gradeId: json['grade_id'],
+    grade: json['grade'],
+    institutionId: json['institution_id'],
+    institutionName: json['institution_name'],
+    clientOrderId: json['client_order_id'],
+    clientId: json['client_id'],
+    forAmPeriod: json['for_am_period'],
+    timeframe: json['timeframe'],
+    forGroupTrip: json['for_group_trip'],
+    studentTripStatusId: json['student_trip_status_id'],
+    studentTripStatus: json['student_trip_status'],
+    payableToDriverAmount: double.tryParse('${json['payable_to_driver_amount'] ?? 0}'),
+    billableToClientAmount: double.tryParse('${json['billable_to_client_amount'] ?? 0}'),
+    driverTipAmount: double.tryParse('${json['driver_tip_amount'] ?? 0}'),
+    totalPayableToDriver: double.tryParse('${json['total_payable_to_driver'] ?? 0}'),
+    specialInstructions: json['special_instructions'],
+    addOnsYesNo: json['add_ons_yes_no'] == null ? [] : List<AddOnsYesNo>.from(json['add_ons_yes_no'].map((x) => AddOnsYesNo.fromJson(x))),
+    pickupTime: json['pickup_time'],
+    pickupAddress: json['pickup_address'],
+    pickupLatitude: (json['pickup_latitude'] as num?)?.toDouble(),
+    pickupLongitude: (json['pickup_longitude'] as num?)?.toDouble(),
+    dropOffTime: json['dropoff_time'],
+    dropOffAddress: json['dropoff_address'],
+    dropOffLatitude: (json['dropoff_latitude'] as num?)?.toDouble(),
+    dropOffLongitude: (json['dropoff_longitude'] as num?)?.toDouble(),
+    remainingSeconds: json['remaining_seconds'] ?? 0,
+    studentStopStatus: json['student_stop_status'],
+  );
+
+  Map<String, dynamic> toJson() => {
+    'student_id': studentId,
+    'student_name': studentName,
+    'gender_id': genderId,
+    'gender': gender,
+    'grade_id': gradeId,
+    'grade': grade,
+    'institution_id': institutionId,
+    'institution_name': institutionName,
+    'client_order_id': clientOrderId,
+    'client_id': clientId,
+    'for_am_period': forAmPeriod,
+    'timeframe': timeframe,
+    'for_group_trip': forGroupTrip,
+    'student_trip_status_id': studentTripStatusId,
+    'student_trip_status': studentTripStatus,
+    'payable_to_driver_amount': payableToDriverAmount,
+    'billable_to_client_amount': billableToClientAmount,
+    'driver_tip_amount': driverTipAmount,
+    'total_payable_to_driver': totalPayableToDriver,
+    'special_instructions': specialInstructions,
+    'add_ons_yes_no': addOnsYesNo == null
+        ? []
+        : List<dynamic>.from(addOnsYesNo!.map((x) => x.toJson())),
+    'pickup_time': pickupTime,
+    'pickup_address': pickupAddress,
+    'pickup_latitude': pickupLatitude,
+    'pickup_longitude': pickupLongitude,
+    'dropoff_time': dropOffTime,
+    'dropoff_address': dropOffAddress,
+    'dropoff_latitude': dropOffLatitude,
+    'dropoff_longitude': dropOffLongitude,
+    'remaining_seconds': remainingSeconds,
+    'student_stop_status': studentStopStatus,
+  };
 }
 
 class Stop {
@@ -343,6 +406,7 @@ class Stop {
   bool? stopCompleted;
   int? studentsCount;
   List<StudentsList>? studentsList;
+  Location? location;
 
   Stop({
     this.routeRecordId,
@@ -357,6 +421,7 @@ class Stop {
     this.stopCompleted,
     this.studentsCount,
     this.studentsList,
+    this.location,
   });
 
   Stop.fromJson(Map<String, dynamic> json) {
@@ -371,7 +436,13 @@ class Stop {
     stopInProgress = json['stop_in_progress'];
     stopCompleted = json['stop_completed'];
     studentsCount = json['students_count'];
-    studentsList = json['student_list'];
+    studentsList = <StudentsList>[];
+    if (json['students'] != null) {
+      json['students'].forEach((v) {
+        studentsList!.add(StudentsList.fromJson(v));
+      });
+    }
+    location = json['location'] != null ? Location.fromJson(json['location']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -387,7 +458,10 @@ class Stop {
     data['stop_in_progress'] = stopInProgress;
     data['stop_completed'] = stopCompleted;
     data['students_count'] = studentsCount;
-    data['student_list'] = studentsList;
+    if (studentsList != null) {
+      data['students'] = studentsList!.map((v) => v.toJson()).toList();
+    }
+    data['location'] = location?.toJson();
     return data;
   }
 }

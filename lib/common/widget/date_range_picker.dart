@@ -8,8 +8,7 @@ class CustomDateRangeCalendar extends StatefulWidget {
   const CustomDateRangeCalendar({super.key, required this.onRangeSelected});
 
   @override
-  State<CustomDateRangeCalendar> createState() =>
-      CustomDateRangeCalendarState();
+  State<CustomDateRangeCalendar> createState() => CustomDateRangeCalendarState();
 }
 
 class CustomDateRangeCalendarState extends State<CustomDateRangeCalendar> {

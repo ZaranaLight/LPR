@@ -1,39 +1,60 @@
 part of 'schedule_cubit.dart';
 
 class ScheduleState extends Equatable {
-  final bool loader;
-  final bool isAmSelected;
-  final bool isPmSelected;
-  final DateTime? rangeStart;
-  final DateTime? rangeEnd;
-
-
   const ScheduleState({
     this.loader = false,
-    this.isAmSelected = false,
-    this.isPmSelected = false,
-    this.rangeStart,
-    this.rangeEnd,
+    this.selectedIndex = 0,
+    this.previousIndex = 0,
+    this.timeframe = "",
+    this.startDate,
+    this.endDate,
+    this.mainRoutesList = const [],
   });
+
+  final bool loader;
+  final int selectedIndex;
+  final int previousIndex;
+  final String timeframe;
+  final DateTime? startDate;
+  final DateTime? endDate;
+  final List<Routes> mainRoutesList;
 
   ScheduleState copyWith({
     bool? loader,
-    bool? isAmSelected,
-    bool? isPmSelected,
-    DateTime? rangeStart,
-    DateTime? rangeEnd,
+    int? selectedIndex,
+    int? previousIndex,
+    String? timeframe,
+    DateTime? startDate,
+    DateTime? endDate,
+    List<Routes>? mainRoutesList,
     bool clearDateTimeRange = false,
   }) {
     return ScheduleState(
       loader: loader ?? this.loader,
-      isAmSelected: isAmSelected ?? this.isAmSelected,
-      isPmSelected: isPmSelected ?? this.isPmSelected,
-      rangeStart: clearDateTimeRange ? null : rangeStart ?? this.rangeStart,
-      rangeEnd: clearDateTimeRange ? null : rangeEnd ?? this.rangeEnd,
+      selectedIndex: selectedIndex ?? this.selectedIndex,
+      mainRoutesList: mainRoutesList ?? this.mainRoutesList,
+      timeframe: timeframe ?? this.timeframe,
+      startDate: clearDateTimeRange ? null : startDate ?? this.startDate,
+      endDate: clearDateTimeRange ? null : endDate ?? this.endDate,
+      previousIndex: previousIndex ?? this.previousIndex,
     );
   }
 
   @override
-  List<Object?> get props => [loader, isAmSelected, isPmSelected, rangeStart,
-    rangeEnd,];
+  List<Object?> get props => [
+    loader,
+    selectedIndex,
+    previousIndex,
+    mainRoutesList,
+    timeframe,
+    startDate,
+    endDate,
+  ];
+
+  List<Routes> get routesList {
+    if(timeframe == 'all') {
+      return mainRoutesList;
+    }
+    return mainRoutesList.where((element) => element.timeframe == timeframe).toList();
+  }
 }

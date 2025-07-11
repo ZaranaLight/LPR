@@ -9,7 +9,6 @@ class TripTrackingState extends Equatable {
     this.markerDataList = const [],
   });
 
-
   final bool loader;
   final bool isMapScreen;
   final List<Student> studentsList;
@@ -42,6 +41,85 @@ class TripTrackingState extends Equatable {
   ];
 
   bool get isSuccessBtnEnable {
-    return tripDetails?.routeData.stops?.every((stop) => stop.stopStatus == 'DROP_OFF' || stop.stopStatus == 'NO_SHOW') ?? false;
+    return tripDetails?.routeData.stops?.every(
+          (stop) =>
+              stop.stopStatus == 'Drop_off' || stop.stopStatus == 'No_show',
+        ) ??
+        false;
+  }
+
+  String get nextStopName {
+    Stop? nextStop;
+
+    if (tripDetails?.routeData.timeframe == 'am') {
+      nextStop = tripDetails?.routeData.stops?.firstWhereOrNull(
+        (stop) => stop.stopType == 'Pickup' && stop.stopStatus != 'Finished',
+      );
+    } else {
+      nextStop = tripDetails?.routeData.stops?.firstWhereOrNull(
+        (stop) => stop.stopType == 'Dropoff' && stop.stopStatus != 'Finished',
+      );
+    }
+
+    if ((nextStop?.studentsList?.isNotEmpty ?? false) &&
+        (nextStop?.studentsList?.first.studentName?.isNotEmpty ?? false)) {
+      return nextStop?.studentsList?.first.studentName ?? '';
+    } else if ((tripDetails?.routeData.students?.isNotEmpty ?? false) &&
+        (tripDetails?.routeData.students?.first.institutionName?.isNotEmpty ??
+            false)) {
+      return tripDetails?.routeData.students?.first.institutionName ?? '';
+    }
+    return "";
+  }
+
+  String get nextStopAddress {
+    Stop? nextStop;
+
+    if (tripDetails?.routeData.timeframe == 'am') {
+      nextStop = tripDetails?.routeData.stops?.firstWhereOrNull(
+        (stop) => stop.stopType == 'Pickup' && stop.stopStatus != 'Finished',
+      );
+    } else {
+      nextStop = tripDetails?.routeData.stops?.firstWhereOrNull(
+        (stop) => stop.stopType == 'Dropoff' && stop.stopStatus != 'Finished',
+      );
+    }
+
+    if (nextStop?.location?.address?.isNotEmpty ?? false) {
+      return nextStop?.location?.address ?? "";
+    } else if (tripDetails?.routeData.students?.isNotEmpty ?? false) {
+      return tripDetails?.routeData.students?.first.dropOffAddress ?? '';
+    }
+    return "";
+  }
+
+  bool get isTripCompleted {
+    if (tripDetails?.routeData.timeframe == 'am') {
+      int? pickedStopsCount = tripDetails?.routeData.stops
+          ?.where((stop) => (stop.stopType != 'Dropoff'))
+          .toList()
+          .length;
+      int? droppedStopsCount = tripDetails?.routeData.stops
+          ?.where(
+            (stop) =>
+                stop.stopType == 'Dropoff' && stop.stopStatus == 'Finished',
+          )
+          .toList()
+          .length;
+      return pickedStopsCount == droppedStopsCount;
+    } else {
+      int? pickedStopsCount = tripDetails?.routeData.stops
+          ?.where((stop) => (stop.stopType != 'Dropoff'))
+          .toList()
+          .length;
+      int? droppedStopsCount = tripDetails?.routeData.stops
+          ?.where(
+            (stop) =>
+                stop.stopType == 'Dropoff' && stop.stopStatus == 'Finished',
+          )
+          .toList()
+          .length;
+      return pickedStopsCount == droppedStopsCount;
+    }
   }
 }

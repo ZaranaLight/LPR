@@ -1,7 +1,10 @@
 class EndPoints {
-  static const domain =
-      "http://lpr-production-lb-02-683325853.us-east-1.elb.amazonaws.com/backend/";
+  // static const domain = "http://lpr-production-lb-02-683325853.us-east-1.elb.amazonaws.com/backend/";
+  static const domain = "https://api.lprstudenttransport.com/backend/";
   static const baseUrl = "${domain}api/v2/";
+
+  /// ------------------------------------ Authentications ----------------------------------------
+  static const appSettings = "${baseUrl}app/mobile-settings";
 
   /// ------------------------------------ Authentications ----------------------------------------
   static const login = "${baseUrl}auth/login";
@@ -14,7 +17,7 @@ class EndPoints {
   static const myTripsApi = "${baseUrl}routes/listForDriver";
 
   //================== Trip Detail
-  static const updateTripStatusApi = "${baseUrl}routes/status";
+  static const updateTripStatusApi = "${baseUrl}routes/statusForDriver";
 
   //================== Trip Map And Stop List
   static const updateStudentStatusApi = "${baseUrl}students/statusForDriver";

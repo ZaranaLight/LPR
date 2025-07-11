@@ -1,7 +1,11 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
+part 'trip_history_state.dart';
+
 class TripHistoryCubit extends Cubit<TripHistoryState> {
-  TripHistoryCubit() : super(TripHistoryState());
+  TripHistoryCubit() : super(TripHistoryState(selectedIndex: 0, previousIndex: 0)) {
+    init();
+  }
 
   void refresh(TripHistoryState state) {
     if (!isClosed) {
@@ -9,17 +13,9 @@ class TripHistoryCubit extends Cubit<TripHistoryState> {
     }
   }
 
-  void toggleAmTrip() {
-    refresh(state.copyWith(isAmSelected: !state.isAmSelected));
-  }
-
-  void togglePmTrip() {
-    refresh(state.copyWith(isPmSelected: !state.isPmSelected));
-  }
-
   Future<void> showCustomDateRangePicker(BuildContext context) async {
-    DateTime? rangeStart;
-    DateTime? rangeEnd;
+    DateTime? startDate;
+    DateTime? endDate;
 
     await showDialog(
       context: context,
@@ -31,20 +27,70 @@ class TripHistoryCubit extends Cubit<TripHistoryState> {
           padding: const EdgeInsets.all(16),
           child: CustomDateRangeCalendar(
             onRangeSelected: (start, end) {
-              rangeStart = start;
-              rangeEnd = end;
-              refresh(state.copyWith(rangeStart: start, rangeEnd: end));
+              startDate = start;
+              endDate = end;
+              refresh(state.copyWith(startDate: start, endDate: end));
             },
           ),
         ),
       ),
     );
-    
-
 
     // Optional: Use the selected dates
-    if (rangeStart != null && rangeEnd != null) {
-      debugPrint('Selected Range: $rangeStart → $rangeEnd');
+    if (startDate != null && endDate != null) {
+      debugPrint('Selected Range: $startDate → $endDate');
+      getMyTripsAPI(loadType: 'date-range', startDate: startDate?.toYyyyMmDd ?? '', endDate: endDate?.toYyyyMmDd ?? '');
     }
+  }
+
+  void init() {
+    setTimeFrame("all");
+    callApi();
+  }
+
+  Future<void> callApi({bool showLoader = true}) async {
+    await getMyTripsAPI(showLoader: showLoader);
+  }
+
+  setTimeFrame(String timeframe) async {
+    refresh(state.copyWith(timeframe: timeframe));
+  }
+
+  Future<void> refreshMyTripsApi(BuildContext context) async {
+    await getMyTripsAPI(showLoader: false);
+  }
+
+  Future<void> getMyTripsAPI({String loadType = 'history', bool showLoader = true, String startDate = '', String endDate = ''}) async {
+    if (!state.loader) {
+      try {
+        if (showLoader) {
+          refresh(state.copyWith(loader: true));
+        }
+
+        final model = await MyTripsApi.getMyTripsAPI(
+          loadType: loadType,
+          timeFrame: 'all',
+          startDate: startDate,
+          endDate: endDate,
+        );
+
+        if (model != null) {
+          refresh(
+            state.copyWith(
+              mainRoutesList: List.from([...(model.data?.routes ?? [])]),
+            ),
+          );
+        }
+      } catch (e, stack) {
+        showCatchToast(e.toString(), e, stack);
+      }
+      refresh(state.copyWith(loader: false));
+    }
+  }
+
+  void changeTab(int index) {
+    refresh(
+      state.copyWith(previousIndex: state.selectedIndex, selectedIndex: index),
+    );
   }
 }

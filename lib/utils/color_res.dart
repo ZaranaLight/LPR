@@ -7,6 +7,7 @@ class ColorRes {
   static const Color black4 = Color(0xFF34373F);
   static const Color black5 = Color(0xFF28292A);
   static const Color black6 = Color(0xFF2A2A2A);
+  static const Color black7 = Color(0xFF030512);
   static const Color white = Color(0xFFFFFFFF);
   static const Color white2 = Color(0xFFF0F0F0);
   static const Color primary = Color(0xFFC4A356);
@@ -47,6 +48,6 @@ class ColorRes {
   static const Color darkGreen = Color(0xFF34A853);
   static const Color darkBlue = Color(0xFF2563EB);
   static const Color darkGrey = Color(0xFF4B5563);
-  static const Color creamyBeige = Color(0xFFf4ede0);
-  static const Color beige = Color(0xFFcaa664);
+  static const Color creamyBeige = Color(0xFFF4EDE0);
+  static const Color beige = Color(0xFFCAA664);
 }

@@ -393,6 +393,12 @@ abstract class AppLocalizations {
   /// **'No Show'**
   String get noShow;
 
+  /// No description provided for @pickedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked Up'**
+  String get pickedUp;
+
   /// No description provided for @droppedOff.
   ///
   /// In en, this message translates to:
@@ -559,7 +565,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Start Trip'**
-  String get startTip;
+  String get startTrip;
 
   /// No description provided for @back.
   ///
@@ -686,6 +692,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications'**
   String get notifications;
+
+  /// No description provided for @youMustBeInGeofenceRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'You must be in Geofence Radius.'**
+  String get youMustBeInGeofenceRadius;
 
   /// No description provided for @youShouldWaitForMoreMinutesBeforePick.
   ///

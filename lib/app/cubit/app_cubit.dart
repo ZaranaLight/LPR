@@ -1,4 +1,5 @@
 import 'package:lpr_driver/apis/models/setting_models.dart';
+import 'package:lpr_driver/apis/app_settings_api.dart';
 import 'package:lpr_driver/lpr_driver.dart';
 
 part 'app_state.dart';
@@ -36,6 +37,9 @@ class AppCubit extends Cubit<AppState> {
   }
 
   Future<void> callApis() async {
-    await Future.wait([]);
+    final appSettings = await AppSettingsApi.getAppSettings();
+
+    await PrefService.set(PrefKeys.amStopWaitingTime, appSettings?.data?.amStopWaitingTimeMins?.toInt());
+    await PrefService.set(PrefKeys.pmStopWaitingTime, appSettings?.data?.pmStopWaitingTimeMins?.toInt());
   }
 }

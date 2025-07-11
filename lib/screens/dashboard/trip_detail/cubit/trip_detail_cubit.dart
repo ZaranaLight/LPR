@@ -137,7 +137,6 @@ class TripDetailCubit extends Cubit<TripDetailState> {
         status: 'STARTED',
         latitude: userLocation.latitude,
         longitude: userLocation.longitude,
-        driverId: state.tripDetails?.routeData.driverId,
         timestamp: DateTime.now().toYyyyMmDdHhMmSsUtc,
         routeRecordId: state.tripDetails?.routeData.routeRecordId,
       );

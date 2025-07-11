@@ -29,7 +29,7 @@ extension ValidationExt on String {
     final hasUppercase = contains(RegExp(r'[A-Z]'));
     final hasLowercase = contains(RegExp(r'[a-z]'));
     final hasNumber = contains(RegExp(r'[0-9]'));
-    final hasSymbol = contains(RegExp(r'[!@#\$%^&*(),.?":{}|<>_\[\]\\/~`+=-]'));
+    final hasSymbol = contains(RegExp(r'[!@#$%^&*(),.?":{}|<>_\[\]\\/~`+=-]'));
 
     return hasMinLength &&
         hasUppercase &&
@@ -39,19 +39,26 @@ extension ValidationExt on String {
   }
 }
 
+String getStudentTripStatus(String stopType, String stopStatus) {
+  return stopType == 'Pickup' && stopStatus == 'In-Progress'
+      ? 'pending' : stopType == 'Pickup' && stopStatus == 'Finished'
+      ? 'pickup' : stopType == 'Dropoff' && stopStatus == 'Finished'
+      ? 'drop_off' : stopType == 'No_show' && stopStatus == 'Finished'
+      ? 'no_show' : stopType == 'Waiting' && stopStatus == 'Finished'
+      ? 'waiting' : 'pending';
+}
+
 extension TripStatusExtension on String {
   TripStatus toTripStatus() {
     switch (toLowerCase()) {
-      case 'upcoming':
-        return TripStatus.upcoming;
-      case 'active':
-        return TripStatus.active;
-      case 'completed':
-        return TripStatus.completed;
-      case 'cancelled':
-        return TripStatus.cancelled;
       case 'pending':
         return TripStatus.pending;
+      case 'in-progress':
+        return TripStatus.active;
+      case 'success':
+        return TripStatus.success;
+      case 'cancelled':
+        return TripStatus.cancelled;
       default:
         throw Exception('Unknown TripStatus: $this');
     }
@@ -67,14 +74,12 @@ extension TripStatusColorExtension on TripStatus {
     switch (this) {
       case TripStatus.active:
         return ColorRes.green;
-      case TripStatus.upcoming:
-        return ColorRes.primary2;
-      case TripStatus.completed:
+      case TripStatus.pending:
+        return ColorRes.beige;
+      case TripStatus.success:
         return ColorRes.darkGrey;
       case TripStatus.cancelled:
         return ColorRes.red2;
-      case TripStatus.pending:
-        return ColorRes.primary2;
     }
   }
 
@@ -82,14 +87,61 @@ extension TripStatusColorExtension on TripStatus {
     switch (this) {
       case TripStatus.active:
         return ColorRes.lightGreen;
-      case TripStatus.upcoming:
+      case TripStatus.pending:
         return ColorRes.lightPrimaryColor;
-      case TripStatus.completed:
+      case TripStatus.success:
         return ColorRes.lightGray3;
       case TripStatus.cancelled:
         return ColorRes.lightRed;
-      case TripStatus.pending:
+    }
+  }
+}
+
+extension StudentStatusExtension on String {
+  StudentStatus toStudentStatus() {
+    switch (toLowerCase()) {
+      case 'pickup':
+        return StudentStatus.pickup;
+      case 'drop_off':
+        return StudentStatus.dropOff;
+      case 'no_show':
+        return StudentStatus.noShow;
+      case 'pending':
+        return StudentStatus.pending;
+      default:
+        throw Exception('Unknown StudentStatus: $this');
+    }
+  }
+}
+
+extension StudentStatusColorExtension on StudentStatus {
+  debugPrint(String message) {
+    debugPrint('StudentStatus: $this, Message: $message');
+  }
+
+  Color get color {
+    switch (this) {
+      case StudentStatus.pickup:
+        return ColorRes.green;
+      case StudentStatus.dropOff:
+        return ColorRes.green;
+      case StudentStatus.noShow:
+        return ColorRes.beige;
+      case StudentStatus.pending:
+        return ColorRes.darkGrey;
+    }
+  }
+
+  Color get opacityColor {
+    switch (this) {
+      case StudentStatus.pickup:
+        return ColorRes.lightGreen;
+      case StudentStatus.dropOff:
+        return ColorRes.lightGreen;
+      case StudentStatus.noShow:
         return ColorRes.lightPrimaryColor;
+      case StudentStatus.pending:
+        return ColorRes.lightGray3;
     }
   }
 }
@@ -108,8 +160,13 @@ extension TimeFormatExtension on String {
 
 
 String capitalizeEnum(dynamic enumValue) {
-  final name = enumValue.toString().split('.').last;
-  return name[0].toUpperCase() + name.substring(1);
+  final nameList = enumValue.toString().split('_');
+
+  String name = '';
+  for (var nameItem in nameList) {
+    name += '${nameItem[0].toUpperCase() + nameItem.substring(1)} ';
+  }
+  return name;
 }
 
 extension StringFormatingExt on String {
@@ -233,7 +290,7 @@ extension DateFormatingExt on DateTime {
 
   String? get toYyyyMmDdHhMmSsUtc {
     try {
-      return DateFormat("yyyy-MM-dd HH:mm:ss").format(toUtc());
+      return DateFormat("yyyy-MM-ddTHH:mm:ss+0000").format(toUtc());
     } catch (e) {
       return null;
     }

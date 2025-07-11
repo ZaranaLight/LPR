@@ -2,8 +2,6 @@ class AssetRes {
   static const _icons = "assets/icons/";
   static const _images = "assets/images/";
 
-  static const _temp = "assets/temp/";
-
   ///__________________________________ icons __________________________________///
   static const errorIcon = "${_icons}error_icon.svg";
   static const tickRightIcon = "${_icons}tick_right_icon2.svg";
@@ -54,9 +52,9 @@ class AssetRes {
   static const phoneImg = "${_images}phone_img.png";
   static const notificationImg = "${_images}notification_img.png";
   static const finalFlagImg = "${_images}final_flag.png";
+  static const loadingGif = "${_images}loading-gif.gif";
 
   ///__________________________________ temp __________________________________///
-  static const mapImg = "${_temp}map_img.png";
 
   ///__________________________________ fonts __________________________________///
   static const plusJakartaSans = "PlusJakartaSans";
