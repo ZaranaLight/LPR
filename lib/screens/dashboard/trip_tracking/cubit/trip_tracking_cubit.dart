@@ -179,7 +179,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
             msg: context.l10n?.youShouldWaitForMoreMinutesBeforePick ?? '',
           );
 
-        } else if(nextStopDistance > 5 || (studentLatitude == 0 || studentLongitude == 0)) {
+        } else if(nextStopDistance > 2 || (studentLatitude == 0 || studentLongitude == 0)) {
           showCustomTripToast(
             success: false,
             isSVGIcon: true,

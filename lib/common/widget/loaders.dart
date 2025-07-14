@@ -61,6 +61,26 @@ class StackedLoader extends StatelessWidget {
   }
 }
 
+class EmptyLoader extends StatelessWidget {
+  final bool loading;
+  final Widget child;
+
+  const EmptyLoader({super.key, this.loading = false, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        child,
+        if (loading)
+          Positioned.fill(
+            child: ColoredBox(color: ColorRes.black.withValues(alpha: 0.2)),
+          ),
+      ],
+    );
+  }
+}
+
 bool isLoaderDialogOpen = false;
 
 void startLoaderDialog() {

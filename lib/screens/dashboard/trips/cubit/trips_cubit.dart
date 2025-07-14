@@ -36,6 +36,7 @@ class TripsCubit extends Cubit<TripsState> {
       try {
         if (showLoader) {
           refresh(state.copyWith(loader: true));
+          GlobalData.isLoading = true;
         }
 
         final model = await MyTripsApi.getMyTripsAPI(
@@ -59,6 +60,7 @@ class TripsCubit extends Cubit<TripsState> {
         showCatchToast(e.toString(), e, stack);
       }
       refresh(state.copyWith(loader: false));
+      GlobalData.isLoading = false;
     }
   }
 

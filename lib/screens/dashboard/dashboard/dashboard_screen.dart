@@ -17,7 +17,10 @@ class DashboardScreen extends StatelessWidget {
     return BlocBuilder<DashboardCubit, DashboardState>(
       builder: (context, state) {
         return Scaffold(
-          bottomNavigationBar: _BottomBar(),
+          bottomNavigationBar: EmptyLoader(
+            loading: GlobalData.isLoading,
+            child: _BottomBar(),
+          ),
           body: AnimatedSwitcher(
             duration: 200.milliseconds,
             transitionBuilder: (child, animation) {
@@ -124,7 +127,11 @@ class _SingleItem extends StatelessWidget {
           return Material(
             color: Colors.transparent,
             child: InkWell(
-              onTap: () => context.read<DashboardCubit>().onTabChanged(index),
+              onTap: () {
+                if(!GlobalData.isLoading) {
+                  context.read<DashboardCubit>().onTabChanged(index);
+                }
+              },
               borderRadius: BorderRadius.circular(5),
               child: AnimatedSwitcher(
                 duration: 200.milliseconds,

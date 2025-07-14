@@ -1,6 +1,7 @@
 class EndPoints {
   // static const domain = "http://lpr-production-lb-02-683325853.us-east-1.elb.amazonaws.com/backend/";
   static const domain = "https://api.lprstudenttransport.com/backend/";
+  static const webSocketDomain = "wss://api.lprstudenttransport.com:6001";
   static const baseUrl = "${domain}api/v2/";
 
   /// ------------------------------------ Authentications ----------------------------------------

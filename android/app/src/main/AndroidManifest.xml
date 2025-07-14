@@ -7,6 +7,7 @@
     <application
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
         android:label="LPR Driver">
         <activity
             android:name=".MainActivity"

@@ -65,6 +65,7 @@ class ScheduleCubit extends Cubit<ScheduleState> {
       try {
         if (showLoader) {
           refresh(state.copyWith(loader: true));
+          GlobalData.isLoading = true;
         }
 
         final model = await MyTripsApi.getMyTripsAPI(
@@ -85,6 +86,7 @@ class ScheduleCubit extends Cubit<ScheduleState> {
         showCatchToast(e.toString(), e, stack);
       }
       refresh(state.copyWith(loader: false));
+      GlobalData.isLoading = false;
     }
   }
 

@@ -173,8 +173,8 @@ class DriverStartLocation {
 
   DriverStartLocation.fromJson(Map<String, dynamic> json) {
     address = json['address'];
-    latitude = json['latitude'];
-    longitude = json['longitude'];
+    latitude = double.tryParse('${json['latitude'] ?? 0}');
+    longitude = double.tryParse('${json['longitude'] ?? 0}');
   }
 
   Map<String, dynamic> toJson() {
