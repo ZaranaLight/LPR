@@ -14,35 +14,28 @@ class TripDetailCubit extends Cubit<TripDetailState> {
       List<MarkerData> markerList = [];
       if(argsModel.routeData.timeframe == 'pm' && (argsModel.routeData.students ?? []).isNotEmpty) {
         markerList.add(MarkerData(
-          id: argsModel.routeData.routeRecordId.toString(),
           title: '',
           position: LatLng(latitude: (argsModel.routeData.students ?? []).first.pickupLatitude ?? 0, longitude: (argsModel.routeData.students ?? []).first.pickupLongitude ?? 0),
           snippet: '',
         ));
       }
-      int index = 0;
       for (var student in (argsModel.routeData.students ?? [])) {
         if(argsModel.routeData.timeframe == 'am') {
           markerList.add(MarkerData(
-            id: student.studentId?.toString() ?? '$index',
             title: student.pickupAddress ?? '',
             position: LatLng(latitude: student.pickupLatitude ?? 0, longitude: student.pickupLongitude ?? 0),
             snippet: student.pickupAddress ?? '',
           ));
         } else {
           markerList.add(MarkerData(
-            id: student.studentId?.toString() ?? '$index',
             title: student.dropOffAddress ?? '',
             position: LatLng(latitude: student.dropOffLatitude ?? 0, longitude: student.dropOffLongitude ?? 0),
             snippet: student.dropOffAddress ?? '',
           ));
         }
-
-        index++;
       }
       if(argsModel.routeData.timeframe == 'am' && (argsModel.routeData.students ?? []).isNotEmpty) {
         markerList.add(MarkerData(
-          id: argsModel.routeData.routeRecordId.toString(),
           title: '',
           position: LatLng(latitude: (argsModel.routeData.students ?? []).last.dropOffLatitude ?? 0, longitude: (argsModel.routeData.students ?? []).last.dropOffLongitude ?? 0),
           snippet: '',

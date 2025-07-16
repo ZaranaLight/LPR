@@ -7,7 +7,9 @@ class TripTrackingScreen extends StatelessWidget {
   static const routeName = "trip_tracking";
 
   static Widget builder(BuildContext context) {
-    final argsModel = context.args is TripDetailArgs ? context.args as TripDetailArgs : null;
+    final argsModel = context.args is TripDetailArgs
+        ? context.args as TripDetailArgs
+        : null;
 
     return BlocProvider<TripTrackingCubit>(
       create: (c) => TripTrackingCubit(argsModel),
@@ -46,9 +48,7 @@ class TripTrackingScreen extends StatelessWidget {
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withValues(
-                                      alpha: 0.1,
-                                    ),
+                                    color: Colors.black.withValues(alpha: 0.1),
                                     // subtle shadow
                                     offset: Offset(0, 4),
                                     // horizontal, vertical
@@ -96,9 +96,7 @@ class TripTrackingScreen extends StatelessWidget {
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withValues(
-                                      alpha: 0.1,
-                                    ),
+                                    color: Colors.black.withValues(alpha: 0.1),
                                     // subtle shadow
                                     offset: Offset(0, 4),
                                     // horizontal, vertical
@@ -119,9 +117,9 @@ class TripTrackingScreen extends StatelessWidget {
                                     borderRadius: BorderRadius.horizontal(
                                       left: Radius.circular(30),
                                     ),
-                                    onTap: () {
-                                      context.read<TripTrackingCubit>().pageFlipKey.currentState?.flip();
-                                    },
+                                    onTap: context
+                                        .read<TripTrackingCubit>()
+                                        .onPageChanged,
                                     child: Padding(
                                       padding: EdgeInsets.only(
                                         top: 6.ph,
@@ -149,20 +147,12 @@ class TripTrackingScreen extends StatelessWidget {
                   ),
                 ),
 
-                /// Listview Builder
                 Expanded(
-                  child: PageFlipBuilder(
-                    key: context.read<TripTrackingCubit>().pageFlipKey,
-                    interactiveFlipEnabled: false,
-                    flipAxis: Axis.horizontal,
-                    nonInteractiveAnimationDuration: Duration(
-                      milliseconds: 2000,
-                    ),
-                    frontBuilder: (_) => TrackingScreen(parentContext: context),
-                    backBuilder: (_) => MapNavigationScreen(markersList: state.markerDataList, routeId: state.tripDetails?.routeData.routeRecordId),
-                    maxTilt: 0.003,
-                    maxScale: 0.2,
-                    onFlipComplete: (isFrontSide) => debugPrint('front: $isFrontSide'),
+                  child: IndexedStack(
+                    children: [
+                      TrackingScreen(parentContext: context),
+                      MapNavigationScreen(parentContext: context),
+                    ],
                   ),
                 ),
               ],

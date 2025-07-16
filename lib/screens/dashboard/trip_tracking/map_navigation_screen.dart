@@ -1,11 +1,17 @@
 import 'package:lpr_driver/lpr_driver.dart';
 
 class MapNavigationScreen extends StatefulWidget {
-  final List<MarkerData> markersList;
-  final int? routeId;
+  // final List<MarkerData> markersList;
+  // final int? routeId;
+  final BuildContext parentContext;
 
 
-  const MapNavigationScreen({super.key, required this.markersList, this.routeId});
+  const MapNavigationScreen({
+    super.key,
+    required this.parentContext,
+    // required this.markersList,
+    // this.routeId,
+  });
 
   @override
   State<MapNavigationScreen> createState() => _MapNavigationScreenState();
@@ -13,7 +19,7 @@ class MapNavigationScreen extends StatefulWidget {
 
 class _MapNavigationScreenState extends State<MapNavigationScreen> {
 
-  GoogleNavigationViewController? navigationViewController;
+  /*GoogleNavigationViewController? navigationViewController;
   bool navigationSessionInitialized = false;
 
   // Add all markers to the map
@@ -143,11 +149,11 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
     if (mounted) {
       setState(() {});
     }
-  }
+  }*/
 
-  @override
+  /*@override
   void initState() {
-    startNavigation();
+    // startNavigation();
     super.initState();
   }
 
@@ -162,22 +168,26 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
       debugPrint(e.toString());
     }
     super.dispose();
-  }
+  }*/
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: StackedLoader(
-        loading: !navigationSessionInitialized,
-        child: GoogleMapsNavigationView(
-          onViewCreated: onViewCreated,
-          initialNavigationUIEnabledPreference: NavigationUIEnabledPreference.disabled,
-          initialCameraPosition: CameraPosition(
-            target: LatLng(
-              latitude: GlobalData.latitude,
-              longitude: GlobalData.longitude,
+    final context = widget.parentContext;
+    return BlocBuilder<TripTrackingCubit, TripTrackingState>(
+      bloc: context.read<TripTrackingCubit>(),
+      builder: (context, state) => Scaffold(
+        body: StackedLoader(
+          loading: !context.read<TripTrackingCubit>().navigationSessionInitialized,
+          child: GoogleMapsNavigationView(
+            onViewCreated: context.read<TripTrackingCubit>().onViewCreated,
+            initialNavigationUIEnabledPreference: NavigationUIEnabledPreference.disabled,
+            initialCameraPosition: CameraPosition(
+              target: LatLng(
+                latitude: GlobalData.latitude,
+                longitude: GlobalData.longitude,
+              ),
+              zoom: 14,
             ),
-            zoom: 14,
           ),
         ),
       ),

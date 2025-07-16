@@ -61,6 +61,7 @@ class TrackingScreen extends StatelessWidget {
                     ),
                     height: 48.ph,
                     child: ColorButton(
+                      loading: state.loader,
                       bgColor: state.isSuccessBtnEnable ? ColorRes.primary2 : ColorRes.borderColor,
                       textColor: state.isSuccessBtnEnable ? ColorRes.white : ColorRes.greyShade6,
                       onTap: () {

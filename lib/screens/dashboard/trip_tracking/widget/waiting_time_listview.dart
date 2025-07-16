@@ -27,6 +27,7 @@ class WaitingTimeListview extends StatelessWidget {
                 horizontal: Constants.horizontalPadding,
               ),
               child: CustomListView(
+                onRefresh: () => context.read<TripTrackingCubit>().getStudentStops(showLoader: true),
                 controller: context.read<TripTrackingCubit>().scrollController,
                 itemCount: students.length,
                 separatorBuilder: (p0, p1) {

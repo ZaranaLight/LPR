@@ -39,7 +39,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
         return Scaffold(
           bottomNavigationBar: BottomButtonWidget(
             isTripScreen: state.tripDetails!.isTripScreen,
-            isTripInProgress: routeData?.tripStatus?.toLowerCase().toTripStatus() == TripStatus.active,
+            isTripInProgress: routeData?.tripStatus?.toLowerCase().toTripStatus() == TripStatus.pending,
             onTap: () => context.read<TripDetailCubit>().updateTripStatus(context),
           ),
           backgroundColor: ColorRes.white,
@@ -263,13 +263,11 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
 }
 
 class MarkerData {
-  String id;
   LatLng position;
   String title;
   String snippet;
 
   MarkerData({
-    required this.id,
     required this.position,
     required this.title,
     required this.snippet,

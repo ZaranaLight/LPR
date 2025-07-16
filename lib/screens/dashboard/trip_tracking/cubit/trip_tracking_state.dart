@@ -6,24 +6,28 @@ class TripTrackingState extends Equatable {
     this.loader = false,
     this.tripDetails,
     this.markerDataList = const [],
+    this.pageIndex = 0,
   });
 
   final bool loader;
   final List<Student> studentsList;
   final TripDetailArgs? tripDetails;
   final List<MarkerData> markerDataList;
+  final int pageIndex;
 
   TripTrackingState copyWith({
     List<Student>? studentsList,
     bool? loader,
     TripDetailArgs? tripDetails,
     List<MarkerData>? markerDataList,
+    int? pageIndex,
   }) {
     return TripTrackingState(
       studentsList: studentsList ?? this.studentsList,
       loader: loader ?? this.loader,
       tripDetails: tripDetails ?? this.tripDetails,
       markerDataList: markerDataList ?? this.markerDataList,
+      pageIndex: pageIndex ?? this.pageIndex,
     );
   }
 
@@ -33,14 +37,11 @@ class TripTrackingState extends Equatable {
     studentsList,
     tripDetails,
     markerDataList,
+    pageIndex,
   ];
 
   bool get isSuccessBtnEnable {
-    return tripDetails?.routeData.stops?.every(
-          (stop) =>
-              stop.stopStatus == 'Drop_off' || stop.stopStatus == 'No_show',
-        ) ??
-        false;
+    return tripDetails?.routeData.stops?.every((stop) => stop.stopStatus == 'Drop_off' || stop.stopStatus == 'No_show') ?? false;
   }
 
   String get nextStopName {
@@ -56,12 +57,9 @@ class TripTrackingState extends Equatable {
       );
     }
 
-    if ((nextStop?.studentsList?.isNotEmpty ?? false) &&
-        (nextStop?.studentsList?.first.studentName?.isNotEmpty ?? false)) {
+    if ((nextStop?.studentsList?.isNotEmpty ?? false) && (nextStop?.studentsList?.first.studentName?.isNotEmpty ?? false)) {
       return nextStop?.studentsList?.first.studentName ?? '';
-    } else if ((tripDetails?.routeData.students?.isNotEmpty ?? false) &&
-        (tripDetails?.routeData.students?.first.institutionName?.isNotEmpty ??
-            false)) {
+    } else if ((tripDetails?.routeData.students?.isNotEmpty ?? false) && (tripDetails?.routeData.students?.first.institutionName?.isNotEmpty ?? false)) {
       return tripDetails?.routeData.students?.first.institutionName ?? '';
     }
     return "";
