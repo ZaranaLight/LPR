@@ -54,17 +54,14 @@ class NewPasswordCubit extends Cubit<NewPasswordState> {
     String confirmPwdError = "";
 
     if (state.newPasswordController.text.trim().isEmpty) {
-      newPwdError = context.l10n?.newPasswordIsRequired ?? '';
-    } else if (state.newPasswordController.text.length < 8) {
-      newPwdError = context.l10n?.passwordLengthError ?? '';
+      newPwdError = context.l10n?.pleaseEnterNewPassword ?? '';
+    } else if (!state.newPasswordController.text.isValidPassword()) {
+      newPwdError = context.l10n?.pleaseEnterValidNewPassword ?? '';
     }
     if (state.confirmPasswordController.text.trim().isEmpty) {
-      confirmPwdError = context.l10n?.confirmPasswordIsRequired ?? '';
-    } else if (state.confirmPasswordController.text.length < 8) {
-      confirmPwdError = context.l10n?.passwordLengthError ?? '';
-    } else if (state.newPasswordController.text !=
-        state.confirmPasswordController.text) {
-      confirmPwdError = context.l10n?.passwordsDoNotMatch ?? '';
+      confirmPwdError = context.l10n?.pleaseEnterConfirmNewPassword ?? '';
+    } else if (state.newPasswordController.text != state.confirmPasswordController.text) {
+      confirmPwdError = context.l10n?.newPasswordAndConfirmNewPasswordIsntMatching ?? '';
     }
 
     refresh(

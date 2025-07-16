@@ -237,24 +237,6 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get continueCap;
 
-  /// No description provided for @newPasswordIsRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'New password is required'**
-  String get newPasswordIsRequired;
-
-  /// No description provided for @confirmPasswordIsRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm password is required'**
-  String get confirmPasswordIsRequired;
-
-  /// No description provided for @passwordsDoNotMatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Passwords do not match'**
-  String get passwordsDoNotMatch;
-
   /// No description provided for @userIDISRequired.
   ///
   /// In en, this message translates to:
@@ -272,6 +254,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verify'**
   String get verify;
+
+  /// No description provided for @resendCodeIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in'**
+  String get resendCodeIn;
+
+  /// No description provided for @resend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend'**
+  String get resend;
 
   /// No description provided for @newPassword.
   ///
@@ -308,12 +302,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get save;
-
-  /// No description provided for @passwordLengthError.
-  ///
-  /// In en, this message translates to:
-  /// **'Password must be longer than or equal to 8 characters'**
-  String get passwordLengthError;
 
   /// No description provided for @passwordValidation.
   ///
@@ -614,6 +602,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change Password'**
   String get changePassword;
+
+  /// No description provided for @verifyEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify E-Mail'**
+  String get verifyEmail;
+
+  /// No description provided for @enterEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter E-Mail Address'**
+  String get enterEmailAddress;
+
+  /// No description provided for @pleaseEnterEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Please Enter E-Mail Address.'**
+  String get pleaseEnterEmailAddress;
+
+  /// No description provided for @pleaseEnterValidEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Please Enter Valid E-Mail Address.'**
+  String get pleaseEnterValidEmailAddress;
+
+  /// No description provided for @verifyOTP.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify OTP'**
+  String get verifyOTP;
+
+  /// No description provided for @enterOTP.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter OTP'**
+  String get enterOTP;
+
+  /// No description provided for @pleaseEnterOTP.
+  ///
+  /// In en, this message translates to:
+  /// **'Please Enter OTP.'**
+  String get pleaseEnterOTP;
+
+  /// No description provided for @pleaseEnterValidOTP.
+  ///
+  /// In en, this message translates to:
+  /// **'Please Enter Valid OTP.'**
+  String get pleaseEnterValidOTP;
+
+  /// No description provided for @pleaseEnterNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please Enter New Password.'**
+  String get pleaseEnterNewPassword;
+
+  /// No description provided for @pleaseEnterValidNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please Enter Valid New Password.'**
+  String get pleaseEnterValidNewPassword;
+
+  /// No description provided for @pleaseEnterConfirmNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please Enter Confirm New Password.'**
+  String get pleaseEnterConfirmNewPassword;
+
+  /// No description provided for @newPasswordAndConfirmNewPasswordIsntMatching.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password And Confirm New Password Isn't Matching.'**
+  String get newPasswordAndConfirmNewPasswordIsntMatching;
 
   /// No description provided for @legal.
   ///

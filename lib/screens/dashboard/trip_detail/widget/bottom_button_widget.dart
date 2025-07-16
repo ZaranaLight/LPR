@@ -2,11 +2,13 @@ import 'package:lpr_driver/lpr_driver.dart';
 
 class BottomButtonWidget extends StatelessWidget {
   final bool isTripScreen;
+  final bool? isTripInProgress;
   final VoidCallback onTap;
 
   const BottomButtonWidget({
     super.key,
     this.isTripScreen = false,
+    this.isTripInProgress,
     required this.onTap,
   });
 
@@ -19,19 +21,7 @@ class BottomButtonWidget extends StatelessWidget {
         bottom: Constants.safeAreaPadding.bottom + 20.pw,
         top: 10.pw,
       ),
-      child: !isTripScreen ? Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: Constants.isTablet ? 30.pw : 0,
-        ),
-        child: EmptyButton(
-          onTap: () {
-            context.navigator.pop();
-          },
-          isShowBorder: true,
-          height: 48.pw,
-          title: context.l10n?.back ?? "",
-        ),
-      ) : Row(
+      child: isTripScreen && (isTripInProgress ?? false) ? Row(
         children: [
           Expanded(
             child: EmptyButton(
@@ -62,6 +52,18 @@ class BottomButtonWidget extends StatelessWidget {
             ),
           ),
         ],
+      ) : Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: Constants.isTablet ? 30.pw : 0,
+        ),
+        child: EmptyButton(
+          onTap: () {
+            context.navigator.pop();
+          },
+          isShowBorder: true,
+          height: 48.pw,
+          title: context.l10n?.back ?? "",
+        ),
       ),
     );
   }

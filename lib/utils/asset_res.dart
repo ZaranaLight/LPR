@@ -4,6 +4,7 @@ class AssetRes {
 
   ///__________________________________ icons __________________________________///
   static const errorIcon = "${_icons}error_icon.svg";
+  static const emailIcon = "${_icons}email_icon.svg";
   static const tickRightIcon = "${_icons}tick_right_icon2.svg";
   static const eyeSlashIcon = "${_icons}eye-slash.svg";
   static const eyeOpenIcon = "${_icons}eye_open_icon.svg";

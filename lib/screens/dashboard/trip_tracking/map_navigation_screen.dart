@@ -1,10 +1,11 @@
 import 'package:lpr_driver/lpr_driver.dart';
-import 'package:socket_io_client/socket_io_client.dart' as socket_io;
 
 class MapNavigationScreen extends StatefulWidget {
   final List<MarkerData> markersList;
+  final int? routeId;
 
-  const MapNavigationScreen({super.key, required this.markersList});
+
+  const MapNavigationScreen({super.key, required this.markersList, this.routeId});
 
   @override
   State<MapNavigationScreen> createState() => _MapNavigationScreenState();
@@ -12,7 +13,6 @@ class MapNavigationScreen extends StatefulWidget {
 
 class _MapNavigationScreenState extends State<MapNavigationScreen> {
 
-  // socket_io.Socket? socket;
   GoogleNavigationViewController? navigationViewController;
   bool navigationSessionInitialized = false;
 
@@ -148,8 +148,6 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
   @override
   void initState() {
     startNavigation();
-
-    // socket_io.io('');
     super.initState();
   }
 

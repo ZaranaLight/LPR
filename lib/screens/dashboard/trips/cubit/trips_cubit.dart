@@ -27,7 +27,7 @@ class TripsCubit extends Cubit<TripsState> {
     // await getMyTripsAPI(showLoader: true);
   }
 
-  Future<void> refreshMyTripsApi(BuildContext context) async {
+  Future<void> refreshMyTripsApi() async {
     await getMyTripsAPI(showLoader: false);
   }
 

@@ -2,42 +2,41 @@ part of 'change_password_cubit.dart';
 
 
 class ChangePasswordState extends Equatable {
-  final TextEditingController newPasswordController;
-  final TextEditingController confirmPasswordController;
   final String newPwdError;
   final String confirmPwdError;
+  final String userEmail;
+  final String userOTP;
   final bool loader;
   final bool hidePwd;
   final bool hideConPwd;
 
   ChangePasswordState({
-    String? newPassword,
-    String? confirmPassword,
     this.newPwdError = "",
     this.confirmPwdError = "",
+    this.userEmail = "",
+    this.userOTP = "",
     this.loader = false,
     this.hidePwd = true,
     this.hideConPwd = true,
-  }) : newPasswordController = TextEditingController(text: newPassword),
-        confirmPasswordController = TextEditingController(text: confirmPassword);
+  });
 
   ChangePasswordState copyWith({
     bool? loader,
     bool? hidePwd,
     bool? hideConPwd,
-    String? newPassword,
-    String? confirmPassword,
     String? newPwdError,
     String? confirmPwdError,
+    String? userEmail,
+    String? userOTP,
   }) {
     return ChangePasswordState(
       loader: loader ?? this.loader,
       hidePwd: hidePwd ?? this.hidePwd,
       hideConPwd: hideConPwd ?? this.hideConPwd,
-      newPassword: newPassword ?? newPasswordController.text,
-      confirmPassword: confirmPassword ?? confirmPasswordController.text,
       newPwdError: newPwdError ?? this.newPwdError,
       confirmPwdError: confirmPwdError ?? this.confirmPwdError,
+      userEmail: userEmail ?? this.userEmail,
+      userOTP: userOTP ?? this.userOTP,
     );
   }
 
@@ -46,9 +45,9 @@ class ChangePasswordState extends Equatable {
     loader,
     hidePwd,
     hideConPwd,
-    newPasswordController.text,
-    confirmPasswordController.text,
     newPwdError,
     confirmPwdError,
+    userEmail,
+    userOTP,
   ];
 }

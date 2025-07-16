@@ -31,11 +31,7 @@ extension ValidationExt on String {
     final hasNumber = contains(RegExp(r'[0-9]'));
     final hasSymbol = contains(RegExp(r'[!@#$%^&*(),.?":{}|<>_\[\]\\/~`+=-]'));
 
-    return hasMinLength &&
-        hasUppercase &&
-        hasLowercase &&
-        hasNumber &&
-        hasSymbol;
+    return hasMinLength && hasUppercase && hasLowercase && hasNumber && hasSymbol;
   }
 }
 
@@ -155,6 +151,17 @@ extension TimeFormatExtension on String {
     } catch (e) {
       return this; // fallback in case of error
     }
+  }
+}
+
+extension DurationFormatExtension on Duration {
+  /// Converts a duration into "07:15" or "00:15"
+
+  String formatDuration() {
+    String twoDigits(int n) => n.toString().padLeft(2, '0');
+    final minutes = twoDigits(inMinutes.remainder(60));
+    final seconds = twoDigits(inSeconds.remainder(60));
+    return '$minutes:$seconds';
   }
 }
 

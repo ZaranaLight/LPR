@@ -143,7 +143,7 @@ class TripDetailCubit extends Cubit<TripDetailState> {
 
       if(context.mounted) {
         if (model != null && (model.success ?? false)) {
-          context.navigator.pushReplacementNamed(TripTrackingScreen.routeName, arguments: state.tripDetails);
+          context.navigator.popAndPushNamed(TripTrackingScreen.routeName, arguments: state.tripDetails, result: true);
         } else {
           showCustomToast(context.l10n?.somethingWentWrongPleaseTryAgain ?? '', error: true);
         }

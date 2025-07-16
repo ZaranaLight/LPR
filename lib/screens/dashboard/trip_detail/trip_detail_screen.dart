@@ -34,9 +34,12 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
   Widget build(BuildContext context) {
     return BlocBuilder<TripDetailCubit, TripDetailState>(
       builder: (context, state) {
+        final routeData = state.tripDetails?.routeData;
+        
         return Scaffold(
           bottomNavigationBar: BottomButtonWidget(
             isTripScreen: state.tripDetails!.isTripScreen,
+            isTripInProgress: routeData?.tripStatus?.toLowerCase().toTripStatus() == TripStatus.active,
             onTap: () => context.read<TripDetailCubit>().updateTripStatus(context),
           ),
           backgroundColor: ColorRes.white,
@@ -87,7 +90,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                           child: Material(
                             color: Colors.transparent,
                             child: InkWell(
-                              onTap: context.navigator.pop,
+                              onTap: () => context.navigator.pop(true),
                               borderRadius: BorderRadius.circular(5),
                               child: Padding(
                                 padding: EdgeInsets.symmetric(
@@ -186,7 +189,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                                         child: Builder(
                                           builder: (context) {
                                             return CustomListView(
-                                              itemCount: (state.tripDetails!.routeData.students ?? []).length + 1,
+                                              itemCount: (routeData?.students ?? []).length + 1,
                                               controller: scrollController,
                                               separatorBuilder: (context, index) {
                                                 return Container(
@@ -194,18 +197,18 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                                                 );
                                               },
                                               itemBuilder: (context, index) {
-                                                if (state.tripDetails!.routeData.timeframe == 'pm') {
+                                                if (routeData?.timeframe == 'pm') {
                                                   if (index == 0) {
                                                     // Show DestinationFlagWidget at the top
                                                     return DestinationFlagWidget(
-                                                      student: (state.tripDetails!.routeData.students ?? [])[index],
+                                                      student: (routeData?.students ?? [])[index],
                                                     );
                                                   } else {
                                                     final studentIndex = index - 1;
                                                     return TripDetailBottomSheetWidget(
                                                       index: studentIndex,
-                                                      student: (state.tripDetails!.routeData.students ?? [])[studentIndex],
-                                                      totalStudents: (state.tripDetails!.routeData.students ?? []).length,
+                                                      student: (routeData?.students ?? [])[studentIndex],
+                                                      totalStudents: (routeData?.students ?? []).length,
                                                       onTapPickUp: () {
                                                         context.navigator.pushReplacementNamed(
                                                           TripTrackingScreen.routeName,
@@ -215,11 +218,11 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                                                     );
                                                   }
                                                 } else {
-                                                  if (index < (state.tripDetails!.routeData.students ?? []).length) {
+                                                  if (index < (routeData?.students ?? []).length) {
                                                     return TripDetailBottomSheetWidget(
                                                       index: index,
-                                                      student: (state.tripDetails!.routeData.students ?? [])[index],
-                                                      totalStudents: (state.tripDetails!.routeData.students ?? []).length,
+                                                      student: (routeData?.students ?? [])[index],
+                                                      totalStudents: (routeData?.students ?? []).length,
                                                       onTapPickUp: () {
                                                         context.navigator.pushReplacementNamed(
                                                           TripTrackingScreen.routeName,
@@ -230,7 +233,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                                                   } else {
                                                     // Show at the bottom
                                                     return DestinationFlagWidget(
-                                                      student: (state.tripDetails!.routeData.students ?? [])[index - 1],
+                                                      student: (routeData?.students ?? [])[index - 1],
                                                     );
                                                   }
                                                 }

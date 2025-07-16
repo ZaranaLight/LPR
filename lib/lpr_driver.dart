@@ -74,10 +74,14 @@ export 'package:lpr_driver/screens/dashboard/trip_detail/widget/bottom_button_wi
 export 'package:lpr_driver/screens/dashboard/trip_detail/widget/trip_detail_bottom_sheet_widget.dart';
 export 'package:lpr_driver/screens/dashboard/trip_detail/widget/destination_flag_widget.dart';
 export 'package:lpr_driver/screens/dashboard/trip_tracking/widget/no_show_popup.dart';
-export 'package:lpr_driver/screens/dashboard/change_password/cubit/change_password_cubit.dart';
 export 'package:lpr_driver/screens/dashboard/privacy_policy/cubit/privacy_policy_cubit.dart';
 export 'package:lpr_driver/screens/dashboard/terms_of_use/cubit/terms_of_use_cubit.dart';
+export 'package:lpr_driver/screens/dashboard/verify_otp/verify_otp_screen.dart';
+export 'package:lpr_driver/screens/dashboard/verify_otp/cubit/verify_otp_cubit.dart';
+export 'package:lpr_driver/screens/dashboard/verify_email/verify_email_screen.dart';
+export 'package:lpr_driver/screens/dashboard/verify_email/cubit/verify_email_cubit.dart';
 export 'package:lpr_driver/screens/dashboard/change_password/change_password_screen.dart';
+export 'package:lpr_driver/screens/dashboard/change_password/cubit/change_password_cubit.dart';
 export 'package:lpr_driver/screens/dashboard/privacy_policy/privacy_policy_screen.dart';
 export 'package:lpr_driver/screens/dashboard/terms_of_use/terms_of_use_screen.dart';
 export 'package:lpr_driver/screens/dashboard/trips_history_detail/trips_history_detail_screen.dart';

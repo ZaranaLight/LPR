@@ -69,9 +69,7 @@ class TripTrackingScreen extends StatelessWidget {
                                     borderRadius: BorderRadius.horizontal(
                                       right: Radius.circular(30),
                                     ),
-                                    onTap: () {
-                                      context.navigator.pop();
-                                    },
+                                    onTap: () => context.navigator.pop(true),
                                     child: Padding(
                                       padding: EdgeInsets.only(
                                         top: 8.ph,
@@ -123,7 +121,6 @@ class TripTrackingScreen extends StatelessWidget {
                                     ),
                                     onTap: () {
                                       context.read<TripTrackingCubit>().pageFlipKey.currentState?.flip();
-                                      context.read<TripTrackingCubit>().flipView();
                                     },
                                     child: Padding(
                                       padding: EdgeInsets.only(
@@ -161,8 +158,8 @@ class TripTrackingScreen extends StatelessWidget {
                     nonInteractiveAnimationDuration: Duration(
                       milliseconds: 2000,
                     ),
-                    frontBuilder: (_) => MapNavigationScreen(markersList: state.markerDataList),
-                    backBuilder: (_) => TrackingScreen(parentContext: context),
+                    frontBuilder: (_) => TrackingScreen(parentContext: context),
+                    backBuilder: (_) => MapNavigationScreen(markersList: state.markerDataList, routeId: state.tripDetails?.routeData.routeRecordId),
                     maxTilt: 0.003,
                     maxScale: 0.2,
                     onFlipComplete: (isFrontSide) => debugPrint('front: $isFrontSide'),

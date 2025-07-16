@@ -81,15 +81,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueCap => 'Continue';
 
   @override
-  String get newPasswordIsRequired => 'New password is required';
-
-  @override
-  String get confirmPasswordIsRequired => 'Confirm password is required';
-
-  @override
-  String get passwordsDoNotMatch => 'Passwords do not match';
-
-  @override
   String get userIDISRequired => 'User id is required';
 
   @override
@@ -97,6 +88,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verify => 'Verify';
+
+  @override
+  String get resend => 'Resend';
+
+  @override
+  String get resendCodeIn => 'Resend code in';
 
   @override
   String get newPassword => 'New password';
@@ -115,9 +112,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get save => 'Save';
-
-  @override
-  String get passwordLengthError => 'Password must be longer than or equal to 8 characters';
 
   @override
   String get passwordValidation => 'The password field must contain at least one uppercase and one lowercase letter, one symbol,one number';
@@ -268,6 +262,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get changePassword => 'Change Password';
+
+  @override
+  String get verifyEmail => 'Verify E-Mail';
+
+  @override
+  String get enterEmailAddress => 'Enter E-Mail Address';
+
+  @override
+  String get pleaseEnterEmailAddress => 'Please Enter E-Mail Address.';
+
+  @override
+  String get pleaseEnterValidEmailAddress => 'Please Enter Valid E-Mail Address.';
+
+  @override
+  String get verifyOTP => 'Verify OTP';
+
+  @override
+  String get enterOTP => 'Enter OTP';
+
+  @override
+  String get pleaseEnterOTP => 'Please Enter OTP.';
+
+  @override
+  String get pleaseEnterValidOTP => 'Please Enter Valid OTP.';
+
+  @override
+  String get pleaseEnterNewPassword => 'Please Enter New Password.';
+
+  @override
+  String get pleaseEnterValidNewPassword => 'Please Enter Valid New Password.';
+
+  @override
+  String get pleaseEnterConfirmNewPassword => 'Please Enter Confirm New Password.';
+
+  @override
+  String get newPasswordAndConfirmNewPasswordIsntMatching => 'New Password And Confirm New Password Isn\'t Matching.';
 
   @override
   String get legal => 'Legal';

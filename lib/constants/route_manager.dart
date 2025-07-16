@@ -103,6 +103,20 @@ class RouteManager {
           settings: settings,
         );
 
+      /// Verify Email Screen
+      case VerifyEmailScreen.routeName:
+        return MaterialPageRoute(
+          builder: VerifyEmailScreen.builder,
+          settings: settings,
+        );
+
+      /// OTP Verify Screen
+      case OtpVerifyScreen.routeName:
+        return MaterialPageRoute(
+          builder: OtpVerifyScreen.builder,
+          settings: settings,
+        );
+
       /// Change Password Screen
       case ChangePasswordScreen.routeName:
         return MaterialPageRoute(

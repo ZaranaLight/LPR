@@ -1,5 +1,6 @@
 import 'package:geolocator/geolocator.dart';
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:socket_io_client/socket_io_client.dart' as socket_io;
 import 'package:lpr_driver/screens/dashboard/trip_tracking/model/no_show_timer_model.dart';
 
 part 'trip_tracking_state.dart';
@@ -85,17 +86,17 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
       refresh(state.copyWith(markerDataList: markerList));
     }
 
-    getStudentStops(argsModel?.routeData.routeRecordId);
+    getStudentStops();
   }
 
+  socket_io.Socket? socket;
+  StreamSubscription<Position>? positionStream;
   final ScrollController scrollController = ScrollController();
   final pageFlipKey = GlobalKey<PageFlipBuilderState>();
   List<NoShowTimerModel> timerList = [];
 
   @override
   Future<void> close() {
-    print('CLOSEd ============================================');
-
     int index = 0;
     for (var model in timerList) {
       print(index);
@@ -103,6 +104,9 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
 
       index++;
     }
+
+    socket?.dispose();
+    positionStream?.cancel();
     return super.close();
   }
 
@@ -112,12 +116,82 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
     }
   }
 
-  Future<void> getStudentStops(routeRecordId, {bool showLoader = true}) async {
+  void startSocketConnection() {
+    print(';;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;');
+    print(EndPoints.driverWebSocket);
+    socket = socket_io.io(
+      EndPoints.driverWebSocket,
+      socket_io.OptionBuilder().setTransports(['websocket']).enableAutoConnect().build(),
+    );
+
+    setupListeners();
+  }
+
+  void setupListeners() {
+    socket?.on('authenticated', (data) {
+      print('authenticated'.toUpperCase());
+      print('|||||||||||||||||||||||||');
+
+      startUpdatePositionStream();
+    });
+    socket?.on('unauthorized', (data) {
+      print('unauthorized'.toUpperCase());
+      print('|||||||||||||||||||||||||');
+
+      socket?.dispose();
+      positionStream?.cancel();
+
+      startSocketConnection();
+    });
+    socket?.on('received', (data) {
+      print('received'.toUpperCase());
+      print('||||||||||||||||||||||||');
+      print(data.toString());
+    });
+    socket?.on('error', (data) {
+      print('error'.toUpperCase());
+      print('||||||||||||||||||||||||');
+      print(data.toString());
+    });
+    socket?.on('student:noshow.approved', (data) {
+      print('student:noshow.approved'.toUpperCase());
+      print('||||||||||||||||||||||||');
+
+      getStudentStops();
+    });
+  }
+
+  void startUpdatePositionStream() {
+    final LocationSettings locationSettings = LocationSettings(
+      accuracy: LocationAccuracy.high,
+      distanceFilter: 100,
+    );
+
+    positionStream = Geolocator.getPositionStream(locationSettings: locationSettings).listen((Position? position) {
+      if (position != null) {
+        socket?.emit('message', {
+          "authToken": PrefService.getString(PrefKeys.tokens),
+          "type": "update",
+          "subType": "location.update",
+          "data": {
+            "route_id": state.tripDetails?.routeData.routeRecordId,
+            "latitude": position.latitude,
+            "longitude": position.longitude,
+            "timestamp": DateTime.now().toYyyyMmDdHhMmSsUtc,
+          }
+        });
+      }
+    });
+  }
+
+  Future<void> getStudentStops({bool showLoader = true}) async {
     if (!state.loader) {
       try {
         if (showLoader) {
           refresh(state.copyWith(loader: true));
         }
+
+        final routeRecordId = state.tripDetails?.routeData.routeRecordId;
 
         final model = await MyTripsApi.getTripStops(
           routeRecordId: routeRecordId,
@@ -238,7 +312,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
             );
 
             if (model != null && (model.success ?? false)) {
-              await getStudentStops(state.tripDetails?.routeData.routeRecordId);
+              await getStudentStops();
             }
             if(newStatus == 'No_show' && context.mounted) {
               showCustomTripToast(
@@ -331,9 +405,5 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
     final minutes = seconds ~/ 60;
     final secs = seconds % 60;
     return '${minutes.toString().padLeft(2, '0')}:${secs.toString().padLeft(2, '0')}';
-  }
-
-  flipView() {
-    refresh(state.copyWith(isMapScreen: !state.isMapScreen));
   }
 }

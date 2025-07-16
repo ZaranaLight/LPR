@@ -119,7 +119,7 @@ class SettingsScreen extends StatelessWidget {
             ),
             _TabWidget(
               onTap: () {
-                context.navigator.pushNamed(ChangePasswordScreen.routeName);
+                context.navigator.pushNamed(VerifyEmailScreen.routeName);
               },
               title: context.l10n?.changePassword ?? "",
               leadImg: AssetRes.lockImg,

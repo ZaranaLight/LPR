@@ -3,7 +3,17 @@ import 'package:lpr_driver/lpr_driver.dart';
 part 'change_password_state.dart';
 
 class ChangePasswordCubit extends Cubit<ChangePasswordState> {
-  ChangePasswordCubit() : super(ChangePasswordState());
+  ChangePasswordCubit(changePasswordData) : super(ChangePasswordState()) {
+    refresh(
+      state.copyWith(
+        userEmail: changePasswordData?[0],
+        userOTP: changePasswordData[1],
+      ),
+    );
+  }
+
+  TextEditingController newPasswordController = TextEditingController();
+  TextEditingController confirmPasswordController = TextEditingController();
 
   void refresh(ChangePasswordState state) {
     if (!isClosed) {
@@ -19,9 +29,23 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
     refresh(state.copyWith(hideConPwd: !state.hideConPwd));
   }
 
-  Future<void> onChangeTap(BuildContext context) async {
+  Future<void> onTapChangePassword(BuildContext context) async {
     if (validation(context)) {
-      context.navigator.pop();
+      try {
+        refresh(state.copyWith(loader: true));
+        final model = await AuthenticationApi.changePasswordAPI(
+          email: state.userEmail,
+          otp: state.userOTP,
+          password: newPasswordController.text,
+        );
+
+        if (model != null && model.success == true && context.mounted) {
+          context.navigator.pushReplacementNamed(SettingsScreen.routeName);
+        }
+      } catch (e, stack) {
+        showCatchToast(e.toString(), e, stack);
+      }
+      refresh(state.copyWith(loader: false));
     }
   }
 
@@ -29,18 +53,15 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
     String newPwdError = "";
     String confirmPwdError = "";
 
-    if (state.newPasswordController.text.trim().isEmpty) {
-      newPwdError = context.l10n?.newPasswordIsRequired ?? '';
-    } else if (state.newPasswordController.text.length < 8) {
-      newPwdError = context.l10n?.passwordLengthError ?? '';
+    if (newPasswordController.text.trim().isEmpty) {
+      newPwdError = context.l10n?.pleaseEnterNewPassword ?? '';
+    } else if (!newPasswordController.text.isValidPassword()) {
+      newPwdError = context.l10n?.pleaseEnterValidNewPassword ?? '';
     }
-    if (state.confirmPasswordController.text.trim().isEmpty) {
-      confirmPwdError = context.l10n?.confirmPasswordIsRequired ?? '';
-    } else if (state.confirmPasswordController.text.length < 8) {
-      confirmPwdError = context.l10n?.passwordLengthError ?? '';
-    } else if (state.newPasswordController.text !=
-        state.confirmPasswordController.text) {
-      confirmPwdError = context.l10n?.passwordsDoNotMatch ?? '';
+    if (confirmPasswordController.text.trim().isEmpty) {
+      confirmPwdError = context.l10n?.pleaseEnterConfirmNewPassword ?? '';
+    } else if (newPasswordController.text != confirmPasswordController.text) {
+      confirmPwdError = context.l10n?.newPasswordAndConfirmNewPasswordIsntMatching ?? '';
     }
 
     refresh(

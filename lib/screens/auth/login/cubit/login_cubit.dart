@@ -5,7 +5,7 @@ part 'login_state.dart';
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit() : super(LoginState(
     userIdText: "rupeshoffice6@gmail.com",
-    passwordText: "Rupesh#1234&",
+    passwordText: "Rupesh@12345#",
   ));
 
   void refresh(LoginState state) {
@@ -64,8 +64,6 @@ class LoginCubit extends Cubit<LoginState> {
     }
     if (state.passwordController.text.trim().isEmpty) {
       passwordError = context.l10n?.passwordISRequired ?? '';
-    } else if (state.passwordController.text.length < 8) {
-      passwordError = context.l10n?.passwordLengthError ?? '';
     } else if (!state.passwordController.text.isValidPassword()) {
       passwordError = context.l10n?.passwordValidation ?? '';
     }

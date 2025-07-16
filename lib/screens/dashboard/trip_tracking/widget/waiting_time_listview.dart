@@ -37,20 +37,13 @@ class WaitingTimeListview extends StatelessWidget {
                   Stop? studentStop;
 
                   if (routeData.timeframe == 'am') {
-                    studentStop = state.tripDetails?.routeData.stops
-                        ?.firstWhereOrNull((stop) {
-                          return stop.stopType != 'Dropoff' && stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1;
-                        });
+                    studentStop = state.tripDetails?.routeData.stops?.firstWhereOrNull((stop) {
+                      return stop.stopType != 'Dropoff' && stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1;
+                    });
                   } else {
-                    studentStop = state.tripDetails?.routeData.stops
-                        ?.firstWhereOrNull((stop) {
-                          return stop.stopType == 'Dropoff' &&
-                              stop.studentsList?.indexWhere(
-                                    (student) =>
-                                        student.studentId == item.studentId,
-                                  ) !=
-                                  -1;
-                        });
+                    studentStop = state.tripDetails?.routeData.stops?.firstWhereOrNull((stop) {
+                      return stop.stopType == 'Dropoff' && stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1;
+                    });
                   }
 
                   String studentStatus = getStudentTripStatus(
@@ -131,11 +124,7 @@ class WaitingTimeListview extends StatelessWidget {
                                     ),
                                     child: Center(
                                       child: Text(
-                                        context
-                                            .read<TripTrackingCubit>()
-                                            .formatSeconds(
-                                              item.remainingSeconds ?? 0,
-                                            ),
+                                        context.read<TripTrackingCubit>().formatSeconds(item.remainingSeconds ?? 0),
                                         style: styleW400S16.copyWith(
                                           color: ColorRes.darkGreen,
                                         ),

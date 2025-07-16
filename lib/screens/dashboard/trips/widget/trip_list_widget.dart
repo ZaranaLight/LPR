@@ -21,7 +21,7 @@ class TripListWidget extends StatelessWidget {
     return CustomListView(
       itemCount: routesList.length,
       emptyWidget: NoDataFoundScreen(),
-      onRefresh: () => screenFrom == 'trips' ? context.read<TripsCubit>().refreshMyTripsApi(context) : screenFrom == 'schedule' ? context.read<ScheduleCubit>().refreshMyTripsApi(context) : context.read<TripHistoryCubit>().refreshMyTripsApi(context),
+      onRefresh: () => screenFrom == 'trips' ? context.read<TripsCubit>().refreshMyTripsApi() : screenFrom == 'schedule' ? context.read<ScheduleCubit>().refreshMyTripsApi() : context.read<TripHistoryCubit>().refreshMyTripsApi(),
       showEmptyWidget: routesList.isEmpty && !loader,
       padding: EdgeInsets.only(
         left: Constants.horizontalPadding,
@@ -30,17 +30,36 @@ class TripListWidget extends StatelessWidget {
         bottom: Constants.safeAreaPadding.bottom + 20.pw,
       ),
       itemBuilder: (ctx, ind) {
+        final tripDetailArgs = TripDetailArgs(
+          isTripScreen: isFromTripsScreen,
+          routeData: routesList[ind],
+        );
         return TripCell(
           routesItem: routesList[ind],
           onTap: () async {
             await checkLocationPermission(context);
-            navigatorKey.currentState?.context.navigator.pushNamed(
-              tripRoute,
-              arguments: TripDetailArgs(
-                isTripScreen: isFromTripsScreen,
-                routeData: routesList[ind],
-              ),
-            );
+
+            if(isFromTripsScreen && routesList[ind].tripStatus?.toLowerCase().toTripStatus() == TripStatus.active) {
+              final result = await navigatorKey.currentState?.context.navigator.pushNamed(
+                TripTrackingScreen.routeName,
+                arguments: tripDetailArgs,
+              );
+
+              if (result == true && context.mounted) {
+                /// refresh Data API
+                context.read<TripsCubit>().getMyTripsAPI();
+              }
+            } else {
+              final result = await navigatorKey.currentState?.context.navigator.pushNamed(
+                tripRoute,
+                arguments: tripDetailArgs,
+              );
+
+              if(isFromTripsScreen && result == true && context.mounted) {
+                /// refresh Data API
+                context.read<TripsCubit>().getMyTripsAPI();
+              }
+            }
           },
         );
       },

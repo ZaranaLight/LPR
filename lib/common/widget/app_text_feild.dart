@@ -13,6 +13,7 @@ class AppTextField extends StatelessWidget {
     this.maxLength,
     this.maxLine = 1,
     this.minLine = 1,
+    this.inputFormatters,
     this.prefixIcon,
     this.suffixIcon,
     this.obscureText = false,
@@ -39,6 +40,7 @@ class AppTextField extends StatelessWidget {
   final int? maxLength;
   final int? maxLine;
   final int? minLine;
+  final List<TextInputFormatter>? inputFormatters;
   final void Function(String)? onChanged;
   final void Function()? onTap;
   final Widget? prefixIcon;
@@ -88,6 +90,7 @@ class AppTextField extends StatelessWidget {
           obscureText: obscureText,
           obscuringCharacter: "*",
           readOnly: readOnly,
+          inputFormatters: inputFormatters,
           buildCounter:
               (
                 BuildContext context, {

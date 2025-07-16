@@ -56,7 +56,7 @@ class TripHistoryCubit extends Cubit<TripHistoryState> {
     refresh(state.copyWith(timeframe: timeframe));
   }
 
-  Future<void> refreshMyTripsApi(BuildContext context) async {
+  Future<void> refreshMyTripsApi() async {
     await getMyTripsAPI(showLoader: false);
   }
 

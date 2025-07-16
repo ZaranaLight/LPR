@@ -61,12 +61,8 @@ class TrackingScreen extends StatelessWidget {
                     ),
                     height: 48.ph,
                     child: ColorButton(
-                      bgColor: state.isSuccessBtnEnable
-                          ? ColorRes.primary2
-                          : ColorRes.borderColor,
-                      textColor: state.isSuccessBtnEnable
-                          ? ColorRes.white
-                          : ColorRes.greyShade6,
+                      bgColor: state.isSuccessBtnEnable ? ColorRes.primary2 : ColorRes.borderColor,
+                      textColor: state.isSuccessBtnEnable ? ColorRes.white : ColorRes.greyShade6,
                       onTap: () {
                         if (state.isSuccessBtnEnable) {
                           context.navigator.pop();
@@ -93,10 +89,7 @@ class TrackingScreen extends StatelessWidget {
                         children: [
                           Flexible(
                             child: Text(
-                              (state.tripDetails!.routeData.students ?? [])
-                                      .first
-                                      .institutionName ??
-                                  '',
+                              (state.tripDetails!.routeData.students ?? []).first.institutionName ?? '',
                               style: styleW700S24.copyWith(
                                 color: ColorRes.black2,
                               ),
@@ -112,10 +105,7 @@ class TrackingScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(50),
                             ),
                             child: Text(
-                              (state.tripDetails?.routeData.timeframe == 'am'
-                                      ? context.l10n?.amTrip
-                                      : context.l10n?.pmTrip) ??
-                                  '',
+                              (state.tripDetails?.routeData.timeframe == 'am' ? context.l10n?.amTrip : context.l10n?.pmTrip) ?? '',
                               style: styleW400S14.copyWith(color: ColorRes.white),
                             ),
                           ),
@@ -211,9 +201,7 @@ class TrackingScreen extends StatelessWidget {
                                   ),
 
                                   /// space
-                                  Constants.isTablet
-                                      ? 4.pw.spaceHorizontal
-                                      : 8.pw.spaceHorizontal,
+                                  Constants.isTablet ? 4.pw.spaceHorizontal : 8.pw.spaceHorizontal,
 
                                   Text(
                                     "2 miles",
