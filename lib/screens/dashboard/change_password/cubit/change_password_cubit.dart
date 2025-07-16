@@ -36,7 +36,7 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
         final model = await AuthenticationApi.changePasswordAPI(
           email: state.userEmail,
           otp: state.userOTP,
-          password: newPasswordController.text,
+          password: newPasswordController.text.trim(),
         );
 
         if (model != null && model.success == true && context.mounted) {
@@ -55,12 +55,12 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
 
     if (newPasswordController.text.trim().isEmpty) {
       newPwdError = context.l10n?.pleaseEnterNewPassword ?? '';
-    } else if (!newPasswordController.text.isValidPassword()) {
+    } else if (!newPasswordController.text.trim().isValidPassword()) {
       newPwdError = context.l10n?.pleaseEnterValidNewPassword ?? '';
     }
     if (confirmPasswordController.text.trim().isEmpty) {
       confirmPwdError = context.l10n?.pleaseEnterConfirmNewPassword ?? '';
-    } else if (newPasswordController.text != confirmPasswordController.text) {
+    } else if (newPasswordController.text.trim() != confirmPasswordController.text.trim()) {
       confirmPwdError = context.l10n?.newPasswordAndConfirmNewPasswordIsntMatching ?? '';
     }
 
