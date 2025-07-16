@@ -141,3 +141,18 @@ Future<void> loadImage(ImageProvider provider) {
   stream.addListener(listener);
   return completer.future;
 }
+
+Map? getMapFromStr(String? str) {
+  if (str == null) {
+    return null;
+  }
+  try {
+    final data = jsonDecode(str);
+    if (data is Map) {
+      return data;
+    }
+    return null;
+  } catch (e) {
+    return null;
+  }
+}

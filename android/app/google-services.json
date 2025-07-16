@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "358235131030",
+    "project_id": "lpr-notifications",
+    "storage_bucket": "lpr-notifications.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:358235131030:android:788357242b962c696746b7",
+        "android_client_info": {
+          "package_name": "com.studenttransport.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdN0jLE5lIPStI14-akQ3Eit47yvKPDQo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
