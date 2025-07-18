@@ -64,6 +64,8 @@ Future<void> logoutUser() async {
   await PrefService.removeKey(PrefKeys.tokens);
   await PrefService.removeKey(PrefKeys.tokenType);
   await PrefService.removeKey(PrefKeys.isOnBoarding);
+  await PrefService.removeKey(PrefKeys.amStopWaitingTime);
+  await PrefService.removeKey(PrefKeys.pmStopWaitingTime);
 }
 
 Future<LatLng> getCurrentLocation() async {

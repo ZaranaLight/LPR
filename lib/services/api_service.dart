@@ -185,15 +185,12 @@ class ApiService {
   }
 
   static Future<bool> isTokenExpire(http.Response response) async {
-    if (response.statusCode == 401) {
-      if (kDebugMode) {
-        // navigatorKey.currentState?.pushNamedAndRemoveUntil(
-        //   DashboardScreen.routeName,
-        //   (value) => true,
-        // );
-      } else {
-        logoutUser();
-      }
+    if (response.statusCode == 400) {
+      await logoutUser();
+      navigatorKey.currentState?.pushNamedAndRemoveUntil(
+        LoginScreen.routeName,
+        (value) => true,
+      );
       return true;
     } else {
       return false;

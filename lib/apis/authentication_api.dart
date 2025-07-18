@@ -1,4 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
+import 'package:lpr_driver/services/notification_service.dart';
 
 class AuthenticationApi {
   static Future<AppResponse<LoginRes>?> loginWithEmailAPI({
@@ -6,7 +7,12 @@ class AuthenticationApi {
     String? password,
   }) async {
     try {
-      final Map<String, dynamic> body = {"email": email, "password": password};
+      final fcmToken = await NotificationsService.getFCMToken();
+      final Map<String, dynamic> body = {
+        "email": email,
+        "password": password,
+        "fcm_token": fcmToken,
+      };
 
       final response = await ApiService.postApi(
         url: EndPoints.login,
