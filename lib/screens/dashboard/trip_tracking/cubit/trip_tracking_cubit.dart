@@ -16,7 +16,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
       ),
     );
 
-    getStudentStops().then((value) => addMarkersToList(argsModel));
+    getStudentStops(updateMarkers: false).then((value) => addMarkersToList());
     startSocketConnection();
   }
 
@@ -28,6 +28,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
   List<NoShowTimerModel> timerList = [];
   GoogleNavigationViewController? navigationViewController;
   bool navigationSessionInitialized = false;
+  StreamSubscription<RemainingTimeOrDistanceChangedEvent>? _remainingTimeOrDistanceChangedSubscription;
 
   @override
   Future<void> close() {
@@ -36,6 +37,8 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
       GoogleMapsNavigator.isInitialized().then((value) {
         GoogleMapsNavigator.cleanup();
       });
+      _remainingTimeOrDistanceChangedSubscription?.cancel();
+      socket?.close();
     } catch (e) {
       debugPrint(e.toString());
     }
@@ -55,10 +58,12 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
     }
   }
 
-  Future<void> addMarkersToList(TripDetailArgs argsModel) async {
+  Future<void> addMarkersToList() async {
+    final argsModel = state.tripDetails;
+
     List<MarkerData> markerList = [];
 
-    if (argsModel.routeData.timeframe == 'am') {
+    if (argsModel?.routeData.timeframe == 'am') {
       if ((state.nextStopName ==
           state.tripDetails?.routeData.students?.first.studentName)) {
         final userLocation = await getCurrentLocation();
@@ -76,29 +81,21 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
       }
     }
 
-    if (argsModel.routeData.timeframe == 'pm' &&
-        (argsModel.routeData.students ?? []).isNotEmpty &&
-        (state.tripDetails?.routeData.stops?.indexWhere(
-              (stop) =>
-                  stop.stopType == 'Dropoff' && stop.stopStatus == 'Finished',
-            ) ==
-            -1)) {
+    if (argsModel?.routeData.timeframe == 'pm' && (argsModel?.routeData.students ?? []).isNotEmpty && (state.tripDetails?.routeData.stops?.indexWhere((stop) => stop.stopType == 'Dropoff' && stop.stopStatus == 'Finished') == -1)) {
       markerList.add(
         MarkerData(
           title: '',
           position: LatLng(
-            latitude:
-                (argsModel.routeData.students ?? []).first.pickupLatitude ?? 0,
-            longitude:
-                (argsModel.routeData.students ?? []).first.pickupLongitude ?? 0,
+            latitude: (argsModel?.routeData.students ?? []).first.pickupLatitude ?? 0,
+            longitude: (argsModel?.routeData.students ?? []).first.pickupLongitude ?? 0,
           ),
           snippet: '',
         ),
       );
     }
     int index = 0;
-    for (Student student in (argsModel.routeData.students ?? [])) {
-      if (argsModel.routeData.timeframe == 'am') {
+    for (Student student in (argsModel?.routeData.students ?? [])) {
+      if (argsModel?.routeData.timeframe == 'am') {
         if (student.studentName == state.nextStopName) {
           markerList.add(
             MarkerData(
@@ -112,8 +109,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
           );
         }
       } else {
-        if (student.studentName == state.nextStopName ||
-            (index == (argsModel.routeData.students ?? []).length - 1)) {
+        if (student.studentName == state.nextStopName || (index == (argsModel?.routeData.students ?? []).length - 1)) {
           markerList.add(
             MarkerData(
               title: student.dropOffAddress ?? '',
@@ -129,16 +125,13 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
 
       index++;
     }
-    if (argsModel.routeData.timeframe == 'am' &&
-        (argsModel.routeData.students ?? []).isNotEmpty) {
+    if (argsModel?.routeData.timeframe == 'am' && (argsModel?.routeData.students ?? []).isNotEmpty) {
       markerList.add(
         MarkerData(
           title: '',
           position: LatLng(
-            latitude:
-                (argsModel.routeData.students ?? []).last.dropOffLatitude ?? 0,
-            longitude:
-                (argsModel.routeData.students ?? []).last.dropOffLongitude ?? 0,
+            latitude: (argsModel?.routeData.students ?? []).last.dropOffLatitude ?? 0,
+            longitude: (argsModel?.routeData.students ?? []).last.dropOffLongitude ?? 0,
           ),
           snippet: '',
         ),
@@ -166,8 +159,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
             position: waypoint.target!,
             infoWindow: InfoWindow(
               title: waypoint.title,
-              snippet:
-                  'Lat: ${waypoint.target!.latitude.toStringAsFixed(4)}, Lng: ${waypoint.target!.longitude.toStringAsFixed(4)}',
+              snippet: 'Lat: ${waypoint.target!.latitude.toStringAsFixed(4)}, Lng: ${waypoint.target!.longitude.toStringAsFixed(4)}',
             ),
           ),
         ]);
@@ -176,6 +168,21 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
       // Handle marker addition errors
       showErrorMsg(e.toString());
     }
+  }
+
+  List<NavigationWaypoint> getWayPoints() {
+    final waypoints = <NavigationWaypoint>[];
+
+    for (var markerData in state.markerDataList) {
+      waypoints.add(
+        NavigationWaypoint.withLatLngTarget(
+          title: markerData.title,
+          target: markerData.position,
+        ),
+      );
+    }
+
+    return waypoints;
   }
 
   Future<void> startNavigation() async {
@@ -194,16 +201,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
       /// Simulate current location (optional for debug)
       await GoogleMapsNavigator.simulator.setUserLocation(userLocation);
 
-      final waypoints = <NavigationWaypoint>[];
-
-      for (var markerData in state.markerDataList) {
-        waypoints.add(
-          NavigationWaypoint.withLatLngTarget(
-            title: markerData.title,
-            target: markerData.position,
-          ),
-        );
-      }
+      final waypoints = getWayPoints();
 
       final destinations = Destinations(
         routingOptions: RoutingOptions(
@@ -230,8 +228,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
         // Add custom markers if needed (optional)
         await addCustomMarkers(waypoints);
 
-        // await GoogleMapsNavigator.simulator
-        //     .simulateLocationsAlongExistingRoute();
+        // await GoogleMapsNavigator.simulator.simulateLocationsAlongExistingRoute();
         await navigationViewController?.followMyLocation(
           CameraPerspective.tilted,
         );
@@ -248,15 +245,20 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
   Future<void> onViewCreated(GoogleNavigationViewController controller) async {
     navigationViewController ??= controller;
     controller.setMyLocationEnabled(true);
+    _remainingTimeOrDistanceChangedSubscription = GoogleMapsNavigator.setOnRemainingTimeOrDistanceChangedListener((data) {
+      refresh(
+        state.copyWith(
+          nextStopRemainingTime: data.remainingTime,
+          nextStopRemainingDistance: data.remainingDistance,
+        ),
+      );
+    });
   }
 
   void startSocketConnection() {
     socket = socket_io.io(
       EndPoints.driverWebSocket,
-      socket_io.OptionBuilder()
-          .setTransports(['websocket'])
-          .enableAutoConnect()
-          .build(),
+      socket_io.OptionBuilder().setTransports(['websocket']).enableAutoConnect().build(),
     );
 
     setupListeners();
@@ -265,13 +267,13 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
   void setupListeners() {
     socket?.on('authenticated', (data) {
       print('authenticated'.toUpperCase());
-      print('|||||||||||||||||||||||||');
+      print('||||||||||||||||||||||||');
 
       startUpdatePositionStream();
     });
     socket?.on('unauthorized', (data) {
       print('unauthorized'.toUpperCase());
-      print('|||||||||||||||||||||||||');
+      print('||||||||||||||||||||||||');
 
       socket?.dispose();
       positionStream?.cancel();
@@ -281,12 +283,12 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
     socket?.on('received', (data) {
       print('received'.toUpperCase());
       print('||||||||||||||||||||||||');
-      print(data.toString());
+      print("aaaaa => ${data.toString()}");
     });
     socket?.on('error', (data) {
       print('error'.toUpperCase());
       print('||||||||||||||||||||||||');
-      print(data.toString());
+      print("aaaaaERROR => ${data.toString()}");
     });
     socket?.on('student:noshow.approved', (data) {
       print('student:noshow.approved'.toUpperCase());
@@ -302,27 +304,51 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
       distanceFilter: 100,
     );
 
-    positionStream =
-        Geolocator.getPositionStream(locationSettings: locationSettings).listen(
-          (Position? position) {
-            if (position != null) {
-              socket?.emit('message', {
-                "authToken": PrefService.getString(PrefKeys.tokens),
-                "type": "update",
-                "subType": "location.update",
-                "data": {
-                  "route_id": state.tripDetails?.routeData.routeRecordId,
-                  "latitude": position.latitude,
-                  "longitude": position.longitude,
-                  "timestamp": DateTime.now().toYyyyMmDdHhMmSsUtc,
-                },
-              });
-            }
+    positionStream = Geolocator.getPositionStream(locationSettings: locationSettings).listen((Position? position) {
+      if(position != null) {
+        socket?.emit('message', {
+          "authToken": PrefService.getString(PrefKeys.tokens),
+          "type": "update",
+          "subType": "location.update",
+          "data": {
+            "route_record_id": state.tripDetails?.routeData.routeRecordId,
+            "latitude": position.latitude,
+            "longitude": position.longitude,
+            "eta_time_minutes": state.nextStopRemainingTime/60,
+            "remaining_distance_yards": state.nextStopRemainingDistance * 1.09361,
+            "timestamp": DateTime.now().toYyyyMmDdHhMmSsUtc,
           },
-        );
+        });
+
+        print('::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+        print({
+          "authToken": PrefService.getString(PrefKeys.tokens),
+          "type": "update",
+          "subType": "location.update",
+          "data": {
+            "route_record_id": state.tripDetails?.routeData.routeRecordId,
+            "latitude": position.latitude,
+            "longitude": position.longitude,
+            "eta_time_minutes": state.nextStopRemainingTime/60,
+            "remaining_distance_yards": state.nextStopRemainingDistance * 1.09361,
+            "timestamp": DateTime.now().toYyyyMmDdHhMmSsUtc,
+          },
+        });
+      }
+    });
   }
 
-  Future<void> getStudentStops({bool showLoader = true}) async {
+  Future<void> updateMapMarkers() async {
+    await navigationViewController?.clear();
+    if(await GoogleMapsNavigator.isInitialized()) {
+      await GoogleMapsNavigator.cleanup();
+    }
+    await _remainingTimeOrDistanceChangedSubscription?.cancel();
+
+    await addMarkersToList();
+  }
+
+  Future<void> getStudentStops({bool showLoader = true, bool updateMarkers = true}) async {
     if (!state.loader) {
       try {
         if (showLoader) {
@@ -336,8 +362,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
         );
 
         if (model != null) {
-          Map<String, dynamic>? jsonRouteData = state.tripDetails?.routeData
-              .toJson();
+          Map<String, dynamic>? jsonRouteData = state.tripDetails?.routeData.toJson();
 
           if (model.data?.stops != null) {
             jsonRouteData?['stops'] = model.data?.stops
@@ -352,6 +377,10 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
           );
 
           refresh(state.copyWith(tripDetails: tripDetails));
+
+          if(updateMarkers) {
+            await updateMapMarkers();
+          }
         }
       } catch (e, stack) {
         showCatchToast(e.toString(), e, stack);
@@ -375,16 +404,8 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
         refresh(state.copyWith(loader: true));
       }
 
-      double studentLatitude =
-          (timeframe == "am"
-              ? state.studentsList[index].pickupLatitude
-              : state.studentsList[index].dropOffLatitude) ??
-          0;
-      double studentLongitude =
-          (timeframe == "am"
-              ? state.studentsList[index].dropOffLatitude
-              : state.studentsList[index].dropOffLongitude) ??
-          0;
+      double studentLatitude = (timeframe == "am" ? state.studentsList[index].pickupLatitude : state.studentsList[index].dropOffLatitude) ?? 0;
+      double studentLongitude = (timeframe == "am" ? state.studentsList[index].dropOffLatitude : state.studentsList[index].dropOffLongitude) ?? 0;
 
       final userLocation = await getCurrentLocation();
       double nextStopDistance = Geolocator.distanceBetween(
@@ -403,8 +424,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
             icon: AssetRes.redSquareExclamation,
             msg: context.l10n?.youShouldWaitForMoreMinutesBeforePick ?? '',
           );
-        } else if (nextStopDistance > 2 ||
-            (studentLatitude == 0 || studentLongitude == 0)) {
+        } else if (nextStopDistance > 2 || (studentLatitude == 0 || studentLongitude == 0)) {
           showCustomTripToast(
             success: false,
             isSVGIcon: true,
@@ -424,14 +444,11 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
               stopsList[currentStopIndex].stopType = 'Waiting';
               stopsList[currentStopIndex].stopStatus = 'Finished';
             }
-            Map<String, dynamic>? jsonRouteData = state.tripDetails?.routeData
-                .toJson();
+            Map<String, dynamic>? jsonRouteData = state.tripDetails?.routeData.toJson();
 
             jsonRouteData?['stops'] = stopsList.map((v) => v.toJson()).toList();
 
-            List<Map<String, dynamic>> jsonStudentsData = state.studentsList
-                .map((v) => v.toJson())
-                .toList();
+            List<Map<String, dynamic>> jsonStudentsData = state.studentsList.map((v) => v.toJson()).toList();
 
             List<Student> studentsDataList = [];
             for (var v in jsonStudentsData) {
@@ -454,8 +471,6 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
 
             startCountdown(index);
           } else {
-            final userLocation = await getCurrentLocation();
-
             final model = await MyTripsApi.updateTripStudentStatus(
               routeRecordId: state.tripDetails?.routeData.routeRecordId,
               stopId: stopId,
@@ -467,6 +482,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
             );
 
             if (model != null && (model.success ?? false)) {
+              refresh(state.copyWith(loader: false));
               await getStudentStops();
             }
             if (newStatus == 'No_show' && context.mounted) {

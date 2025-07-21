@@ -117,9 +117,7 @@ class TripTrackingScreen extends StatelessWidget {
                                     borderRadius: BorderRadius.horizontal(
                                       left: Radius.circular(30),
                                     ),
-                                    onTap: context
-                                        .read<TripTrackingCubit>()
-                                        .onPageChanged,
+                                    onTap: context.read<TripTrackingCubit>().onPageChanged,
                                     child: Padding(
                                       padding: EdgeInsets.only(
                                         top: 6.ph,
@@ -149,6 +147,7 @@ class TripTrackingScreen extends StatelessWidget {
 
                 Expanded(
                   child: IndexedStack(
+                    index: state.pageIndex, // Change this index to switch between screens
                     children: [
                       TrackingScreen(parentContext: context),
                       MapNavigationScreen(parentContext: context),

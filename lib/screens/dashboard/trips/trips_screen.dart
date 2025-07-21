@@ -122,9 +122,7 @@ class TripsScreen extends StatelessWidget {
     return Expanded(
       child: BlocBuilder<TripsCubit, TripsState>(
         builder: (context, state) {
-          final direction = state.selectedIndex >= state.previousIndex
-              ? 1.0
-              : -1.0;
+          final direction = state.selectedIndex >= state.previousIndex ? 1.0 : -1.0;
 
           return AnimatedSwitcher(
             duration: const Duration(milliseconds: 250),

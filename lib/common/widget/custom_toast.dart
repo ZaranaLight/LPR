@@ -237,3 +237,187 @@ void showCustomTripToast({required String msg, required String icon, required Te
     dismissOtherToast: true,
   );
 }
+
+void showCustomDetailToast({required BuildContext context, List<AddOnsYesNo> addOns = const []}) {
+
+  AddOnsYesNo? checkAddon(String addOnName) {
+    return addOns.firstWhere((addOn) => addOn.rideAddOnName == addOnName);
+  }
+
+  Widget buildBulletPoint(String text) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 3.ph),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text("\u2022 ", style: styleW400S12.copyWith(color: ColorRes.gray2)),
+          Expanded(
+            child: Text(
+              text,
+              style: styleW400S12.copyWith(color: ColorRes.gray2),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildRow({required String title, required String value}) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 3.ph),
+      child: Row(
+        children: [
+          Text(title, style: styleW400S12.copyWith(color: ColorRes.gray2)),
+          2.pw.spaceHorizontal,
+          Text(value, style: styleW500S12),
+        ],
+      ),
+    );
+  }
+
+  Widget widget(BuildContext context) {
+
+    bool handToHandTransferOnly = checkAddon('Hand to Hand Transfer')?.addOnChecked ?? false;
+
+    bool childLock = checkAddon('Child Lock')?.addOnChecked ?? false;
+
+    bool parentOrGuardianMustBePresent = checkAddon('Parent or Guardian must be present')?.addOnChecked ?? false;
+
+    bool femaleDriverOnly = checkAddon('Female Driver Only')?.addOnChecked ?? false;
+
+    bool safetyVest = checkAddon('Safety Vest')?.addOnChecked ?? false;
+
+    bool maleDriverOnly = checkAddon('Male Driver Only')?.addOnChecked ?? false;
+
+    bool boosterSeat = checkAddon('Booster Seat')?.addOnChecked ?? false;
+
+    bool hardPartition = checkAddon('Hard Partition')?.addOnChecked ?? false;
+
+    bool seatBeltGuard = checkAddon('Seat Belt Guard')?.addOnChecked ?? false;
+
+    bool watchStudentEnterBuilding = checkAddon('Watch Student enter Building')?.addOnChecked ?? false;
+
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            margin: EdgeInsets.symmetric(horizontal: 42.pw),
+            padding: EdgeInsetsGeometry.only(top: 16.pw, left: 16.pw, right: 16.pw, bottom: 12.pw),
+            decoration: BoxDecoration(
+              color: ColorRes.white,
+              borderRadius: BorderRadius.circular(16.ph),
+              boxShadow: [
+                BoxShadow(
+                  offset: const Offset(0, 25),
+                  blurRadius: 50,
+                  spreadRadius: 0,
+                  color: ColorRes.black.withValues(alpha: 0.25),
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8.ph),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  /// Title
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        context.l10n?.specialInstructions ?? "",
+                        style: styleW700S16,
+                      ),
+
+                      10.pw.spaceHorizontal,
+
+                      InkWell(
+                        onTap: () {
+                          dismissAllToast(showAnim: true);
+                        },
+                        child: Padding(
+                          padding: EdgeInsetsGeometry.all(10.pw),
+                          child: SvgAsset(
+                            imagePath: AssetRes.closeIcon,
+                            height: 15.ph,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  /// Space
+                  16.ph.spaceVertical,
+
+                  /// Bullet Points
+
+                  handToHandTransferOnly ? buildBulletPoint(context.l10n?.studentMustBeGivenToCaregiverUponArrivalToSchoolOrHome ?? "") : const SizedBox(),
+
+                  childLock ? buildBulletPoint(context.l10n?.makeSureChildLocksAreEngagedWhileTransportingStudentAtAllTimes ?? "") : const SizedBox(),
+
+                  parentOrGuardianMustBePresent ? buildBulletPoint(context.l10n?.adultMustTakeStudentFromVehicleInThePM ?? "") : const SizedBox(),
+
+                  /// Space or empty widget
+                  handToHandTransferOnly || childLock || parentOrGuardianMustBePresent ? 20.ph.spaceVertical : const SizedBox(),
+
+                  /// Bottom Row
+                  buildRow(
+                    title: context.l10n?.femaleDriverOnlyRequired ?? "",
+                    value: (femaleDriverOnly ? context.l10n?.yes : context.l10n?.no) ?? '',
+                  ),
+                  buildRow(
+                    title: context.l10n?.safetyVestRequired ?? "",
+                    value: (safetyVest ? context.l10n?.yes : context.l10n?.no) ?? '',
+                  ),
+                  buildRow(
+                    title: context.l10n?.maleDriverOnlyRequired ?? "",
+                    value: (maleDriverOnly ? context.l10n?.yes : context.l10n?.no) ?? '',
+                  ),
+                  buildRow(
+                    title: context.l10n?.boosterSeatRequired ?? "",
+                    value: (boosterSeat ? context.l10n?.yes : context.l10n?.no) ?? '',
+                  ),
+                  buildRow(
+                    title: context.l10n?.hardPartitionRequired ?? "",
+                    value: (hardPartition ? context.l10n?.yes : context.l10n?.no) ?? '',
+                  ),
+                  buildRow(
+                    title: context.l10n?.seatBelfGuardRequired ?? "",
+                    value: (seatBeltGuard ? context.l10n?.yes : context.l10n?.no) ?? '',
+                  ),
+                  buildRow(
+                    title: context.l10n?.handToHandTransferRequired ?? "",
+                    value: (handToHandTransferOnly ? context.l10n?.yes : context.l10n?.no) ?? '',
+                  ),
+                  buildRow(
+                    title: context.l10n?.parentOrGuardianMustBePresentRequired ?? "",
+                    value: (parentOrGuardianMustBePresent ? context.l10n?.yes : context.l10n?.no) ?? '',
+                  ),
+                  buildRow(
+                    title: context.l10n?.watchStudentEnterBuildingRequired ?? "",
+                    value: (watchStudentEnterBuilding ? context.l10n?.yes : context.l10n?.no) ?? '',
+                  ),
+                  buildRow(
+                    title: context.l10n?.childLockRequired ?? "",
+                    value: (childLock ? context.l10n?.yes : context.l10n?.no) ?? '',
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  showToastWidget(
+    context: context,
+    widget(context),
+    handleTouch: true,
+    duration: 3000.milliseconds,
+    position: ToastPosition.center,
+    dismissOtherToast: true,
+  );
+}

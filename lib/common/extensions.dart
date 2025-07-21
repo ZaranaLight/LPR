@@ -37,11 +37,11 @@ extension ValidationExt on String {
 
 String getStudentTripStatus(String stopType, String stopStatus) {
   return stopType == 'Pickup' && stopStatus == 'In-Progress'
-      ? 'pending' : stopType == 'Pickup' && stopStatus == 'Finished'
+      ? 'pending' : stopType == 'Waiting' && stopStatus == 'Finished'
+      ? 'waiting' : stopType == 'No_show' && stopStatus == 'Finished'
+      ? 'no_show' : stopType == 'Pickup' && stopStatus == 'Finished'
       ? 'pickup' : stopType == 'Dropoff' && stopStatus == 'Finished'
-      ? 'drop_off' : stopType == 'No_show' && stopStatus == 'Finished'
-      ? 'no_show' : stopType == 'Waiting' && stopStatus == 'Finished'
-      ? 'waiting' : 'pending';
+      ? 'drop_off' : 'pending';
 }
 
 extension TripStatusExtension on String {

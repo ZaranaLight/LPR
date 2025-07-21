@@ -35,22 +35,26 @@ class WaitingTimeListview extends StatelessWidget {
                 },
                 itemBuilder: (context, ind) {
                   final item = students[ind];
-                  Stop? studentStop;
+                  Stop? pickupStop;
+                  Stop? dropOffStop;
 
                   if (routeData.timeframe == 'am') {
-                    studentStop = state.tripDetails?.routeData.stops?.firstWhereOrNull((stop) {
+                    pickupStop = state.tripDetails?.routeData.stops?.firstWhereOrNull((stop) {
                       return stop.stopType != 'Dropoff' && stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1;
                     });
+
+                    dropOffStop = state.tripDetails?.routeData.stops?.firstWhereOrNull((stop) {
+                      return stop.stopType == 'Dropoff' && stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1;
+                    });
                   } else {
-                    studentStop = state.tripDetails?.routeData.stops?.firstWhereOrNull((stop) {
+                    pickupStop = state.tripDetails?.routeData.stops?.firstWhereOrNull((stop) {
+                      return stop.stopType != 'Dropoff' && stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1;
+                    });
+
+                    dropOffStop = state.tripDetails?.routeData.stops?.firstWhereOrNull((stop) {
                       return stop.stopType == 'Dropoff' && stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1;
                     });
                   }
-
-                  String studentStatus = getStudentTripStatus(
-                    studentStop?.stopType ?? '',
-                    studentStop?.stopStatus ?? '',
-                  );
 
                   return Container(
                     padding: EdgeInsets.only(
@@ -86,12 +90,14 @@ class WaitingTimeListview extends StatelessWidget {
                                   /// Exclamation mark icon
                                   InkWell(
                                     onTap: () {
-                                      SpecialInstructionPopup.show(
+                                      showCustomDetailToast(
                                         context: context,
+                                        addOns: item.addOnsYesNo ?? [],
                                       );
                                     },
+                                    borderRadius: BorderRadius.circular(50.ph),
                                     child: Padding(
-                                      padding: const EdgeInsets.only(top: 3.0),
+                                      padding: EdgeInsets.all(5.ph),
                                       child: Image.asset(
                                         AssetRes.circleExclamationIcon,
                                         width: Constants.isTablet ? 10.pw : 16.ph,
@@ -106,7 +112,7 @@ class WaitingTimeListview extends StatelessWidget {
                             ),
 
                             /// Timer Container
-                            if (studentStatus == 'waiting')
+                            if (getStudentTripStatus(pickupStop?.stopType ?? '', pickupStop?.stopStatus ?? '') == 'waiting')
                               BlocSelector<TripTrackingCubit, TripTrackingState, List<Student>>(
                                 selector: (state) => state.studentsList,
                                 builder: (context, state) {
@@ -184,7 +190,7 @@ class WaitingTimeListview extends StatelessWidget {
                             /// Name Text
                             Expanded(
                               child: Text(
-                                "${context.l10n?.pickup2}: ${studentStop?.plannedTa ?? studentStop?.etaTime}",
+                                "${context.l10n?.pickup2}: ${pickupStop?.plannedTa ?? pickupStop?.etaTime}",
                                 style: styleW400S16.copyWith(
                                   color: ColorRes.gray,
                                 ),
@@ -200,8 +206,8 @@ class WaitingTimeListview extends StatelessWidget {
                         BuildStatusWidget(
                           index: ind,
                           student: item,
-                          stop: studentStop,
-                          studentStatus: studentStatus,
+                          pickupStop: pickupStop,
+                          dropOffStop: dropOffStop,
                           timeframe: item.timeframe,
                           remainingSeconds: item.remainingSeconds ?? 0,
                         ),

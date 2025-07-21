@@ -185,7 +185,7 @@ class ApiService {
   }
 
   static Future<bool> isTokenExpire(http.Response response) async {
-    if (response.statusCode == 400) {
+    if (response.statusCode == 401) {
       await logoutUser();
       navigatorKey.currentState?.pushNamedAndRemoveUntil(
         LoginScreen.routeName,

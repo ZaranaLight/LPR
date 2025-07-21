@@ -399,46 +399,70 @@ abstract class AppLocalizations {
   /// **'Call the dispatch team for \'No Show\'. '**
   String get callTheDispatchTeamForNoShow;
 
-  /// No description provided for @driverAssistant.
+  /// No description provided for @femaleDriverOnlyRequired.
   ///
   /// In en, this message translates to:
-  /// **'Driver Assistant:'**
-  String get driverAssistant;
+  /// **'Female Driver Only Required:'**
+  String get femaleDriverOnlyRequired;
 
-  /// No description provided for @wheelChairRequired.
+  /// No description provided for @safetyVestRequired.
   ///
   /// In en, this message translates to:
-  /// **'Wheelchair required:'**
-  String get wheelChairRequired;
+  /// **'Safety Vest Required:'**
+  String get safetyVestRequired;
+
+  /// No description provided for @maleDriverOnlyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Male Driver Only Required:'**
+  String get maleDriverOnlyRequired;
 
   /// No description provided for @boosterSeatRequired.
   ///
   /// In en, this message translates to:
-  /// **'Booster seat required:'**
+  /// **'Booster Seat Required:'**
   String get boosterSeatRequired;
 
   /// No description provided for @hardPartitionRequired.
   ///
   /// In en, this message translates to:
-  /// **'Hard Partition required:'**
+  /// **'Hard Partition Required:'**
   String get hardPartitionRequired;
 
-  /// No description provided for @safetyVestRequired.
+  /// No description provided for @seatBelfGuardRequired.
   ///
   /// In en, this message translates to:
-  /// **'Safety Vest required:'**
-  String get safetyVestRequired;
+  /// **'Seat Belf Guard Required:'**
+  String get seatBelfGuardRequired;
 
-  /// No description provided for @additionalStudent.
+  /// No description provided for @handToHandTransferRequired.
   ///
   /// In en, this message translates to:
-  /// **'Additional student:'**
-  String get additionalStudent;
+  /// **'Hand To Hand Transfer Required:'**
+  String get handToHandTransferRequired;
+
+  /// No description provided for @parentOrGuardianMustBePresentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent or Guardian Must Be Present Required:'**
+  String get parentOrGuardianMustBePresentRequired;
+
+  /// No description provided for @watchStudentEnterBuildingRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Student Enter Building Required:'**
+  String get watchStudentEnterBuildingRequired;
+
+  /// No description provided for @childLockRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Child Lock Required:'**
+  String get childLockRequired;
 
   /// No description provided for @specialInstructions.
   ///
   /// In en, this message translates to:
-  /// **'Special instructions'**
+  /// **'Special Instructions'**
   String get specialInstructions;
 
   /// No description provided for @studentMustBeGivenToCaregiverUponArrivalToSchoolOrHome.
@@ -446,12 +470,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Student must be given to caregiver upon arrival to school or home.'**
   String get studentMustBeGivenToCaregiverUponArrivalToSchoolOrHome;
-
-  /// No description provided for @handToHandTransferOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Hand to hand transfer only.'**
-  String get handToHandTransferOnly;
 
   /// No description provided for @makeSureChildLocksAreEngagedWhileTransportingStudentAtAllTimes.
   ///
@@ -561,23 +579,11 @@ abstract class AppLocalizations {
   /// **'Back'**
   String get back;
 
-  /// No description provided for @pickedUP.
-  ///
-  /// In en, this message translates to:
-  /// **'Picked up'**
-  String get pickedUP;
-
   /// No description provided for @dropOff.
   ///
   /// In en, this message translates to:
   /// **'Drop Off'**
   String get dropOff;
-
-  /// No description provided for @areYouSureYouWantToMarkThisStudentAsNoShow.
-  ///
-  /// In en, this message translates to:
-  /// **'Are you sure you want to mark this student as \'\'No show\'\' ?'**
-  String get areYouSureYouWantToMarkThisStudentAsNoShow;
 
   /// No description provided for @yes.
   ///
@@ -806,6 +812,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something Went Wrong! Please Try Again.'**
   String get somethingWentWrongPleaseTryAgain;
+
+  /// No description provided for @markAsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as Completed'**
+  String get markAsCompleted;
+
+  /// No description provided for @areYouSureYouWantToMarkThisAsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to mark this as completed'**
+  String get areYouSureYouWantToMarkThisAsCompleted;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

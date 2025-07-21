@@ -20,8 +20,6 @@ class MyTripsApi {
         url: EndPoints.myTripsApi,
         body: body,
       );
-      print(response?.statusCode);
-      print(response?.body);
       if (response != null) {
         if (response.statusCode == 200 || response.statusCode == 201) {
           return appResponse2FromJson<MyTripsModelClass>(
@@ -57,8 +55,6 @@ class MyTripsApi {
         url: EndPoints.updateTripStatusApi,
         body: body,
       );
-      print(response?.statusCode);
-      debugPrint(response?.body);
       if (response != null) {
         if (response.statusCode == 200 || response.statusCode == 201) {
           return appResponse2FromJson(response.body);
@@ -95,14 +91,9 @@ class MyTripsApi {
         url: EndPoints.updateStudentStatusApi,
         body: body,
       );
-      print(response?.statusCode);
-      debugPrint(response?.body);
       if (response != null) {
         if (response.statusCode == 200 || response.statusCode == 201) {
-          return appResponse2FromJson<MyTripsModelClass>(
-            response.body,
-            converter: (e) => MyTripsModelClass.fromJson(e),
-          );
+          return appResponse2FromJson(response.body);
         }
       }
     } catch (e, stack) {
@@ -111,9 +102,7 @@ class MyTripsApi {
     return null;
   }
 
-  static Future<AppResponse2<TripStopData>?> getTripStops({
-    int? routeRecordId,
-  }) async {
+  static Future<AppResponse2<TripStopData>?> getTripStops({int? routeRecordId}) async {
     try {
       final body = {
         "route_record_id": routeRecordId,
@@ -122,9 +111,7 @@ class MyTripsApi {
         url: EndPoints.listTripStopsApi,
         queryParams: body,
       );
-      print(response?.statusCode);
-      debugPrint(routeRecordId.toString());
-      debugPrint(response?.body);
+
       if (response != null) {
         if (response.statusCode == 200 || response.statusCode == 201) {
           return appResponse2FromJson<TripStopData>(

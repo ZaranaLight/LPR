@@ -17,7 +17,7 @@ class TrackingScreen extends StatelessWidget {
             bottomNavigationBar: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                /// Space
+                /*/// Space
                 10.ph.spaceVertical,
 
                 /// Estimates Arrival At School Row
@@ -47,7 +47,7 @@ class TrackingScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                ),
+                ),*/
 
                 /// Space
                 10.ph.spaceVertical,
@@ -62,11 +62,24 @@ class TrackingScreen extends StatelessWidget {
                     height: 48.ph,
                     child: ColorButton(
                       loading: state.loader,
-                      bgColor: state.isSuccessBtnEnable ? ColorRes.primary2 : ColorRes.borderColor,
-                      textColor: state.isSuccessBtnEnable ? ColorRes.white : ColorRes.greyShade6,
+                      bgColor: state.isTripCompleted ? ColorRes.primary2 : ColorRes.borderColor,
+                      textColor: state.isTripCompleted ? ColorRes.white : ColorRes.greyShade6,
                       onTap: () {
-                        if (state.isSuccessBtnEnable) {
-                          context.navigator.pop();
+                        if (state.isTripCompleted) {
+                          openAppDialog(
+                            context,
+                            title: '${context.l10n?.markAsCompleted}?',
+                            description: '${context.l10n?.areYouSureYouWantToMarkThisAsCompleted}?',
+                            submitText: context.l10n?.yes ?? "",
+                            cancelText: context.l10n?.no ?? "",
+                            submitAction: () async {
+                              await context.read<TripTrackingCubit>().close();
+
+                              if(!context.mounted) return;
+                              context.navigator.pop();
+                              context.navigator.pushReplacementNamed(DashboardScreen.routeName);
+                            }
+                          );
                         }
                       },
                       title: context.l10n?.success ?? "",
@@ -107,7 +120,9 @@ class TrackingScreen extends StatelessWidget {
                             ),
                             child: Text(
                               (state.tripDetails?.routeData.timeframe == 'am' ? context.l10n?.amTrip : context.l10n?.pmTrip) ?? '',
-                              style: styleW400S14.copyWith(color: ColorRes.white),
+                              style: styleW400S14.copyWith(
+                                color: ColorRes.white,
+                              ),
                             ),
                           ),
                         ],
@@ -162,7 +177,7 @@ class TrackingScreen extends StatelessWidget {
                                   8.pw.spaceHorizontal,
 
                                   Text(
-                                    "ETA: 5 mins",
+                                    "ETA: ${state.nextStopEstimatedTime}",
                                     style: styleW400S16.copyWith(
                                       color: ColorRes.gray,
                                       height: 0,
@@ -205,7 +220,7 @@ class TrackingScreen extends StatelessWidget {
                                   Constants.isTablet ? 4.pw.spaceHorizontal : 8.pw.spaceHorizontal,
 
                                   Text(
-                                    "2 miles",
+                                    state.nextStopEstimatedDistance,
                                     style: styleW400S16.copyWith(
                                       color: ColorRes.greyShade2,
                                       height: 0,

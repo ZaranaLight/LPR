@@ -19,3 +19,39 @@ class AppSettingsModel {
     return data;
   }
 }
+
+class PrivacyPolicyModel {
+  String? html;
+
+  PrivacyPolicyModel({
+    this.html,
+  });
+
+  PrivacyPolicyModel.fromJson(Map<String, dynamic> json) {
+    html = json['html'] ?? '';
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['html'] = html;
+    return data;
+  }
+}
+
+class TermsOfUseModel {
+  String? html;
+
+  TermsOfUseModel({
+    this.html,
+  });
+
+  TermsOfUseModel.fromJson(Map<String, dynamic> json) {
+    html = json['html'] ?? '';
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['html'] = html;
+    return data;
+  }
+}

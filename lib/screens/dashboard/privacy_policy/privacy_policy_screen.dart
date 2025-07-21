@@ -1,3 +1,4 @@
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:lpr_driver/lpr_driver.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
@@ -39,74 +40,28 @@ class PrivacyPolicyScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CommonAppbar(
-                      title: context.l10n?.privacyPolicy ?? "",
-                      showBackBtn: true,
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: Constants.horizontalPadding,
-                      ),
-                      child: Text(
-                        'Last updated on ${DateTime.now().toDdMmYyyy}',
-                        style: styleW400S16.copyWith(color: ColorRes.gray),
-                      ),
-                    ),
-
-                    ///Space
-                    16.ph.spaceVertical,
-                  ],
-                ),
+                child: CommonAppbar(title: context.l10n?.privacyPolicy ?? ""),
               ),
 
-              Padding(
-                padding: EdgeInsets.only(
-                  left: Constants.horizontalPadding + 5.pw,
-                  right: Constants.horizontalPadding + 5.pw,
-                  bottom:
-                      Constants.safeAreaPadding.bottom +
-                      Constants.horizontalPadding,
-                  top: Constants.horizontalPadding,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    /// Title
-                    Text(
-                      'Introduction',
-                      style: styleW600S20.copyWith(color: ColorRes.black2),
+              Expanded(
+                child: StackedLoader(
+                  loading: state.loader,
+                  child: CustomSingleChildScroll(
+                    emptyWidget: NoDataFoundScreen(),
+                    onRefresh: context.read<PrivacyPolicyCubit>().fetchPrivacyPolicy,
+                    showEmptyWidget: !state.loader && state.privacyPolicyText.isEmpty,
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        left: Constants.horizontalPadding,
+                        right: Constants.horizontalPadding,
+                        bottom: Constants.safeAreaPadding.bottom + Constants.horizontalPadding,
+                        top: Constants.horizontalPadding,
+                      ),
+                      child: HtmlWidget(
+                        state.privacyPolicyText,
+                      ),
                     ),
-
-                    /// Space
-                    9.ph.spaceVertical,
-
-                    /// Description
-                    Text(
-                      'This Privacy Policy explains how we collect, use, and protect your personal information when you use our service. Please read this policy carefully to understand our practices regarding your personal data.',
-                      style: styleW400S16.copyWith(color: ColorRes.gray),
-                    ),
-
-                    /// Space
-                    24.ph.spaceVertical,
-
-                    /// Title
-                    Text(
-                      'Data Collection',
-                      style: styleW600S20.copyWith(color: ColorRes.black2),
-                    ),
-
-                    /// Space
-                    9.ph.spaceVertical,
-
-                    /// Description
-                    Text(
-                      'This Privacy Policy explains how we collect, use, and protect your personal information when you use our service. Please read this policy carefully to understand our practices regarding your personal data.',
-                      style: styleW400S16.copyWith(color: ColorRes.gray),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ],

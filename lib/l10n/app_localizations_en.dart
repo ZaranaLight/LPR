@@ -162,31 +162,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get callTheDispatchTeamForNoShow => 'Call the dispatch team for \'No Show\'. ';
 
   @override
-  String get driverAssistant => 'Driver Assistant:';
+  String get femaleDriverOnlyRequired => 'Female Driver Only Required:';
 
   @override
-  String get wheelChairRequired => 'Wheelchair required:';
+  String get safetyVestRequired => 'Safety Vest Required:';
 
   @override
-  String get boosterSeatRequired => 'Booster seat required:';
+  String get maleDriverOnlyRequired => 'Male Driver Only Required:';
 
   @override
-  String get hardPartitionRequired => 'Hard Partition required:';
+  String get boosterSeatRequired => 'Booster Seat Required:';
 
   @override
-  String get safetyVestRequired => 'Safety Vest required:';
+  String get hardPartitionRequired => 'Hard Partition Required:';
 
   @override
-  String get additionalStudent => 'Additional student:';
+  String get seatBelfGuardRequired => 'Seat Belf Guard Required:';
 
   @override
-  String get specialInstructions => 'Special instructions';
+  String get handToHandTransferRequired => 'Hand To Hand Transfer Required:';
+
+  @override
+  String get parentOrGuardianMustBePresentRequired => 'Parent or Guardian Must Be Present Required:';
+
+  @override
+  String get watchStudentEnterBuildingRequired => 'Watch Student Enter Building Required:';
+
+  @override
+  String get childLockRequired => 'Child Lock Required:';
+
+  @override
+  String get specialInstructions => 'Special Instructions';
 
   @override
   String get studentMustBeGivenToCaregiverUponArrivalToSchoolOrHome => 'Student must be given to caregiver upon arrival to school or home.';
-
-  @override
-  String get handToHandTransferOnly => 'Hand to hand transfer only.';
 
   @override
   String get makeSureChildLocksAreEngagedWhileTransportingStudentAtAllTimes => 'Make sure child locks are engaged while transporting student at all times.';
@@ -243,13 +252,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get back => 'Back';
 
   @override
-  String get pickedUP => 'Picked up';
-
-  @override
   String get dropOff => 'Drop Off';
-
-  @override
-  String get areYouSureYouWantToMarkThisStudentAsNoShow => 'Are you sure you want to mark this student as \'\'No show\'\' ?';
 
   @override
   String get yes => 'Yes';
@@ -364,4 +367,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get somethingWentWrongPleaseTryAgain => 'Something Went Wrong! Please Try Again.';
+
+  @override
+  String get markAsCompleted => 'Mark as Completed';
+
+  @override
+  String get areYouSureYouWantToMarkThisAsCompleted => 'Are you sure you want to mark this as completed';
 }

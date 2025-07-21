@@ -33,8 +33,7 @@ class TripDetailBottomSheetWidget extends StatelessWidget {
           ),
 
         ///Dashed Line For PM
-        if (student?.timeframe == TripLoadType.pm.name &&
-            index != totalStudents! - 1)
+        if (student?.timeframe == TripLoadType.pm.name && index != totalStudents! - 1)
           Positioned(
             left: Constants.isTablet ? 21.pw : 37.pw,
             top: index == 0 ? 6.pw : 0,

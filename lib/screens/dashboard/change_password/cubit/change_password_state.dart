@@ -10,7 +10,7 @@ class ChangePasswordState extends Equatable {
   final bool hidePwd;
   final bool hideConPwd;
 
-  ChangePasswordState({
+  const ChangePasswordState({
     this.newPwdError = "",
     this.confirmPwdError = "",
     this.userEmail = "",

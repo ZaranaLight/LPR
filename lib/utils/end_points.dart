@@ -18,6 +18,8 @@ class EndPoints {
 
   //================== App Settings
   static const appSettings = "${baseUrl}app/mobile-settings";
+  static const privacyPolicy = "${baseUrl}app/mobile-app-privacy-policy";
+  static const termsConditions = "${baseUrl}app/mobile-app-terms-conditions";
 
   //================== Dashboard
   static const myTripsApi = "${baseUrl}routes/listForDriver";
@@ -26,6 +28,6 @@ class EndPoints {
   static const updateTripStatusApi = "${baseUrl}routes/statusForDriver";
 
   //================== Trip Map And Stop List
-  static const updateStudentStatusApi = "${baseUrl}students/statusForDriver";
+  static const updateStudentStatusApi = "${baseUrl}routes/studentStatusForDriver";
   static const listTripStopsApi = "${baseUrl}routes/listStopsByRouteForDriver";
 }
