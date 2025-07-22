@@ -33,8 +33,8 @@ class BuildStatusWidget extends StatelessWidget {
         builder: (context, state) {
           final GlobalKey btnKey = GlobalKey();
           final cubit = context.read<TripTrackingCubit>();
-          final pickupStatus = getStudentTripStatus(pickupStop?.stopType ?? '', pickupStop?.stopStatus ?? '');
-          final dropOffStatus = getStudentTripStatus(dropOffStop?.stopType ?? '', dropOffStop?.stopStatus ?? '');
+          final pickupStatus = getStudentTripStatus(pickupStop, student.studentId ?? 0);
+          final dropOffStatus = getStudentTripStatus(dropOffStop, student.studentId ?? 0);
 
           if (timeframe == 'am') {
             return pickupStatus == 'pending' ? ColorButton(
@@ -75,6 +75,13 @@ class BuildStatusWidget extends StatelessWidget {
                       color: ColorRes.darkGreen,
                     ),
                   ),
+                ) : pickupStatus == 'no_show_request' ? Expanded(
+                  child: Text(
+                    "${context.l10n?.noShowRequested}",
+                    style: styleW400S16.copyWith(
+                      color: ColorRes.darkRed,
+                    ),
+                  ),
                 ) : pickupStatus == 'no_show' ? Expanded(
                   child: Text(
                     "${context.l10n?.noShow}: ${pickupStop?.etaTime}",
@@ -86,6 +93,16 @@ class BuildStatusWidget extends StatelessWidget {
 
                 /// Space between buttons
                 13.pw.spaceHorizontal,
+
+                /// dotted line between buttons or empty widget
+                pickupStatus == 'pickup' && dropOffStatus == 'drop_off' ? Expanded(
+                  child: DottedLine(
+                    dashColor: ColorRes.green,
+                  ),
+                ) : const SizedBox(),
+
+                /// Space between buttons or empty widget
+                pickupStatus == 'pickup' && dropOffStatus == 'drop_off' ? 13.pw.spaceHorizontal : const SizedBox(),
 
                 ///No Show Button or Drop Off Button or Drop Off Time or Empty Widget
                 if (pickupStatus == 'waiting')
@@ -110,7 +127,13 @@ class BuildStatusWidget extends StatelessWidget {
                     ),
                   )
                 else
-                  pickupStatus == 'pickup' ? Expanded(
+                  dropOffStatus == 'drop_off' ? Text(
+                    "${context.l10n?.droppedOff}: ${dropOffStop?.etaTime}",
+                    style: styleW400S16.copyWith(
+                      color: ColorRes.darkGreen,
+                    ),
+                    textAlign: TextAlign.start,
+                  ) : pickupStatus == 'pickup' ? Expanded(
                     child: SubmitButton(
                       title: context.l10n?.dropOff ?? "",
                       onTap: () {
@@ -125,12 +148,6 @@ class BuildStatusWidget extends StatelessWidget {
                         );
                       },
                     ),
-                  ) : dropOffStatus == 'drop_off' ? Text(
-                    "${context.l10n?.droppedOff}: ${dropOffStop?.etaTime}",
-                    style: styleW400S16.copyWith(
-                      color: ColorRes.darkGreen,
-                    ),
-                    textAlign: TextAlign.start,
                   ) : const SizedBox(),
               ],
             );

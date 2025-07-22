@@ -73,11 +73,7 @@ class TrackingScreen extends StatelessWidget {
                             submitText: context.l10n?.yes ?? "",
                             cancelText: context.l10n?.no ?? "",
                             submitAction: () async {
-                              await context.read<TripTrackingCubit>().close();
-
-                              if(!context.mounted) return;
-                              context.navigator.pop();
-                              context.navigator.pushReplacementNamed(DashboardScreen.routeName);
+                              await context.read<TripTrackingCubit>().updateTripStatus(context);
                             }
                           );
                         }

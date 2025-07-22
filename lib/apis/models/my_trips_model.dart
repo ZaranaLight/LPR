@@ -432,7 +432,7 @@ class Stop {
     stopStatusId = json['stop_status_id'];
     stopStatus = json['stop_status'];
     plannedTa = json['planned_ta'];
-    etaTime = json['eta_time'] ?? json['actual_ta'];
+    etaTime = json['eta_time'] ?? json['actual_ta'] ?? '--';
     stopInProgress = json['stop_in_progress'];
     stopCompleted = json['stop_completed'];
     studentsCount = json['students_count'];
@@ -476,6 +476,8 @@ class StudentsList {
   String? gender;
   int? gradeId;
   String? grade;
+  int? studentTripStatusId;
+  String? studentTripStatus;
 
   StudentsList({
     this.studentId,
@@ -487,6 +489,8 @@ class StudentsList {
     this.gender,
     this.gradeId,
     this.grade,
+    this.studentTripStatusId,
+    this.studentTripStatus,
   });
 
   StudentsList.fromJson(Map<String, dynamic> json) {
@@ -499,6 +503,8 @@ class StudentsList {
     gender = json['gender'];
     gradeId = json['grade_id'];
     grade = json['grade'];
+    studentTripStatusId = json['student_trip_status_id'];
+    studentTripStatus = json['student_trip_status'];
   }
 
   Map<String, dynamic> toJson() {
@@ -511,6 +517,8 @@ class StudentsList {
     data['gender_id'] = genderId;
     data['gender'] = gender;
     data['grade_id'] = gradeId;
+    data['student_trip_status_id'] = studentTripStatusId;
+    data['student_trip_status'] = studentTripStatus;
     return data;
   }
 }

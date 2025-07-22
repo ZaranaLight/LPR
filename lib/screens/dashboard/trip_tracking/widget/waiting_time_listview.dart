@@ -38,23 +38,13 @@ class WaitingTimeListview extends StatelessWidget {
                   Stop? pickupStop;
                   Stop? dropOffStop;
 
-                  if (routeData.timeframe == 'am') {
-                    pickupStop = state.tripDetails?.routeData.stops?.firstWhereOrNull((stop) {
-                      return stop.stopType != 'Dropoff' && stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1;
-                    });
+                  pickupStop = state.stopsList.firstWhereOrNull((stop) {
+                    return stop.stopType != 'Dropoff' && stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1;
+                  });
 
-                    dropOffStop = state.tripDetails?.routeData.stops?.firstWhereOrNull((stop) {
-                      return stop.stopType == 'Dropoff' && stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1;
-                    });
-                  } else {
-                    pickupStop = state.tripDetails?.routeData.stops?.firstWhereOrNull((stop) {
-                      return stop.stopType != 'Dropoff' && stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1;
-                    });
-
-                    dropOffStop = state.tripDetails?.routeData.stops?.firstWhereOrNull((stop) {
-                      return stop.stopType == 'Dropoff' && stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1;
-                    });
-                  }
+                  dropOffStop = state.stopsList.firstWhereOrNull((stop) {
+                    return stop.stopType == 'Dropoff' && stop.studentsList?.indexWhere((student) => student.studentId == item.studentId) != -1;
+                  });
 
                   return Container(
                     padding: EdgeInsets.only(
@@ -112,7 +102,7 @@ class WaitingTimeListview extends StatelessWidget {
                             ),
 
                             /// Timer Container
-                            if (getStudentTripStatus(pickupStop?.stopType ?? '', pickupStop?.stopStatus ?? '') == 'waiting')
+                            if (getStudentTripStatus(pickupStop, item.studentId ?? 0) == 'waiting')
                               BlocSelector<TripTrackingCubit, TripTrackingState, List<Student>>(
                                 selector: (state) => state.studentsList,
                                 builder: (context, state) {
@@ -190,7 +180,7 @@ class WaitingTimeListview extends StatelessWidget {
                             /// Name Text
                             Expanded(
                               child: Text(
-                                "${context.l10n?.pickup2}: ${pickupStop?.plannedTa ?? pickupStop?.etaTime}",
+                                "${context.l10n?.pickup2}: ${pickupStop?.plannedTa ?? pickupStop?.etaTime ?? '--'}",
                                 style: styleW400S16.copyWith(
                                   color: ColorRes.gray,
                                 ),

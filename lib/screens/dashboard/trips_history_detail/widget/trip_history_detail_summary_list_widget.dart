@@ -12,7 +12,7 @@ class TripHistoryDetailSummaryListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String finalStatus = getStudentTripStatus(stop?.stopType ?? '', stop?.stopStatus ?? '');
+    String finalStatus = getStudentTripStatus(stop, student?.studentId ?? 0);
     return Container(
       width: double.infinity,
       margin: EdgeInsets.symmetric(horizontal: Constants.horizontalPadding),

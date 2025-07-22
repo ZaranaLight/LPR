@@ -258,7 +258,9 @@ class TripsHistoryDetailScreen extends StatelessWidget {
                           physics: NeverScrollableScrollPhysics(),
                           itemBuilder: (context, index) {
                             final studentData = routeData?.students![index];
-                            final studentStop = state.tripDetails?.routeData.stops?.firstWhere((stop) => stop.studentsList?.indexWhere((student) => student.studentId == studentData?.studentId) != -1);
+                            final studentStop = state.stopsList.firstWhereOrNull((stop) {
+                              return stop.stopType != 'Dropoff' && stop.studentsList?.indexWhere((student) => student.studentId == studentData?.studentId) != -1;
+                            });
                             return TripHistoryDetailSummaryListWidget(
                               student: studentData,
                               stop: studentStop,

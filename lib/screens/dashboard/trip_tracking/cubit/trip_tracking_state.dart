@@ -5,6 +5,7 @@ class TripTrackingState extends Equatable {
     this.studentsList = const [],
     this.loader = false,
     this.tripDetails,
+    this.stopsList = const [],
     this.markerDataList = const [],
     this.pageIndex = 0,
     this.nextStopRemainingTime = 0.0,
@@ -14,6 +15,7 @@ class TripTrackingState extends Equatable {
   final bool loader;
   final List<Student> studentsList;
   final TripDetailArgs? tripDetails;
+  final List<Stop> stopsList;
   final List<MarkerData> markerDataList;
   final int pageIndex;
   final double nextStopRemainingTime;
@@ -23,6 +25,7 @@ class TripTrackingState extends Equatable {
     List<Student>? studentsList,
     bool? loader,
     TripDetailArgs? tripDetails,
+    List<Stop>? stopsList,
     List<MarkerData>? markerDataList,
     int? pageIndex,
     double? nextStopRemainingTime,
@@ -32,6 +35,7 @@ class TripTrackingState extends Equatable {
       studentsList: studentsList ?? this.studentsList,
       loader: loader ?? this.loader,
       tripDetails: tripDetails ?? this.tripDetails,
+      stopsList: stopsList ?? this.stopsList,
       markerDataList: markerDataList ?? this.markerDataList,
       pageIndex: pageIndex ?? this.pageIndex,
       nextStopRemainingTime: nextStopRemainingTime ?? this.nextStopRemainingTime,
@@ -44,6 +48,7 @@ class TripTrackingState extends Equatable {
     loader,
     studentsList,
     tripDetails,
+    stopsList,
     markerDataList,
     pageIndex,
     nextStopRemainingTime,
@@ -51,40 +56,41 @@ class TripTrackingState extends Equatable {
   ];
 
   bool get isTripCompleted {
-    return tripDetails?.routeData.stops?.where((stop) => stop.stopType == 'Dropoff' && stop.stopStatus != 'Finished').isEmpty ?? false;
+    return !stopsList.any((stop) => stop.studentsList?.any((student) => student.studentTripStatusId == 1) ?? false);
   }
 
   String get nextStopName {
     Stop? nextStop;
 
     if (tripDetails?.routeData.timeframe == 'am') {
-      nextStop = tripDetails?.routeData.stops?.firstWhereOrNull(
+      nextStop = stopsList.firstWhereOrNull(
         (stop) => stop.stopType == 'Pickup' && stop.stopStatus != 'Finished',
       );
     } else {
-      nextStop = tripDetails?.routeData.stops?.firstWhereOrNull(
+      nextStop = stopsList.firstWhereOrNull(
         (stop) => stop.stopType == 'Dropoff' && stop.stopStatus != 'Finished',
       );
     }
 
-    if ((nextStop?.studentsList?.isNotEmpty ?? false) && (nextStop?.studentsList?.first.studentName?.isNotEmpty ?? false)) {
-      return nextStop?.studentsList?.first.studentName ?? '';
-    } else if ((tripDetails?.routeData.students?.isNotEmpty ?? false) && (tripDetails?.routeData.students?.first.institutionName?.isNotEmpty ?? false) && tripDetails?.routeData.timeframe == 'am') {
-      return tripDetails?.routeData.students?.first.institutionName ?? '';
+    String name = '--';
+    if(nextStop?.studentsList?.isNotEmpty ?? false) {
+      name = nextStop?.studentsList?.firstWhereOrNull((student) => student.studentTripStatusId == 1)?.studentName ?? '--';
+    } else if ((tripDetails?.routeData.students?.first.institutionName?.isNotEmpty ?? false) && tripDetails?.routeData.timeframe == 'am') {
+      name = tripDetails?.routeData.students?.first.institutionName ?? '--';
     }
 
-    return "";
+    return name;
   }
 
   String get nextStopAddress {
     Stop? nextStop;
 
     if (tripDetails?.routeData.timeframe == 'am') {
-      nextStop = tripDetails?.routeData.stops?.firstWhereOrNull(
+      nextStop = stopsList.firstWhereOrNull(
         (stop) => stop.stopType == 'Pickup' && stop.stopStatus != 'Finished',
       );
     } else {
-      nextStop = tripDetails?.routeData.stops?.firstWhereOrNull(
+      nextStop = stopsList.firstWhereOrNull(
         (stop) => stop.stopType == 'Dropoff' && stop.stopStatus != 'Finished',
       );
     }

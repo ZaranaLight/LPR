@@ -19,8 +19,6 @@ class TripsHistoryDetailCubit extends Cubit<TripsHistoryDetailState> {
     ));
 
     getStudentStops(argsModel?.routeData.routeRecordId);
-
-    print(argsModel?.routeData.toJson());
   }
 
   void refresh(TripsHistoryDetailState state) {
@@ -39,19 +37,7 @@ class TripsHistoryDetailCubit extends Cubit<TripsHistoryDetailState> {
         final model = await MyTripsApi.getTripStops(routeRecordId: routeRecordId);
 
         if (model != null) {
-          Map<String, dynamic>? jsonRouteData = state.tripDetails?.routeData.toJson();
-
-          if(model.data?.stops != null) {
-            jsonRouteData?['stops'] = model.data?.stops?.map((v) => v.toJson()).toList();
-          }
-
-          Routes tripRoute = Routes.fromJson(jsonRouteData!);
-          TripDetailArgs tripDetails = TripDetailArgs(
-            routeData: tripRoute,
-            isTripScreen: state.tripDetails!.isTripScreen,
-          );
-
-          refresh(state.copyWith(tripDetails: tripDetails));
+          refresh(state.copyWith(stopsList: model.data?.stops));
         }
       } catch (e, stack) {
         showCatchToast(e.toString(), e, stack);

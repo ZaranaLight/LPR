@@ -81,7 +81,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
       }
     }
 
-    if (argsModel?.routeData.timeframe == 'pm' && (argsModel?.routeData.students ?? []).isNotEmpty && (state.tripDetails?.routeData.stops?.indexWhere((stop) => stop.stopType == 'Dropoff' && stop.stopStatus == 'Finished') == -1)) {
+    if (argsModel?.routeData.timeframe == 'pm' && (argsModel?.routeData.students ?? []).isNotEmpty && (state.stopsList.indexWhere((stop) => stop.stopType == 'Dropoff' && stop.stopStatus == 'Finished') == -1)) {
       markerList.add(
         MarkerData(
           title: '',
@@ -362,21 +362,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
         );
 
         if (model != null) {
-          Map<String, dynamic>? jsonRouteData = state.tripDetails?.routeData.toJson();
-
-          if (model.data?.stops != null) {
-            jsonRouteData?['stops'] = model.data?.stops
-                ?.map((v) => v.toJson())
-                .toList();
-          }
-
-          Routes tripRoute = Routes.fromJson(jsonRouteData!);
-          TripDetailArgs tripDetails = TripDetailArgs(
-            routeData: tripRoute,
-            isTripScreen: state.tripDetails!.isTripScreen,
-          );
-
-          refresh(state.copyWith(tripDetails: tripDetails));
+          refresh(state.copyWith(stopsList: model.data?.stops));
 
           if(updateMarkers) {
             await updateMapMarkers();
@@ -387,6 +373,40 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
       }
       refresh(state.copyWith(loader: false));
     }
+  }
+
+  Future<void> updateTripStatus(BuildContext context, {bool showLoader = true}) async {
+    try {
+      if (showLoader) {
+        refresh(state.copyWith(loader: true));
+      }
+
+      context.navigator.pop();
+
+      final userLocation = await getCurrentLocation();
+
+      final model = await MyTripsApi.updateTripStatus(
+        status: 'COMPLETED',
+        latitude: userLocation.latitude,
+        longitude: userLocation.longitude,
+        timestamp: DateTime.now().toYyyyMmDdHhMmSsUtc,
+        routeRecordId: state.tripDetails?.routeData.routeRecordId,
+      );
+
+      if(context.mounted) {
+        if (model != null && (model.success ?? false)) {
+          await close();
+
+          if(!context.mounted) return;
+          context.navigator.pushReplacementNamed(DashboardScreen.routeName);
+        } else {
+          showCustomToast(context.l10n?.somethingWentWrongPleaseTryAgain ?? '', error: true);
+        }
+      }
+    } catch (e, stack) {
+      showCatchToast(e.toString(), e, stack);
+    }
+    refresh(state.copyWith(loader: false));
   }
 
   Future<void> updateStatus(
@@ -404,6 +424,20 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
         refresh(state.copyWith(loader: true));
       }
 
+      if(newStatus == 'DROP_OFF_DONE') {
+        bool isAllPicked = state.stopsList.any((stop) => stop.stopType == 'Pickup' && (stop.studentsList?.any((student) => student.studentTripStatusId == 1) ?? false));
+        if (!isAllPicked) {
+          showCustomTripToast(
+            success: false,
+            isSVGIcon: true,
+            textStyle: styleW400S16,
+            icon: AssetRes.redSquareExclamation,
+            msg: context.l10n?.allStudentsShouldBePickedUpFirst ?? '',
+          );
+          return;
+        }
+      }
+
       double studentLatitude = (timeframe == "am" ? state.studentsList[index].pickupLatitude : state.studentsList[index].dropOffLatitude) ?? 0;
       double studentLongitude = (timeframe == "am" ? state.studentsList[index].dropOffLatitude : state.studentsList[index].dropOffLongitude) ?? 0;
 
@@ -416,7 +450,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
       );
 
       if (context.mounted) {
-        if (remainingSeconds > 0 && newStatus == 'No_show') {
+        if (remainingSeconds > 0 && newStatus == 'NO_SHOW_REQUEST') {
           showCustomTripToast(
             success: false,
             isSVGIcon: true,
@@ -424,7 +458,8 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
             icon: AssetRes.redSquareExclamation,
             msg: context.l10n?.youShouldWaitForMoreMinutesBeforePick ?? '',
           );
-        } else if (nextStopDistance > 2 || (studentLatitude == 0 || studentLongitude == 0)) {
+        }
+        else if (nextStopDistance > 2 || (studentLatitude == 0 || studentLongitude == 0)) {
           showCustomTripToast(
             success: false,
             isSVGIcon: true,
@@ -432,17 +467,20 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
             icon: AssetRes.redSquareExclamation,
             msg: context.l10n?.youMustBeInGeofenceRadius ?? '',
           );
-        } else {
+        }
+        else {
           if (newStatus == 'Waiting') {
-            List<Stop> stopsList = state.tripDetails?.routeData.stops ?? [];
+            List<Stop> stopsList = state.stopsList ?? [];
 
-            int currentStopIndex = stopsList.indexWhere(
-              (stop) => stop.stopId == stopId,
-            );
+            int currentStopIndex = stopsList.indexWhere((stop) => stop.stopId == stopId);
 
             if (currentStopIndex != -1) {
-              stopsList[currentStopIndex].stopType = 'Waiting';
-              stopsList[currentStopIndex].stopStatus = 'Finished';
+              int currentStopStudentIndex = (stopsList[currentStopIndex].studentsList ?? []).indexWhere((student) => student.studentId == studentId);
+
+              if (currentStopStudentIndex != -1) {
+                // 5 is the ID for 'Waiting' status
+                stopsList[currentStopIndex].studentsList?[currentStopStudentIndex].studentTripStatusId = 5;
+              }
             }
             Map<String, dynamic>? jsonRouteData = state.tripDetails?.routeData.toJson();
 
@@ -485,7 +523,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
               refresh(state.copyWith(loader: false));
               await getStudentStops();
             }
-            if (newStatus == 'No_show' && context.mounted) {
+            if (newStatus == 'NO_SHOW_REQUEST' && context.mounted) {
               showCustomTripToast(
                 success: true,
                 isSVGIcon: false,

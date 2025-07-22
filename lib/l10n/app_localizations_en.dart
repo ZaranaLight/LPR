@@ -153,6 +153,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noShow => 'No Show';
 
   @override
+  String get noShowRequested => 'No Show Requested';
+
+  @override
   String get pickedUp => 'Picked Up';
 
   @override
@@ -346,6 +349,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get youShouldWaitForMoreMinutesBeforePick => 'You should wait for more minutes before Pick Up.';
+
+  @override
+  String get allStudentsShouldBePickedUpFirst => 'All students should be picked up first.';
 
   @override
   String get pageNotFound => 'Page Not Found';

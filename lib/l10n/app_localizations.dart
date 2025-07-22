@@ -381,6 +381,12 @@ abstract class AppLocalizations {
   /// **'No Show'**
   String get noShow;
 
+  /// No description provided for @noShowRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'No Show Requested'**
+  String get noShowRequested;
+
   /// No description provided for @pickedUp.
   ///
   /// In en, this message translates to:
@@ -770,6 +776,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You should wait for more minutes before Pick Up.'**
   String get youShouldWaitForMoreMinutesBeforePick;
+
+  /// No description provided for @allStudentsShouldBePickedUpFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'All students should be picked up first.'**
+  String get allStudentsShouldBePickedUpFirst;
 
   /// No description provided for @pageNotFound.
   ///

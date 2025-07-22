@@ -241,7 +241,7 @@ void showCustomTripToast({required String msg, required String icon, required Te
 void showCustomDetailToast({required BuildContext context, List<AddOnsYesNo> addOns = const []}) {
 
   AddOnsYesNo? checkAddon(String addOnName) {
-    return addOns.firstWhere((addOn) => addOn.rideAddOnName == addOnName);
+    return addOns.firstWhereOrNull((addOn) => addOn.rideAddOnName == addOnName);
   }
 
   Widget buildBulletPoint(String text) {

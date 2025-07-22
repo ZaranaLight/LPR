@@ -35,12 +35,21 @@ extension ValidationExt on String {
   }
 }
 
-String getStudentTripStatus(String stopType, String stopStatus) {
-  return stopType == 'Pickup' && stopStatus == 'In-Progress'
-      ? 'pending' : stopType == 'Waiting' && stopStatus == 'Finished'
-      ? 'waiting' : stopType == 'No_show' && stopStatus == 'Finished'
-      ? 'no_show' : stopType == 'Pickup' && stopStatus == 'Finished'
-      ? 'pickup' : stopType == 'Dropoff' && stopStatus == 'Finished'
+String getStudentTripStatus(Stop? studentStop, int studentId) {
+  if(studentStop == null) return 'pending';
+
+  /// studentStatusId is the status of the student at the stop
+  /// 1 = Planned, 2 = Completed, 3 = No Show Request, 4 = Missed, 5 = Waiting
+  /// 1,2,3,4 are from the API, 5 is from the app logic
+
+  final stopType = studentStop.stopType;
+  final studentStatusId = studentStop.studentsList?.firstWhereOrNull((student) => student.studentId == studentId)?.studentTripStatusId;
+  return stopType == 'Pickup' && studentStatusId == 1
+      ? 'pending' : stopType == 'Pickup' && studentStatusId == 5
+      ? 'waiting' : stopType == 'Pickup' && studentStatusId == 4
+      ? 'no_show' : stopType == 'Pickup' && studentStatusId == 3
+      ? 'no_show_request' : stopType == 'Pickup' && studentStatusId == 2
+      ? 'pickup' : stopType == 'Dropoff' && studentStatusId == 2
       ? 'drop_off' : 'pending';
 }
 
@@ -102,6 +111,8 @@ extension StudentStatusExtension on String {
         return StudentStatus.dropOff;
       case 'no_show':
         return StudentStatus.noShow;
+      case 'no_show_request':
+        return StudentStatus.noShowRequest;
       case 'pending':
         return StudentStatus.pending;
       default:
@@ -123,6 +134,8 @@ extension StudentStatusColorExtension on StudentStatus {
         return ColorRes.green;
       case StudentStatus.noShow:
         return ColorRes.beige;
+      case StudentStatus.noShowRequest:
+        return ColorRes.beige;
       case StudentStatus.pending:
         return ColorRes.darkGrey;
     }
@@ -135,6 +148,8 @@ extension StudentStatusColorExtension on StudentStatus {
       case StudentStatus.dropOff:
         return ColorRes.lightGreen;
       case StudentStatus.noShow:
+        return ColorRes.lightPrimaryColor;
+      case StudentStatus.noShowRequest:
         return ColorRes.lightPrimaryColor;
       case StudentStatus.pending:
         return ColorRes.lightGray3;
