@@ -1,5 +1,6 @@
 import 'package:lpr_driver/lpr_driver.dart';
 import 'package:http/http.dart' as http;
+import 'dart:io' show Platform;
 
 class ApiService {
   static Future<http.Response?> getApi({
@@ -44,7 +45,7 @@ class ApiService {
       header = header ?? appHeader();
       header.addAll({
         "Content-Type": "application/json",
-        "client-platform": "android",
+        "client-platform": Platform.isAndroid ? "android" : "ios",
       });
       debugPrint("Url = $url");
       debugPrint("Header = $header");
@@ -81,7 +82,7 @@ class ApiService {
       header = header ?? appHeader();
       header.addAll({
         "Content-Type": "application/json",
-        "client-platform": "android",
+        "client-platform": Platform.isAndroid ? "android" : "ios",
       });
       debugPrint("Url = $url");
       debugPrint("Header = $header");
@@ -115,7 +116,7 @@ class ApiService {
       header = header ?? appHeader();
       header.addAll({
         "Content-Type": "application/json",
-        "client-platform": "android",
+        "client-platform": Platform.isAndroid ? "android" : "ios",
       });
       debugPrint("Url = $url");
       debugPrint("Header = $header");
@@ -149,7 +150,7 @@ class ApiService {
       header = header ?? appHeader();
       header.addAll({
         "Content-Type": "application/json",
-        "client-platform": "android",
+        "client-platform": Platform.isAndroid ? "android" : "ios",
       });
       debugPrint("Url = $url");
       debugPrint("Header = $header");
