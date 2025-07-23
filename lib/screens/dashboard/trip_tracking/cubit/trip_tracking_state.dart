@@ -10,6 +10,7 @@ class TripTrackingState extends Equatable {
     this.pageIndex = 0,
     this.nextStopRemainingTime = 0.0,
     this.nextStopRemainingDistance = 0.0,
+    this.navigationSessionInitialized = false,
   });
 
   final bool loader;
@@ -20,6 +21,7 @@ class TripTrackingState extends Equatable {
   final int pageIndex;
   final double nextStopRemainingTime;
   final double nextStopRemainingDistance;
+  final bool navigationSessionInitialized;
 
   TripTrackingState copyWith({
     List<Student>? studentsList,
@@ -30,6 +32,7 @@ class TripTrackingState extends Equatable {
     int? pageIndex,
     double? nextStopRemainingTime,
     double? nextStopRemainingDistance,
+    bool? navigationSessionInitialized,
   }) {
     return TripTrackingState(
       studentsList: studentsList ?? this.studentsList,
@@ -40,6 +43,7 @@ class TripTrackingState extends Equatable {
       pageIndex: pageIndex ?? this.pageIndex,
       nextStopRemainingTime: nextStopRemainingTime ?? this.nextStopRemainingTime,
       nextStopRemainingDistance: nextStopRemainingDistance ?? this.nextStopRemainingDistance,
+      navigationSessionInitialized: navigationSessionInitialized ?? this.navigationSessionInitialized,
     );
   }
 
@@ -53,6 +57,7 @@ class TripTrackingState extends Equatable {
     pageIndex,
     nextStopRemainingTime,
     nextStopRemainingDistance,
+    navigationSessionInitialized,
   ];
 
   bool get isTripCompleted {

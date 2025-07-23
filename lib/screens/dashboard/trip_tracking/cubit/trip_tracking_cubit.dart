@@ -27,7 +27,6 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
   // final pageFlipKey = GlobalKey<PageFlipBuilderState>();
   List<NoShowTimerModel> timerList = [];
   GoogleNavigationViewController? navigationViewController;
-  bool navigationSessionInitialized = false;
   StreamSubscription<RemainingTimeOrDistanceChangedEvent>? _remainingTimeOrDistanceChangedSubscription;
 
   @override
@@ -186,6 +185,8 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
   }
 
   Future<void> startNavigation() async {
+    refresh(state.copyWith(navigationSessionInitialized: false));
+
     try {
       final termsAccepted = await GoogleMapsNavigator.areTermsAccepted();
       if (!termsAccepted) {
@@ -239,7 +240,8 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
     } catch (exception, stack) {
       showCatchToast(exception.toString(), exception, stack);
     }
-    navigationSessionInitialized = true;
+
+    refresh(state.copyWith(navigationSessionInitialized: true));
   }
 
   Future<void> onViewCreated(GoogleNavigationViewController controller) async {

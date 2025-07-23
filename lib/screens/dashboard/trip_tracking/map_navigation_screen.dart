@@ -176,17 +176,20 @@ class _MapNavigationScreenState extends State<MapNavigationScreen> {
     return BlocBuilder<TripTrackingCubit, TripTrackingState>(
       bloc: context.read<TripTrackingCubit>(),
       builder: (context, state) => Scaffold(
-        body: StackedLoader(
-          loading: !context.read<TripTrackingCubit>().navigationSessionInitialized,
-          child: GoogleMapsNavigationView(
-            onViewCreated: context.read<TripTrackingCubit>().onViewCreated,
-            initialNavigationUIEnabledPreference: NavigationUIEnabledPreference.disabled,
-            initialCameraPosition: CameraPosition(
-              target: LatLng(
-                latitude: GlobalData.latitude,
-                longitude: GlobalData.longitude,
+        body: BlocSelector<TripTrackingCubit, TripTrackingState, bool>(
+          selector: (state) => state.navigationSessionInitialized,
+          builder: (context, state) => StackedLoader(
+            loading: !state,
+            child: GoogleMapsNavigationView(
+              onViewCreated: context.read<TripTrackingCubit>().onViewCreated,
+              initialNavigationUIEnabledPreference: NavigationUIEnabledPreference.disabled,
+              initialCameraPosition: CameraPosition(
+                zoom: 14,
+                target: LatLng(
+                  latitude: GlobalData.latitude,
+                  longitude: GlobalData.longitude,
+                ),
               ),
-              zoom: 14,
             ),
           ),
         ),
