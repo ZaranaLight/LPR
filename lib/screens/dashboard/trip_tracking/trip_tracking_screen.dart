@@ -117,7 +117,9 @@ class TripTrackingScreen extends StatelessWidget {
                                     borderRadius: BorderRadius.horizontal(
                                       left: Radius.circular(30),
                                     ),
-                                    onTap: context.read<TripTrackingCubit>().onPageChanged,
+                                    onTap: context
+                                        .read<TripTrackingCubit>()
+                                        .onPageChanged,
                                     child: Padding(
                                       padding: EdgeInsets.only(
                                         top: 6.ph,
@@ -146,11 +148,47 @@ class TripTrackingScreen extends StatelessWidget {
                 ),
 
                 Expanded(
-                  child: IndexedStack(
-                    index: state.pageIndex, // Change this index to switch between screens
+                  child: Stack(
                     children: [
-                      TrackingScreen(parentContext: context),
                       MapNavigationScreen(parentContext: context),
+                      AnimatedSwitcher(
+                        duration: 300.milliseconds,
+                        transitionBuilder: (Widget child, Animation<double> animation) {
+                          final rotateAnim = Tween(begin: pi, end: 0.0).animate(animation);
+                          final opacityAnim = Tween<double>(begin: 0.0, end: 1.0).animate(animation);
+
+                          return AnimatedBuilder(
+                            animation: rotateAnim,
+                            child: child,
+                            builder: (context, child) {
+                              final isUnder = (ValueKey(state.pageIndex) != child?.key);
+
+                              var tilt = ((animation.value - 0.5).abs() - 0.5) * 0.003;
+                              tilt *= isUnder ? -1.0 : 1.0;
+
+                              return Opacity(
+                                opacity: opacityAnim.value,
+                                child: Transform(
+                                  transform: Matrix4.identity()
+                                    ..setEntry(3, 2, 0.001)
+                                    ..rotateY(rotateAnim.value + tilt),
+                                  alignment: Alignment.center,
+                                  child: child,
+                                ),
+                              );
+                            },
+                          );
+                        },
+                        child: Builder(
+                          key: ValueKey(state.pageIndex),
+                          builder: (context) {
+                            if (state.pageIndex == 0) {
+                              return TrackingScreen(parentContext: context);
+                            }
+                            return SizedBox();
+                          },
+                        ),
+                      ),
                     ],
                   ),
                 ),
