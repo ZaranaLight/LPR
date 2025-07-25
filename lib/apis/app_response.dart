@@ -74,7 +74,7 @@ class RequestInformation {
   String apiEndpoint;
   String method;
   int timestamp;
-  RequestData requestData;
+  RequestData? requestData;
 
   RequestInformation({
     required this.apiEndpoint,
@@ -88,14 +88,16 @@ class RequestInformation {
         apiEndpoint: json["apiEndpoint"],
         method: json["method"],
         timestamp: json["timestamp"],
-        requestData: RequestData.fromJson(json["requestData"]),
+        requestData: json["requestData"] == null
+            ? null
+            : RequestData.fromJson(json["requestData"]),
       );
 
   Map<String, dynamic> toJson() => {
     "apiEndpoint": apiEndpoint,
     "method": method,
     "timestamp": timestamp,
-    "requestData": requestData.toJson(),
+    "requestData": requestData?.toJson(),
   };
 }
 

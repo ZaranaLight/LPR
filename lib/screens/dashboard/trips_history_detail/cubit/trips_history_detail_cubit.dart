@@ -6,7 +6,7 @@ class TripsHistoryDetailCubit extends Cubit<TripsHistoryDetailState> {
   TripsHistoryDetailCubit(TripDetailArgs? argsModel) : super(TripsHistoryDetailState()) {
 
     Map<String, dynamic>? jsonRouteData = argsModel?.routeData.toJson();
-    jsonRouteData?['stops'] = [];
+    // jsonRouteData?['stops'] = [];
 
     Routes tripRoute = Routes.fromJson(jsonRouteData!);
     TripDetailArgs tripDetails = TripDetailArgs(
