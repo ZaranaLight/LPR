@@ -91,7 +91,7 @@ class TripHistoryDetailSummaryListWidget extends StatelessWidget {
                   children: [
                     SvgAsset(imagePath: AssetRes.clockIcon, width: Constants.isTablet ? 8.pw : 14.pw),
                     Text(
-                      (stop?.etaTime ?? stop?.plannedTa) ?? '',
+                      (stop?.stopStatus == 'Planned' ? stop?.plannedTa : stop?.etaTime) ?? '--',
                       style: styleW400S14.copyWith(color: ColorRes.gray),
                     ),
                   ],

@@ -97,7 +97,8 @@ class TripsHistoryDetailScreen extends StatelessWidget {
                                 ),
 
                                 Text(
-                                  state.loader ? ' - ' : '${routeData?.stops?.first.etaTime ?? ''} - ${routeData?.stops?.last.etaTime ?? ''}',
+                                  state.loader ? ' - ' :
+                                  '${state.stopsList.first.stopStatus == 'Planned' ? state.stopsList.first.plannedTa ?? '' : state.stopsList.first.etaTime ?? ''} - ${state.stopsList.last.stopStatus == 'Planned' ? state.stopsList.last.plannedTa ?? '' : state.stopsList.last.etaTime ?? ''}',
                                   style: styleW400S16.copyWith(color: ColorRes.gray),
                                 ),
 
