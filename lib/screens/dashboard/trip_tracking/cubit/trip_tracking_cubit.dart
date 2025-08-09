@@ -472,7 +472,7 @@ class TripTrackingCubit extends Cubit<TripTrackingState> {
         }
         else {
           if (newStatus == 'Waiting') {
-            List<Stop> stopsList = state.stopsList ?? [];
+            List<Stop> stopsList = state.stopsList;
 
             int currentStopIndex = stopsList.indexWhere((stop) => stop.stopId == stopId);
 

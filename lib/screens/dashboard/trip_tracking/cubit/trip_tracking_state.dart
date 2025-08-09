@@ -80,7 +80,8 @@ class TripTrackingState extends Equatable {
     String name = '--';
     if(nextStop?.studentsList?.isNotEmpty ?? false) {
       name = nextStop?.studentsList?.firstWhereOrNull((student) => student.studentTripStatusId == 1)?.studentName ?? '--';
-    } else if ((tripDetails?.routeData.students?.first.institutionName?.isNotEmpty ?? false) && tripDetails?.routeData.timeframe == 'am') {
+    } else if ((tripDetails?.routeData.students?.first.institutionName?.isNotEmpty ?? false)
+        && tripDetails?.routeData.timeframe == 'am') {
       name = tripDetails?.routeData.students?.first.institutionName ?? '--';
     }
 

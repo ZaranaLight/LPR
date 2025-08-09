@@ -1,6 +1,5 @@
 import 'package:lpr_driver/lpr_driver.dart';
 import 'package:http/http.dart' as http;
-import 'dart:io' show Platform;
 
 class ApiService {
   static Future<http.Response?> getApi({

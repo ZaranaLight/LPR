@@ -7,7 +7,7 @@ class LoginCubit extends Cubit<LoginState> {
     userIdText: "rupeshoffice6@gmail.com",
     passwordText: "Rupesh#1234&",
   ));
-
+// {email: rupeshoffice6@gmail.com, password: cNHk&@Hd66Ms}
   void refresh(LoginState state) {
     if (!isClosed) {
       emit(state.copyWith());

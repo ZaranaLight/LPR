@@ -19,7 +19,7 @@ class TripTrackingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+     return Scaffold(
       body: BlocBuilder<TripTrackingCubit, TripTrackingState>(
         builder: (context, state) {
           return SafeArea(
